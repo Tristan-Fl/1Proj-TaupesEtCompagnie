@@ -1,7 +1,7 @@
 import pygame
 from .utils import load_background
 
-class SettingsScene:
+class settings_scene:
     def __init__(self, director):
         self.director = director
         self.font_title = pygame.font.Font(None, 80)
@@ -10,7 +10,7 @@ class SettingsScene:
 
         self.is_fullscreen = self.director.fullscreen if hasattr(self.director, 'fullscreen') else False
 
-        self.fullscreen_rect = pygame.Rect(400, 410, 400, 50)  # Zone "Fullscreen : On/Off"
+        self.fullscreen_rect = pygame.Rect(400, 450, 400, 50)
         self.back_rect = pygame.Rect(450, 550, 300, 70)
 
     def handle_event(self, event):
@@ -20,8 +20,8 @@ class SettingsScene:
 
             # Back
             if self.back_rect.collidepoint(event.pos):
-                from .menu import MainMenuScene
-                self.director.change_scene(MainMenuScene)
+                from .menu import main_menu_scene
+                self.director.change_scene(main_menu_scene)
 
     def toggle_fullscreen(self):
         self.is_fullscreen = not self.is_fullscreen
@@ -58,8 +58,8 @@ class SettingsScene:
             screen.blit(txt_surf, (400, 350 + i * 60))
 
         color = (100, 255, 100) if self.is_fullscreen else (255, 100, 100)
-        txt_surf = self.font.render(True, color)
-        screen.blit(txt_surf, (400, 410))
+        txt_surf = self.font.render("Fullscreen",True, color)
+        screen.blit(txt_surf, (400, 460))
 
         mouse_pos = pygame.mouse.get_pos()
         if self.fullscreen_rect.collidepoint(mouse_pos):

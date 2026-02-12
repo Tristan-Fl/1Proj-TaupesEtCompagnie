@@ -1,7 +1,7 @@
 import pygame
 from .utils import load_background
 
-class ModeMenuScene:
+class mode_menu_scene:
     def __init__(self, director):
         self.director = director
         self.font_title = pygame.font.Font(None, 80)
@@ -24,16 +24,15 @@ class ModeMenuScene:
                 if rect.collidepoint((mx, my)):
                     if label == "CLASSIC":
                         self.director.game_config = {"mode": "classic"}
-                        from .players_menu import PlayersScene
-                        self.director.change_scene(PlayersScene)
-                        # from ui.orientation_menu import OrientationScene
-                        # self.director.change_scene(OrientationScene)
+                        from .players_menu import players_scene
+                        self.director.change_scene(players_scene)
+
                     elif label == "CUSTOM":
-                        from .custom_menu import CustomBoardsScene
-                        self.director.change_scene(CustomBoardsScene)
+                        from .custom_menu import custom_boards_scene
+                        self.director.change_scene(custom_boards_scene)
                     elif label == "BACK":
-                        from .menu import MainMenuScene
-                        self.director.change_scene(MainMenuScene)
+                        from .menu import main_menu_scene
+                        self.director.change_scene(main_menu_scene)
 
     def update(self):
         pass

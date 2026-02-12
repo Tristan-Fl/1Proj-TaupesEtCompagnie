@@ -2,7 +2,7 @@ import pygame
 from .utils import load_background
 
 
-class PlayersScene:
+class players_scene:
     def __init__(self, director):
         self.director = director
         self.font_title = pygame.font.Font(None, 80)
@@ -25,18 +25,17 @@ class PlayersScene:
             for n_players, rect in self.player_rects:
                 if rect.collidepoint((mx, my)):
                     self.director.game_config["players"] = n_players
-                    print(f"Config: {self.director.game_config}")
-                    from .version_menu import VersionScene
-                    self.director.change_scene(VersionScene)
+                    from .version_menu import versions_scene
+                    self.director.change_scene(versions_scene)
                     return
 
             if self.back_rect.collidepoint((mx, my)):
                 if self.director.game_config.get("mode") == "classic":
-                    from .mode_menu import ModeMenuScene
-                    self.director.change_scene(ModeMenuScene)
+                    from .mode_menu import mode_menu_scene
+                    self.director.change_scene(mode_menu_scene)
                 else:
-                    from .custom_menu import CustomBoardsScene
-                    self.director.change_scene(CustomBoardsScene)
+                    from .custom_menu import custom_boards_scene
+                    self.director.change_scene(custom_boards_scene)
 
     def update(self):
         pass

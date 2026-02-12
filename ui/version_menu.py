@@ -2,7 +2,7 @@ import pygame
 from .utils import load_background
 
 
-class VersionScene:
+class versions_scene:
     def __init__(self, director):
         self.director = director
         self.font_title = pygame.font.Font(None, 80)
@@ -25,14 +25,15 @@ class VersionScene:
             for label, rect in self.version_buttons:
                 if rect.collidepoint((mx, my)):
                     self.director.game_config["version"] = label.lower()
-                    print(f" Lancement: {self.director.game_config}")
-                    print("TODO: Implémenter le jeu avec cette config ")
-                    #self.director.change_scene(GameScene(self.director))
+                    if self.director.game_config.get("mode") == "classic":
+                        from .orientation_menu import orientation_scene
+                        self.director.change_scene(orientation_scene)
+
                     return
 
             if self.back_rect.collidepoint((mx, my)):
-                from .players_menu import PlayersScene
-                self.director.change_scene(PlayersScene)
+                from .players_menu import players_scene
+                self.director.change_scene(players_scene)
 
     def update(self):
         pass

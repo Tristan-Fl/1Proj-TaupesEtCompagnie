@@ -1,7 +1,7 @@
 import pygame
 from .utils import load_background
 
-class WelcomeScene:
+class welcome_scene:
     def __init__(self, director):
         self.director = director
         self.title_font = pygame.font.Font(None, 90)
@@ -11,8 +11,8 @@ class WelcomeScene:
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN or event.type == pygame.MOUSEBUTTONDOWN:
-            from .menu import MainMenuScene
-            self.director.change_scene(MainMenuScene)
+            from .menu import main_menu_scene
+            self.director.change_scene(main_menu_scene)
 
     def update(self):
         self.alpha = (self.alpha + 1.5) % 255

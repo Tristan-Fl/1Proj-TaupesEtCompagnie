@@ -1,7 +1,7 @@
 import pygame
 from .utils import load_background
 
-class MainMenuScene:
+class main_menu_scene:
     def __init__(self, director):
         self.director = director
         self.font_title = pygame.font.Font(None, 80)
@@ -23,13 +23,13 @@ class MainMenuScene:
             for i, rect in enumerate(self.btn_rects):
                 if rect.collidepoint(mouse_pos):
                     if i == 0:
-                        from ui.mode_menu import ModeMenuScene
-                        self.director.change_scene(ModeMenuScene)
+                        from ui.mode_menu import mode_menu_scene
+                        self.director.change_scene(mode_menu_scene)
                     elif i == 1:
                         print("themes")
                     elif i == 2:
-                        from ui.settings import SettingsScene
-                        self.director.change_scene(SettingsScene)
+                        from ui.settings import settings_scene
+                        self.director.change_scene(settings_scene)
                     elif i == 3:
                         print("credits")
                     elif i == 4:

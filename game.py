@@ -1,7 +1,7 @@
 import sys
 import pygame
-from ui.welcome import WelcomeScene
-from ui.menu import MainMenuScene
+from ui.welcome import welcome_scene, welcome_scene
+from ui.menu import main_menu_scene
 
 
 class Director:
@@ -38,5 +38,5 @@ class Director:
 
 if __name__ == "__main__":
     director = Director()
-    director.change_scene(WelcomeScene)
+    director.change_scene(welcome_scene)
     director.loop()
