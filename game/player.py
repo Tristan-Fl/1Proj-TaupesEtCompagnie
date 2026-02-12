@@ -16,8 +16,14 @@ class Player :
         if pawn in self.__pawn_list:
             self.__pawn_list.remove(pawn)
 
-    def set_disk(self, disk):
+    def set_diskList(self, disk):
         self.__disk_list.append(disk)
+
+    def get_diskList(self):
+        return self.__disk_list
+
+    def get_disk(self, nb):
+        return self.__disk_list[nb]
 
     def remove_disk(self, disk):
         if disk in self.__disk_list:
