@@ -13,6 +13,7 @@ class Director:
         self.scene = None
         self.running = True
         self.game_config = {}
+        self.fullscreen = False
 
     def change_scene(self, scene_class):
         self.scene = scene_class(self)

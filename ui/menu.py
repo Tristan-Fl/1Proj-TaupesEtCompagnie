@@ -1,15 +1,12 @@
 import pygame
-
+from .utils import load_background
 
 class MainMenuScene:
     def __init__(self, director):
         self.director = director
         self.font_title = pygame.font.Font(None, 80)
         self.font_btn = pygame.font.Font(None, 28)
-        self.bg_image = pygame.image.load("ui/assets/bg/spy_bg.png")
-        self.bg_image = pygame.transform.scale(self.bg_image, self.director.screen.get_size())
-
-        self.bg_image = pygame.transform.scale(self.bg_image, (1200, 700))
+        self.bg_image = load_background(self.director.screen)
 
         self.btn_texts = ["PLAY", "THEMES", "SETTINGS", "CREDITS", "EXIT"]
         self.btn_rects = [
@@ -42,6 +39,10 @@ class MainMenuScene:
         pass
 
     def draw(self, screen):
+        if self.bg_image.get_size() != screen.get_size():
+            self.bg_image = pygame.image.load("ui/assets/bg/spy_bg.png")
+            self.bg_image = pygame.transform.scale(self.bg_image, screen.get_size())
+
         screen.blit(self.bg_image, (0, 0))
 
         title_surf = self.font_title.render("MENU", True, (240, 255, 255))

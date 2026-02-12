@@ -1,4 +1,7 @@
 import pygame
+from .utils import load_background
+
+
 
 class CustomBoardsScene:
     def __init__(self, director):
@@ -6,8 +9,7 @@ class CustomBoardsScene:
         self.font_title = pygame.font.Font(None, 80)
         self.font_btn = pygame.font.Font(None, 36)
 
-        self.bg_image = pygame.image.load("ui/assets/bg/spy_bg.png")
-        self.bg_image = pygame.transform.scale(self.bg_image, self.director.screen.get_size())
+        self.bg_image = load_background(self.director.screen)
 
         self.choices = [3, 4, 5, 6]
         self.rects = []
@@ -35,6 +37,10 @@ class CustomBoardsScene:
         pass
 
     def draw(self, screen):
+        if self.bg_image.get_size() != screen.get_size():
+            self.bg_image = pygame.image.load("ui/assets/bg/spy_bg.png")
+            self.bg_image = pygame.transform.scale(self.bg_image, screen.get_size())
+
         screen.blit(self.bg_image, (0, 0))
 
         title = self.font_title.render("NUMBER OF BOARD", True, (240, 255, 255))
@@ -51,5 +57,6 @@ class CustomBoardsScene:
         color = (180, 120, 255) if self.back_rect.collidepoint(mouse_pos) else (120, 80, 200)
         pygame.draw.rect(screen, color, self.back_rect, border_radius=15)
         pygame.draw.rect(screen, (180, 140, 255), self.back_rect, 4, border_radius=15)
-        txt = self.font_btn.render("Retour", True, (255, 255, 255))
-        screen.blit(txt, txt.get_rect(center=self.back_rect.center))
+
+        back_txt = self.font_btn.render("BACK", True, (255, 255, 255))
+        screen.blit(back_txt, back_txt.get_rect(center=self.back_rect.center))
