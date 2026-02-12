@@ -6,8 +6,8 @@ class CustomBoardsScene:
         self.font_title = pygame.font.Font(None, 80)
         self.font_btn = pygame.font.Font(None, 36)
 
-        self.bg = pygame.image.load("ui/assets/bg/spy_bg.png")
-        self.bg = pygame.transform.scale(self.bg, self.director.screen.get_size())
+        self.bg_image = pygame.image.load("ui/assets/bg/spy_bg.png")
+        self.bg_image = pygame.transform.scale(self.bg_image, self.director.screen.get_size())
 
         self.choices = [3, 4, 5, 6]
         self.rects = []
@@ -25,17 +25,17 @@ class CustomBoardsScene:
                 if rect.collidepoint((mx, my)):
                     from ui.players_menu import PlayersScene
                     self.director.game_config = {"mode": "custom", "boards": n}
-                    self.director.change_scene(PlayersScene(self.director))
+                    self.director.change_scene(PlayersScene)
 
-            if self.back_rect.collidepoint((mx, my)):
-                from ui.mode_menu import ModeMenuScene
-                self.director.change_scene(ModeMenuScene(self.director))
+                elif self.back_rect.collidepoint((mx, my)):
+                    from .mode_menu import ModeMenuScene
+                    self.director.change_scene(ModeMenuScene)
 
     def update(self):
         pass
 
     def draw(self, screen):
-        screen.blit(self.bg, (0, 0))
+        screen.blit(self.bg_image, (0, 0))
 
         title = self.font_title.render("NUMBER OF BOARD", True, (240, 255, 255))
         screen.blit(title, title.get_rect(center=(600, 160)))

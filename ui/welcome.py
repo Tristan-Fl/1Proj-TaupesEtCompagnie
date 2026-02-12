@@ -1,5 +1,5 @@
 import pygame
-import sys
+
 
 
 class WelcomeScene:
@@ -10,7 +10,7 @@ class WelcomeScene:
         self.clock = pygame.time.Clock()
         self.alpha = 0
         self.bg_image = pygame.image.load("ui/assets/bg/spy_bg.png")
-        self.bg_image = pygame.transform.scale(self.bg_image, (1200, 700))
+        self.bg_image = pygame.transform.scale(self.bg_image, self.director.screen.get_size())
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN or event.type == pygame.MOUSEBUTTONDOWN:

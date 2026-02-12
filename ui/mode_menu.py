@@ -1,5 +1,5 @@
 import pygame
-from pathlib import Path
+
 
 class ModeMenuScene:
     def __init__(self, director):
@@ -7,9 +7,10 @@ class ModeMenuScene:
         self.font_title = pygame.font.Font(None, 80)
         self.font_btn = pygame.font.Font(None, 36)
 
+        self.bg_image = pygame.image.load("ui/assets/bg/spy_bg.png")
+        self.bg_image = pygame.transform.scale(self.bg_image, self.director.screen.get_size())
 
-        self.bg = pygame.image.load("ui/assets/bg/spy_bg.png")
-        self.bg = pygame.transform.scale(self.bg, self.director.screen.get_size())
+
 
         self.buttons = [
             ("CLASSIC", pygame.Rect(420, 260, 360, 70)),
@@ -23,7 +24,9 @@ class ModeMenuScene:
             for label, rect in self.buttons:
                 if rect.collidepoint((mx, my)):
                     if label == "CLASSIC":
-                        print("TODO: Orientation des plateaux")
+                        self.director.game_config = {"mode": "classic"}
+                        from .players_menu import PlayersScene
+                        self.director.change_scene(PlayersScene)
                         # from ui.orientation_menu import OrientationScene
                         # self.director.change_scene(OrientationScene)
                     elif label == "CUSTOM":
@@ -37,7 +40,7 @@ class ModeMenuScene:
         pass
 
     def draw(self, screen):
-        screen.blit(self.bg, (0, 0))
+        screen.blit(self.bg_image, (0, 0))
 
         title = self.font_title.render("GAMEMODE", True, (240, 255, 255))
         screen.blit(title, title.get_rect(center=(600, 160)))

@@ -7,6 +7,8 @@ class MainMenuScene:
         self.font_title = pygame.font.Font(None, 80)
         self.font_btn = pygame.font.Font(None, 28)
         self.bg_image = pygame.image.load("ui/assets/bg/spy_bg.png")
+        self.bg_image = pygame.transform.scale(self.bg_image, self.director.screen.get_size())
+
         self.bg_image = pygame.transform.scale(self.bg_image, (1200, 700))
 
         self.btn_texts = ["PLAY", "THEMES", "SETTINGS", "CREDITS", "EXIT"]

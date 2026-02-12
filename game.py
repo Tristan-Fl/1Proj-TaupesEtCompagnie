@@ -3,12 +3,11 @@ import pygame
 from ui.welcome import WelcomeScene
 from ui.menu import MainMenuScene
 
-WIDTH, HEIGHT = 1200, 700
 
 class Director:
     def __init__(self):
         pygame.init()
-        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        self.screen = pygame.display.set_mode((1200, 700))
         pygame.display.set_caption("Taupes et Compagnies")
         self.clock = pygame.time.Clock()
         self.scene = None

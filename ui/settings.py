@@ -1,11 +1,14 @@
 import pygame
 
+
 class SettingsScene:
     def __init__(self, director):
         self.director = director
         self.font_title = pygame.font.Font(None, 80)
         self.font = pygame.font.Font(None, 32)
         self.bg_image = pygame.image.load("ui/assets/bg/spy_bg.png")
+        self.bg_image = pygame.transform.scale(self.bg_image, self.director.screen.get_size())
+
         self.bg_image = pygame.transform.scale(self.bg_image, director.screen.get_size())
         self.back_rect = pygame.Rect(450, 550, 300, 70)
 
