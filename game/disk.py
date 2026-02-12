@@ -1,4 +1,4 @@
-class Disk :
+class Disk:
     def __init__(self, value):
         self.__value = value
         self.__hide = True
@@ -6,11 +6,11 @@ class Disk :
     def get_value(self):
         return self.__value
 
-    def set_hide(self):
+    def hide(self):
         self.__hide = True
 
-    def set_reveal(self):
+    def reveal(self):
         self.__hide = False
 
-    def get_hide(self):
+    def is_hidden(self):
         return self.__hide

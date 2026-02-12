@@ -2,28 +2,38 @@ import random
 from game.disk import Disk
 
 class DiskManager:
+
     def create_disk(self, player):
-        list = [1,2,2,3,3,4]
-        random.shuffle(list)
+        values = [1, 2, 2, 3, 3, 4]
+        random.shuffle(values)
 
-        for i in list:
-            player.set_diskList(Disk(list[i]))
+        for value in values:
+            player.set_disk(Disk(value))
 
-    def choice_disk(self, player):
-        hidden_disk = []
-        for i in player.get_diskList():
-            if Disk(i).get_hide():
-                hidden_disk.append(Disk(i).get_value())
+    def get_hidden_disks(self, player):
+        hidden_disks = []
 
-        if not hidden_disk:
-            self.reset_disk(player)
+        for disk in player.get_disk_list():
+            if disk.is_hidden():
+                hidden_disks.append(disk)
 
-    def reset_disk(self, player):
-        for i in player.get_disk():
-            Disk.set_hide()
+        if not hidden_disks:
+            self.reset_disks(player)
 
-        random.shuffle(player.get_disk())
+        return hidden_disks
 
+    def reset_disks(self, player):
+        disks = player.get_disk_list()
 
+        for disk in disks:
+            disk.hide()
 
+        random.shuffle(disks)
 
+    def pick_random_hidden_disk(self, player):
+        hidden_disks = self.get_hidden_disks(player)
+
+        if hidden_disks:
+            return random.choice(hidden_disks)
+
+        return None

@@ -1,9 +1,8 @@
-from pawn import Pawn
-class Player :
+class Player:
     def __init__(self, id):
         self.__id = id
-        self.__pawn_list =[]
-        self.__disk_list =[]
+        self.__pawn_list = []
+        self.__disk_list = []
         self.__statue = False
 
     def get_id(self):
@@ -16,19 +15,25 @@ class Player :
         if pawn in self.__pawn_list:
             self.__pawn_list.remove(pawn)
 
-    def set_diskList(self, disk):
+    def get_pawn(self):
+        return self.__pawn_list
+
+    def set_disk(self, disk):
         self.__disk_list.append(disk)
 
-    def get_diskList(self):
+    def get_disk_list(self):
         return self.__disk_list
 
-    def get_disk(self, nb):
-        return self.__disk_list[nb]
+    def get_disk(self, index):
+        return self.__disk_list[index]
 
     def remove_disk(self, disk):
         if disk in self.__disk_list:
-            self.__pawn_list.remove(disk)
+            self.__disk_list.remove(disk)
 
-    def is_Eliminated(self):
-        if len(self.__pawn_list) <= 0:
+    def is_eliminated(self):
+        return self.__statue
+
+    def check_elimination(self):
+        if len(self.__pawn_list) == 0:
             self.__statue = True
