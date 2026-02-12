@@ -1,4 +1,5 @@
 import pygame
+from settings import settings_page
 
 def menu_page(screen):
     clock = pygame.time.Clock()
@@ -9,14 +10,15 @@ def menu_page(screen):
     bg_image = pygame.image.load("assets/bg/spy_bg.png")
     bg_image = pygame.transform.scale(bg_image, (1200, 700))
 
+    btn_texts = ["PLAY", "THEMES", "SETTINGS",  "CREDITS", "EXIT"]
 
     btn_rects = [
-        pygame.Rect(100, 250, 300, 70),
-        pygame.Rect(100, 340, 300, 70),
-        pygame.Rect(100, 430, 300, 70),
-        pygame.Rect(100, 520, 300, 70)
+        pygame.Rect(100, 200, 300, 70),
+        pygame.Rect(100, 290, 300, 70),
+        pygame.Rect(100, 380, 300, 70),
+        pygame.Rect(100, 470, 300, 70),
+        pygame.Rect(100, 560, 300, 70)
     ]
-    btn_texts = ["JOUEZ", "THEMES", "CREDITS", "QUITTER"]
 
     while running:
         mouse_pos = pygame.mouse.get_pos()
@@ -31,7 +33,7 @@ def menu_page(screen):
 
         screen.blit(bg_image, (0, 0))
 
-        title_surf = font_title.render("MENU", True, (255, 255, 255))
+        title_surf = font_title.render("MENU", True, (240, 255, 255))
         screen.blit(title_surf, (100, 80))
 
         for i, rect in enumerate(btn_rects):
@@ -45,19 +47,20 @@ def menu_page(screen):
             pygame.draw.rect(screen, (0, 255, 255), rect, 3)
 
 
-            text_surf = font_btn.render(btn_texts[i], True, (0, 0, 0))
+            text_surf = font_btn.render(btn_texts[i], True, (0,0,0))
             text_rect = text_surf.get_rect(center=rect.center)
             screen.blit(text_surf, text_rect)
 
-
             if rect.collidepoint(mouse_pos) and mouse_clicked:
                 if i == 0:
-                    print("jouer")
+                    print("play")
                 elif i == 1:
-                    print("Othemes")
+                    print("themes")
                 elif i == 2:
-                    print("credits")
+                    settings_page(screen)
                 elif i == 3:
+                    print("credits")
+                elif i == 4:
                     pygame.quit()
                     return
 
