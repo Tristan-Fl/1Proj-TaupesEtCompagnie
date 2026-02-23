@@ -4,29 +4,22 @@ from .utils import load_background
 class mode_menu_scene:
     def __init__(self, director):
         self.director = director
-        self.font_title = pygame.font.Font(None, 80)
-        self.font_btn = pygame.font.Font(None, 36)
-
+        self.font_title = pygame.font.Font(None, 90)
+        self.font_btn = pygame.font.Font(None, 42)
         self.bg_image = load_background(self.director.screen)
 
-
-
-        self.buttons = [
-            ("CLASSIC", pygame.Rect(420, 260, 360, 70)),
-            ("CUSTOM", pygame.Rect(420, 350, 360, 70)),
-            ("BACK", pygame.Rect(420, 480, 360, 70)),
-        ]
+        self.btn_labels = ["CLASSIC", "CUSTOM", "BACK"]
+        self.btn_rects = []
+        self.btn_offsets = [0.0] * len(self.btn_labels)
 
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            mx, my = event.pos
-            for label, rect in self.buttons:
-                if rect.collidepoint((mx, my)):
+            for i, (label, rect) in enumerate(zip(self.btn_labels, self.btn_rects)):
+                if rect.collidepoint(event.pos):
                     if label == "CLASSIC":
                         self.director.game_config = {"mode": "classic"}
                         from .players_menu import players_scene
                         self.director.change_scene(players_scene)
-
                     elif label == "CUSTOM":
                         from .custom_menu import custom_boards_scene
                         self.director.change_scene(custom_boards_scene)
@@ -39,19 +32,44 @@ class mode_menu_scene:
 
     def draw(self, screen):
         if self.bg_image.get_size() != screen.get_size():
-            self.bg_image = pygame.image.load("ui/assets/bg/spy_bg.png")
-            self.bg_image = pygame.transform.scale(self.bg_image, screen.get_size())
-
+            self.bg_image = load_background(screen)
         screen.blit(self.bg_image, (0, 0))
 
-        title = self.font_title.render("GAMEMODE", True, (240, 255, 255))
-        screen.blit(title, title.get_rect(center=(600, 160)))
+        w, h = screen.get_size()
 
+        title_surf = self.font_title.render("GAMEMODE", True, (240, 255, 255))
+        screen.blit(title_surf, (60, int(h * 0.08)))
+
+        btn_w, btn_h = 320, 60
+        spacing = 18
+        margin_left = 60
+        target_offset = 20
+        anim_speed = 0.18
+        total_h = len(self.btn_labels) * (btn_h + spacing) - spacing
+        start_y = (h - total_h) // 2
+
+        self.btn_rects = []
         mouse_pos = pygame.mouse.get_pos()
-        for label, rect in self.buttons:
-            color = (200, 255, 200) if rect.collidepoint(mouse_pos) else (131, 238, 255)
-            pygame.draw.rect(screen, color, rect, border_radius=15)
-            pygame.draw.rect(screen, (0, 255, 255), rect, 3, border_radius=15)
 
-            txt = self.font_btn.render(label, True, (0, 0, 0))
-            screen.blit(txt, txt.get_rect(center=rect.center))
+        for i, label in enumerate(self.btn_labels):
+            base_x = margin_left
+            y = start_y + i * (btn_h + spacing)
+
+            hovered = pygame.Rect(
+                base_x + self.btn_offsets[i], y, btn_w, btn_h
+            ).collidepoint(mouse_pos)
+
+            if hovered:
+                self.btn_offsets[i] += (target_offset - self.btn_offsets[i]) * anim_speed
+            else:
+                self.btn_offsets[i] += (0 - self.btn_offsets[i]) * anim_speed
+
+            x = base_x + self.btn_offsets[i]
+            rect = pygame.Rect(x, y, btn_w, btn_h)
+            self.btn_rects.append(pygame.Rect(base_x, y, btn_w, btn_h))
+
+            text_surf = self.font_btn.render(label, True, (240, 255, 255))
+            screen.blit(text_surf, text_surf.get_rect(midleft=(x + 20, rect.centery)))
+
+            if hovered:
+                pygame.draw.rect(screen, (255, 255, 255), rect, 2, border_radius=10)

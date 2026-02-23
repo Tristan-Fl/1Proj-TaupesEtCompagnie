@@ -4,70 +4,95 @@ from .utils import load_background
 class settings_scene:
     def __init__(self, director):
         self.director = director
-        self.font_title = pygame.font.Font(None, 80)
+        self.font_title = pygame.font.Font(None, 90)
+        self.font_btn = pygame.font.Font(None, 42)
         self.font = pygame.font.Font(None, 32)
         self.bg_image = load_background(self.director.screen)
 
-        self.is_fullscreen = self.director.fullscreen if hasattr(self.director, 'fullscreen') else False
+        self.is_fullscreen = getattr(self.director, 'fullscreen', False)
 
-        self.fullscreen_rect = pygame.Rect(400, 450, 400, 50)
-        self.back_rect = pygame.Rect(450, 550, 300, 70)
-
-    def handle_event(self, event):
-        if event.type == pygame.MOUSEBUTTONDOWN:
-            if self.fullscreen_rect.collidepoint(event.pos):
-                self.toggle_fullscreen()
-
-            # Back
-            if self.back_rect.collidepoint(event.pos):
-                from .menu import main_menu_scene
-                self.director.change_scene(main_menu_scene)
+        # Labels (Fullscreen est toggleable, BACK revient au menu)
+        self.btn_labels = ["FULLSCREEN", "BACK"]
+        self.btn_rects = []
+        self.btn_offsets = [0.0] * len(self.btn_labels)
 
     def toggle_fullscreen(self):
         self.is_fullscreen = not self.is_fullscreen
         self.director.fullscreen = self.is_fullscreen
-
         if self.is_fullscreen:
             self.director.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
         else:
             self.director.screen = pygame.display.set_mode((1200, 700))
+        self.bg_image = load_background(self.director.screen)
 
-        self.bg_image = pygame.image.load("ui/assets/bg/spy_bg.png")
-        self.bg_image = pygame.transform.scale(self.bg_image, self.director.screen.get_size())
+    def handle_event(self, event):
+        if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+            for label, rect in zip(self.btn_labels, self.btn_rects):
+                if rect.collidepoint(event.pos):
+                    if label == "FULLSCREEN":
+                        self.toggle_fullscreen()
+                    elif label == "BACK":
+                        from .menu import main_menu_scene
+                        self.director.change_scene(main_menu_scene)
 
     def update(self):
         pass
 
     def draw(self, screen):
         if self.bg_image.get_size() != screen.get_size():
-            self.bg_image = pygame.image.load("ui/assets/bg/spy_bg.png")
-            self.bg_image = pygame.transform.scale(self.bg_image, screen.get_size())
-
+            self.bg_image = load_background(screen)
         screen.blit(self.bg_image, (0, 0))
 
-        title = self.font_title.render("SETTINGS", True, (255, 255, 255))
-        title_rect = title.get_rect(center=(screen.get_width() // 2, 200))
-        screen.blit(title, title_rect)
+        w, h = screen.get_size()
 
-        opt_texts = [
-            "Language : Français",
-            "Volume : 75%"
-        ]
+        title_surf = self.font_title.render("SETTINGS", True, (240, 255, 255))
+        screen.blit(title_surf, (60, int(h * 0.08)))
+
+        # Options non cliquables
+        opt_texts = ["Language : Français", "Volume : 75%"]
         for i, text in enumerate(opt_texts):
             txt_surf = self.font.render(text, True, (200, 220, 255))
-            screen.blit(txt_surf, (400, 350 + i * 60))
+            screen.blit(txt_surf, (60, int(h * 0.35) + i * 50))
 
-        color = (100, 255, 100) if self.is_fullscreen else (255, 100, 100)
-        txt_surf = self.font.render("Fullscreen",True, color)
-        screen.blit(txt_surf, (400, 460))
+        btn_w, btn_h = 320, 60
+        spacing = 18
+        margin_left = 60
+        target_offset = 20
+        anim_speed = 0.18
+        total_h = len(self.btn_labels) * (btn_h + spacing) - spacing
+        start_y = int(h * 0.55)
 
+        self.btn_rects = []
         mouse_pos = pygame.mouse.get_pos()
-        if self.fullscreen_rect.collidepoint(mouse_pos):
-            pygame.draw.rect(screen, (255, 255, 255), self.fullscreen_rect, 2)
 
+        for i, label in enumerate(self.btn_labels):
+            base_x = margin_left
+            y = start_y + i * (btn_h + spacing)
 
-        color = (180, 120, 255) if self.back_rect.collidepoint(mouse_pos) else (120, 80, 200)
-        pygame.draw.rect(screen, color, self.back_rect, border_radius=15)
-        pygame.draw.rect(screen, (180, 140, 255), self.back_rect, 4, border_radius=15)
-        back_txt = self.font.render("Return", True, (255, 255, 255))
-        screen.blit(back_txt, (self.back_rect.centerx - 55, self.back_rect.centery - 20))
+            hovered = pygame.Rect(
+                base_x + self.btn_offsets[i], y, btn_w, btn_h
+            ).collidepoint(mouse_pos)
+
+            if hovered:
+                self.btn_offsets[i] += (target_offset - self.btn_offsets[i]) * anim_speed
+            else:
+                self.btn_offsets[i] += (0 - self.btn_offsets[i]) * anim_speed
+
+            x = base_x + self.btn_offsets[i]
+            rect = pygame.Rect(x, y, btn_w, btn_h)
+            self.btn_rects.append(pygame.Rect(base_x, y, btn_w, btn_h))
+
+            # Couleur verte/rouge pour Fullscreen selon état
+            if label == "FULLSCREEN":
+                fs_state = "ON" if self.is_fullscreen else "OFF"
+                display_label = f"FULLSCREEN : {fs_state}"
+                color = (100, 255, 100) if self.is_fullscreen else (255, 100, 100)
+            else:
+                display_label = label
+                color = (240, 255, 255)
+
+            text_surf = self.font_btn.render(display_label, True, color)
+            screen.blit(text_surf, text_surf.get_rect(midleft=(x + 20, rect.centery)))
+
+            if hovered:
+                pygame.draw.rect(screen, (255, 255, 255), rect, 2, border_radius=10)

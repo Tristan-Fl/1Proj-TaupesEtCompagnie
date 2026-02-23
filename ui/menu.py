@@ -4,18 +4,15 @@ from .utils import load_background
 class main_menu_scene:
     def __init__(self, director):
         self.director = director
-        self.font_title = pygame.font.Font(None, 80)
-        self.font_btn = pygame.font.Font(None, 28)
+        self.font_title = pygame.font.Font(None, 90)
+        self.font_btn = pygame.font.Font(None, 42)
         self.bg_image = load_background(self.director.screen)
 
         self.btn_texts = ["PLAY", "THEMES", "SETTINGS", "CREDITS", "EXIT"]
-        self.btn_rects = [
-            pygame.Rect(100, 200, 300, 70),
-            pygame.Rect(100, 290, 300, 70),
-            pygame.Rect(100, 380, 300, 70),
-            pygame.Rect(100, 470, 300, 70),
-            pygame.Rect(100, 560, 300, 70)
-        ]
+        self.btn_rects = []
+
+        #offset pour animation
+        self.btn_offsets = [0.0] * len(self.btn_texts)
 
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN:
@@ -23,12 +20,12 @@ class main_menu_scene:
             for i, rect in enumerate(self.btn_rects):
                 if rect.collidepoint(mouse_pos):
                     if i == 0:
-                        from ui.mode_menu import mode_menu_scene
+                        from .mode_menu import mode_menu_scene
                         self.director.change_scene(mode_menu_scene)
                     elif i == 1:
                         print("themes")
                     elif i == 2:
-                        from ui.settings import settings_scene
+                        from .settings import settings_scene
                         self.director.change_scene(settings_scene)
                     elif i == 3:
                         print("credits")
@@ -40,23 +37,50 @@ class main_menu_scene:
 
     def draw(self, screen):
         if self.bg_image.get_size() != screen.get_size():
-            self.bg_image = pygame.image.load("ui/assets/bg/spy_bg.png")
-            self.bg_image = pygame.transform.scale(self.bg_image, screen.get_size())
-
+            self.bg_image = load_background(screen)
         screen.blit(self.bg_image, (0, 0))
 
+        w, h = screen.get_size()
+
+        # Titre (calé à gauche)
         title_surf = self.font_title.render("MENU", True, (240, 255, 255))
-        screen.blit(title_surf, (100, 80))
+        screen.blit(title_surf, (60, int(h * 0.08)))
 
+
+        btn_w, btn_h = 320, 60
+        spacing = 18
+        margin_left = 60
+        target_offset = 20
+        anim_speed = 0.18
+
+        total_h = len(self.btn_texts) * (btn_h + spacing) - spacing
+        start_y = (h - total_h) // 2
+
+        self.btn_rects = []
         mouse_pos = pygame.mouse.get_pos()
-        for i, rect in enumerate(self.btn_rects):
-            glow = rect.inflate(12, 12)
-            pygame.draw.rect(screen, (0, 200, 255, 30), glow, border_radius=20)
 
-            color = (200, 255, 200) if rect.collidepoint(mouse_pos) else (131, 238, 255)
-            pygame.draw.rect(screen, color, rect)
-            pygame.draw.rect(screen, (0, 255, 255), rect, 3)
+        for i, label in enumerate(self.btn_texts):
+            base_x = margin_left
+            y = start_y + i * (btn_h + spacing)
 
-            text_surf = self.font_btn.render(self.btn_texts[i], True, (0, 0, 0))
-            text_rect = text_surf.get_rect(center=rect.center)
-            screen.blit(text_surf, text_rect)
+            #animation
+            hovered = pygame.Rect(
+                base_x + self.btn_offsets[i], y, btn_w, btn_h
+            ).collidepoint(mouse_pos)
+
+            if hovered:
+                self.btn_offsets[i] += (target_offset - self.btn_offsets[i]) * anim_speed
+            else:
+                self.btn_offsets[i] += (0 - self.btn_offsets[i]) * anim_speed
+
+            x = base_x + self.btn_offsets[i]
+            rect = pygame.Rect(x, y, btn_w, btn_h)
+            self.btn_rects.append(pygame.Rect(base_x, y, btn_w, btn_h))  # Rect de clic (fixe)
+
+
+            text_surf = self.font_btn.render(label, True, (240, 255, 255))
+            screen.blit(text_surf, text_surf.get_rect(midleft=(x + 20, rect.centery)))
+
+
+            if hovered:
+                pygame.draw.rect(screen, (255, 255, 255), rect, 2, border_radius=10)
