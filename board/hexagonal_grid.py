@@ -7,7 +7,7 @@ class HexGrid:
         self.__map = ""
 
     def initialise_level(self):
-        if self.__levelMap ==1:
+        if self.__levelMap == 1:
             self.__map = "../../board/map/map1.txt"
             return True
         elif self.__levelMap == 2:
@@ -19,18 +19,18 @@ class HexGrid:
         elif self.__levelMap == 4:
             self.__map = "../../board/map/map4.txt"
             return True
-        else :
-            print("Problème initialation de map")
+        else:
+            print("Problème initialisation de map")
             return False
 
     def get_board(self):
         return self.__board
 
     def get_grid(self):
-        myFile = open(self.__map, "r")
-        lignes = myFile.readlines()
-        l = [line.strip() for line in lignes]
-        self.__board = [[int(c) for c in line if c.isdigit()] for line in l]
+        with open(self.__map, "r") as myFile:
+            lignes = myFile.readlines()
+        lignes = [line.strip() for line in lignes]
+        self.__board = [[int(c) for c in line if c.isdigit()] for line in lignes]
         return True
 
     def initialise_board(self):
@@ -40,26 +40,30 @@ class HexGrid:
             for j in range(cols):
                 q, r = j, i
                 s = -q - r
-
                 tile = Tile(q, r, s)
-                tile.set_value(self.__board[i][j])
+                value = self.__board[i][j]
+
+                if value == 5:
+                    tile.set_hole()
+                elif value == 6:
+                    tile.set_special()
+
                 self.__board[i][j] = tile
 
     def display_grid(self):
         for i in range(len(self.__board)):
             for j in range(len(self.__board[i])):
-                value = self.__board[i][j].get_value()
-                if value == 0:
-                    print(".", end="")
-                elif value == 5:
-                    self.__board[i][j].set_hole()
+                tile = self.__board[i][j]
+                if tile.is_occupied():
+                    print("P", end="")
+                elif tile.is_hole():
                     print("T", end="")
-                elif value == 6:
-                    self.__board[i][j].set_special()
+                elif tile.is_special():
                     print("S", end="")
                 else:
-                    print(" ", end="")
+                    print(".", end="")
             print()
+
 
 if __name__ == "__main__":
     grid = HexGrid(1)
