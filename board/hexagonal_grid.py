@@ -6,9 +6,15 @@ class HexGrid:
         self.__levelMap = level
         self.__map = ""
 
+    def get_level(self):
+        return self.__levelMap
+
+    def set_level(self, level):
+        self.__levelMap = level
+
     def initialise_level(self):
         if self.__levelMap == 1:
-            self.__map = "../../board/map/map1.txt"
+            self.__map = "board/map/map1.txt"
             return True
         elif self.__levelMap == 2:
             self.__map = "../../board/map/map2.txt"

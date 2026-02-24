@@ -20,6 +20,11 @@ class DiskManager:
         if not hidden_disks:
             self.reset_disks(player)
 
+            hidden_disks = []
+            for disk in player.get_disk_list():
+                if disk.is_hidden():
+                    hidden_disks.append(disk)
+
         return hidden_disks
 
     def reset_disks(self, player):
@@ -34,6 +39,8 @@ class DiskManager:
         hidden_disks = self.get_hidden_disks(player)
 
         if hidden_disks:
-            return random.choice(hidden_disks)
+            disk = random.choice(hidden_disks)
+            disk.reveal()
+            return disk.get_value()
 
         return None
