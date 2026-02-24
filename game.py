@@ -1,6 +1,6 @@
 import sys
 import pygame
-from ui.welcome import welcome_scene, welcome_scene
+from ui.welcome import welcome_scene
 from ui.menu import main_menu_scene
 
 
@@ -14,9 +14,12 @@ class Director:
         self.running = True
         self.game_config = {}
         self.fullscreen = False
+        self.current_zoom = 1.0
+        self.target_zoom  = 1.0
 
     def change_scene(self, scene_class):
         self.scene = scene_class(self)
+        self.target_zoom = getattr(scene_class, "ZOOM_TARGET", 1.0)
 
     def loop(self):
         while self.running:
@@ -27,6 +30,7 @@ class Director:
                     self.scene.handle_event(event)
 
             if self.scene:
+                self.current_zoom += (self.target_zoom - self.current_zoom) * 0.08
                 self.scene.update()
                 self.scene.draw(self.screen)
 
@@ -35,6 +39,7 @@ class Director:
 
         pygame.quit()
         sys.exit()
+
 
 if __name__ == "__main__":
     director = Director()

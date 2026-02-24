@@ -1,7 +1,5 @@
 import pygame
 from .utils import load_background
-from .menu import main_menu_scene
-
 
 
 class game_scene:
@@ -25,6 +23,7 @@ class game_scene:
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if self.back_rect.collidepoint(event.pos):
+                from .menu import main_menu_scene
                 self.director.change_scene(main_menu_scene)
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
             self.current_player = (self.current_player + 1) % self.n_players
@@ -46,8 +45,8 @@ class game_scene:
         MID = (35,35,55)
 
         header_rect = pygame.Rect(0,0,w,HEADER_H)
-        grid_rect   = pygame.Rect(0,HEADER_H,GRID_W,h-HEADER_H)
-        panel_rect  = pygame.Rect(GRID_W,HEADER_H,PANEL_W,h-HEADER_H)
+        grid_rect = pygame.Rect(0,HEADER_H,GRID_W,h-HEADER_H)
+        panel_rect = pygame.Rect(GRID_W,HEADER_H,PANEL_W,h-HEADER_H)
 
         mouse = pygame.mouse.get_pos()
         screen.blit(self.bg_image, (0, 0))
@@ -65,7 +64,7 @@ class game_scene:
 
         pygame.draw.rect(screen, DARK, grid_rect)
 
-        size   = min(grid_rect.w, grid_rect.h) - 60
+        size = min(grid_rect.w, grid_rect.h) - 60
         square = pygame.Rect(0, 0, size, size)
         square.center = grid_rect.center
 
@@ -86,7 +85,7 @@ class game_scene:
 
         for i in range(self.n_players):
             active = (i == self.current_player)
-            box    = pygame.Rect(px, py, bw, 60)
+            box = pygame.Rect(px, py, bw, 60)
 
             pygame.draw.rect(screen, (45, 32, 65) if active else (25, 25, 45), box, border_radius=8)
             pygame.draw.rect(screen, self.player_colors[i], box, 2, border_radius=8)

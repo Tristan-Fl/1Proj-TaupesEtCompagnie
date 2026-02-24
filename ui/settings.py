@@ -1,10 +1,8 @@
 import pygame
 from .utils import load_background
-from .menu import main_menu_scene
-
-
 
 class settings_scene:
+    ZOOM_TARGET = 1.35
     def __init__(self, director):
         self.director = director
         self.font_title = pygame.font.Font(None, 90)
@@ -14,7 +12,6 @@ class settings_scene:
 
         self.is_fullscreen = getattr(self.director, 'fullscreen', False)
 
-        # Labels (Fullscreen est toggleable, BACK revient au menu)
         self.btn_labels = ["FULLSCREEN", "BACK"]
         self.btn_rects = []
         self.btn_offsets = [0.0] * len(self.btn_labels)
@@ -35,6 +32,7 @@ class settings_scene:
                     if label == "FULLSCREEN":
                         self.toggle_fullscreen()
                     elif label == "BACK":
+                        from .menu import main_menu_scene
                         self.director.change_scene(main_menu_scene)
 
     def update(self):
@@ -43,14 +41,14 @@ class settings_scene:
     def draw(self, screen):
         if self.bg_image.get_size() != screen.get_size():
             self.bg_image = load_background(screen)
-        screen.blit(self.bg_image, (0, 0))
+        from .utils import draw_background_zoomed
+        draw_background_zoomed(screen, self.bg_image, self.director.current_zoom)
 
         w, h = screen.get_size()
 
         title_surf = self.font_title.render("SETTINGS", True, (240, 255, 255))
         screen.blit(title_surf, (60, int(h * 0.08)))
 
-        # Options non cliquables
         opt_texts = ["Language : Français", "Volume : 75%"]
         for i, text in enumerate(opt_texts):
             txt_surf = self.font.render(text, True, (200, 220, 255))
@@ -84,7 +82,6 @@ class settings_scene:
             rect = pygame.Rect(x, y, btn_w, btn_h)
             self.btn_rects.append(pygame.Rect(base_x, y, btn_w, btn_h))
 
-            # Couleur verte/rouge pour Fullscreen selon état
             if label == "FULLSCREEN":
                 fs_state = "ON" if self.is_fullscreen else "OFF"
                 display_label = f"FULLSCREEN : {fs_state}"

@@ -2,6 +2,7 @@ import pygame
 from .utils import load_background
 
 class welcome_scene:
+    ZOOM_TARGET = 1.0
     def __init__(self, director):
         self.director = director
         self.title_font = pygame.font.Font(None, 90)
@@ -21,7 +22,8 @@ class welcome_scene:
         if self.bg_image.get_size() != screen.get_size():
             self.bg_image = load_background(screen)
 
-        screen.blit(self.bg_image, (0, 0))
+        from .utils import draw_background_zoomed
+        draw_background_zoomed(screen, self.bg_image, self.director.current_zoom)
 
         w, h = screen.get_size()
 

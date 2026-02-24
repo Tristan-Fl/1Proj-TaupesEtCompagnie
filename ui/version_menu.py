@@ -1,10 +1,9 @@
 import pygame
 from .utils import load_background
-from .game_menu import game_scene
-from .players_menu import players_scene
 
 
 class versions_scene:
+    ZOOM_TARGET = 1.95
     def __init__(self, director):
         self.director = director
         self.font_title = pygame.font.Font(None, 90)
@@ -20,6 +19,7 @@ class versions_scene:
             for i, (label, rect) in enumerate(zip(self.btn_labels, self.btn_rects)):
                 if rect.collidepoint(event.pos):
                     if label == "BACK":
+                        from .players_menu import players_scene
                         self.director.change_scene(players_scene)
                     else:
                         self.director.game_config["version"] = label.lower()
@@ -27,6 +27,7 @@ class versions_scene:
                             from .orientation_menu import orientation_scene
                             self.director.change_scene(orientation_scene)
                         else:
+                            from .game_menu import game_scene
                             self.director.change_scene(game_scene)
 
     def update(self):
@@ -35,7 +36,8 @@ class versions_scene:
     def draw(self, screen):
         if self.bg_image.get_size() != screen.get_size():
             self.bg_image = load_background(screen)
-        screen.blit(self.bg_image, (0, 0))
+        from .utils import draw_background_zoomed
+        draw_background_zoomed(screen, self.bg_image, self.director.current_zoom)
 
         w, h = screen.get_size()
 

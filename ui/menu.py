@@ -1,11 +1,8 @@
 import pygame
 from .utils import load_background
-from .settings import settings_scene
-from .mode_menu import mode_menu_scene
-
-
 
 class main_menu_scene:
+    ZOOM_TARGET = 1.15
     def __init__(self, director):
         self.director = director
         self.font_title = pygame.font.Font(None, 90)
@@ -24,10 +21,12 @@ class main_menu_scene:
             for i, rect in enumerate(self.btn_rects):
                 if rect.collidepoint(mouse_pos):
                     if i == 0:
+                        from .mode_menu import mode_menu_scene
                         self.director.change_scene(mode_menu_scene)
                     elif i == 1:
                         print("themes")
                     elif i == 2:
+                        from .settings import settings_scene
                         self.director.change_scene(settings_scene)
                     elif i == 3:
                         print("credits")
@@ -40,7 +39,8 @@ class main_menu_scene:
     def draw(self, screen):
         if self.bg_image.get_size() != screen.get_size():
             self.bg_image = load_background(screen)
-        screen.blit(self.bg_image, (0, 0))
+        from .utils import draw_background_zoomed
+        draw_background_zoomed(screen, self.bg_image, self.director.current_zoom)
 
         w, h = screen.get_size()
 

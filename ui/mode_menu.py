@@ -1,11 +1,8 @@
 import pygame
 from .utils import load_background
-from .players_menu import players_scene
-from .custom_menu import custom_boards_scene
-from .menu import main_menu_scene
-
 
 class mode_menu_scene:
+    ZOOM_TARGET = 1.45
     def __init__(self, director):
         self.director = director
         self.font_title = pygame.font.Font(None, 90)
@@ -22,11 +19,13 @@ class mode_menu_scene:
                 if rect.collidepoint(event.pos):
                     if label == "CLASSIC":
                         self.director.game_config = {"mode": "classic"}
+                        from .players_menu import players_scene
                         self.director.change_scene(players_scene)
                     elif label == "CUSTOM":
-
+                        from .custom_menu import custom_boards_scene
                         self.director.change_scene(custom_boards_scene)
                     elif label == "BACK":
+                        from .menu import main_menu_scene
                         self.director.change_scene(main_menu_scene)
 
     def update(self):
@@ -35,7 +34,8 @@ class mode_menu_scene:
     def draw(self, screen):
         if self.bg_image.get_size() != screen.get_size():
             self.bg_image = load_background(screen)
-        screen.blit(self.bg_image, (0, 0))
+        from .utils import draw_background_zoomed
+        draw_background_zoomed(screen, self.bg_image, self.director.current_zoom)
 
         w, h = screen.get_size()
 
