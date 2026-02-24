@@ -1,5 +1,7 @@
 import pygame
 from .utils import load_background
+from .menu import main_menu_scene
+
 
 
 class game_scene:
@@ -23,7 +25,6 @@ class game_scene:
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if self.back_rect.collidepoint(event.pos):
-                from .menu import main_menu_scene
                 self.director.change_scene(main_menu_scene)
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
             self.current_player = (self.current_player + 1) % self.n_players

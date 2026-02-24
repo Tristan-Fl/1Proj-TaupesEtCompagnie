@@ -1,5 +1,8 @@
 import pygame
 from .utils import load_background
+from .mode_menu import mode_menu_scene
+from .players_menu import players_scene
+
 
 class custom_boards_scene:
     def __init__(self, director):
@@ -18,12 +21,10 @@ class custom_boards_scene:
             for i, (label, rect) in enumerate(zip(self.btn_labels, self.btn_rects)):
                 if rect.collidepoint(event.pos):
                     if label == "BACK":
-                        from .mode_menu import mode_menu_scene
                         self.director.change_scene(mode_menu_scene)
                     else:
                         n = self.board_choices[i]
                         self.director.game_config = {"mode": "custom", "boards": n}
-                        from .players_menu import players_scene
                         self.director.change_scene(players_scene)
 
     def update(self):

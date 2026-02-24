@@ -1,5 +1,8 @@
 import pygame
 from .utils import load_background
+from .menu import main_menu_scene
+
+
 
 class settings_scene:
     def __init__(self, director):
@@ -32,7 +35,6 @@ class settings_scene:
                     if label == "FULLSCREEN":
                         self.toggle_fullscreen()
                     elif label == "BACK":
-                        from .menu import main_menu_scene
                         self.director.change_scene(main_menu_scene)
 
     def update(self):

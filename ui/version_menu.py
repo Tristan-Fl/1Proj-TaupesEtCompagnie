@@ -1,6 +1,8 @@
 import pygame
 from .utils import load_background
 from .game_menu import game_scene
+from .players_menu import players_scene
+
 
 class versions_scene:
     def __init__(self, director):
@@ -18,7 +20,6 @@ class versions_scene:
             for i, (label, rect) in enumerate(zip(self.btn_labels, self.btn_rects)):
                 if rect.collidepoint(event.pos):
                     if label == "BACK":
-                        from .players_menu import players_scene
                         self.director.change_scene(players_scene)
                     else:
                         self.director.game_config["version"] = label.lower()

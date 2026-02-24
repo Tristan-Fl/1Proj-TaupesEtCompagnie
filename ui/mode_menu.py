@@ -1,5 +1,9 @@
 import pygame
 from .utils import load_background
+from .players_menu import players_scene
+from .custom_menu import custom_boards_scene
+from .menu import main_menu_scene
+
 
 class mode_menu_scene:
     def __init__(self, director):
@@ -18,13 +22,11 @@ class mode_menu_scene:
                 if rect.collidepoint(event.pos):
                     if label == "CLASSIC":
                         self.director.game_config = {"mode": "classic"}
-                        from .players_menu import players_scene
                         self.director.change_scene(players_scene)
                     elif label == "CUSTOM":
-                        from .custom_menu import custom_boards_scene
+
                         self.director.change_scene(custom_boards_scene)
                     elif label == "BACK":
-                        from .menu import main_menu_scene
                         self.director.change_scene(main_menu_scene)
 
     def update(self):
