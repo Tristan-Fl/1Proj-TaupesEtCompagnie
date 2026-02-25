@@ -1,38 +1,46 @@
 from board.tile import Tile
 
 class HexGrid:
-    def __init__(self, level):
+    def __init__(self, level = 1):
         self.__board = None
         self.__levelMap = level
         self.__map = ""
+        self.__pathPlateau = ""
         self.__raw_lines = []
 
-    def get_level(self):
-        return self.__levelMap
+    def initialisationComplete(self, level):
+        self.set_level(level)
+        self.initialise_level()
+        self.get_grid()
+        self.initialise_board()
+        return self.get_board()
 
-    def set_level(self, level):
-        self.__levelMap = level
-
+    # initialisation de la map en fonction du level
     def initialise_level(self):
         if self.__levelMap == 1:
             self.__map = "board/map/map1.txt"
+            self.__pathPlateau = "assets/plateau/plateau 1.png"
             return True
         elif self.__levelMap == 2:
             self.__map = "board/map/map2.txt"
+            self.__pathPlateau = "assets/plateau/plateau 2.png"
             return True
         elif self.__levelMap == 3:
             self.__map = "board/map/map3.txt"
+            self.__pathPlateau = "assets/plateau/plateau 3.png"
             return True
         elif self.__levelMap == 4:
             self.__map = "board/map/map4.txt"
+            self.__pathPlateau = "assets/plateau/plateau 4.png"
             return True
         else:
             print("Problème initialisation de map")
             return False
 
-    def get_board(self):
-        return self.__board
+    def get_path_plateau(self):
+        return self.__pathPlateau
 
+    # obtention de la grille contenue dans map
     def get_grid(self):
         with open(self.__map, "r") as myFile:
             lignes = myFile.readlines()
@@ -40,6 +48,7 @@ class HexGrid:
         self.__board = [[int(c) for c in line if c != '.'] for line in self.__raw_lines]
         return True
 
+    # initialisation de board en fonction de la map en créant les tiles
     def initialise_board(self):
         rows = len(self.__raw_lines)
         half = rows // 2
@@ -67,16 +76,16 @@ class HexGrid:
                 self.__board[i][tile_index] = tile
                 tile_index += 1
 
-    def display_grid(self):
-        for i in range(len(self.__board)):
-            for j in range(len(self.__board[i])):
-                tile = self.__board[i][j]
-                if tile.is_occupied():
-                    print("P", end="")
-                elif tile.get_hole():
-                    print("T", end="")
-                elif tile.get_special():
-                    print("S", end="")
-                else:
-                    print(".", end="")
-            print()
+    # board
+    def get_board(self):
+        return self.__board
+
+    # level
+    def get_level(self):
+        return self.__levelMap
+
+    def set_level(self, level):
+        self.__levelMap = level
+
+    def get_oath_plateau(self):
+        return self.__pathPlateau

@@ -3,9 +3,11 @@ class Disk:
         self.__value = value
         self.__hide = True
 
+    # value
     def get_value(self):
         return self.__value
 
+    # hide/reveal
     def hide(self):
         self.__hide = True
 

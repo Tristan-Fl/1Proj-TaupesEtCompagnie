@@ -1,27 +1,26 @@
 class Pawn:
-    def __init__(self, player, tile=None):
-        self.__player = player
-        self.__tile = None
+    def __init__(self, player, tile = None):
+        self.__player_id = player
+        self.__tile = tile
 
-        if tile:
-            self.set_tile(tile)
-
+    # player
     def get_player(self):
-        return self.__player
+        return self.__player_id
 
+    # tile
     def get_tile(self):
         return self.__tile
 
-    def set_tile(self, new_tile):
-        if self.__tile:
+    def set_tile(self, new_position):
+        if self.__tile is not None:
             self.__tile.remove_pawn()
 
-        self.__tile = new_tile
+        self.__tile = new_position
 
-        if new_tile:
-            new_tile.set_pawn(self)
+        if new_position:
+            new_position.set_pawn(self)
 
-    def remove_from_board(self):
-        if self.__tile:
+    def remove_pawn_from_board(self):
+        if self.__tile is not None:
             self.__tile.remove_pawn()
             self.__tile = None

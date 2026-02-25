@@ -3,11 +3,13 @@ class Player:
         self.__id = id
         self.__pawn_list = []
         self.__disk_list = []
-        self.__statue = False
+        self.__dead = False
 
+    # id
     def get_id(self):
         return self.__id
 
+    # pawn
     def set_pawn(self, pawn):
         self.__pawn_list.append(pawn)
 
@@ -18,9 +20,7 @@ class Player:
     def get_pawn_list(self):
         return self.__pawn_list
 
-    def get_pawn(self, index):
-        return self.__pawn_list[index]
-
+    # disk
     def set_disk(self, disk):
         self.__disk_list.append(disk)
 
@@ -34,9 +34,10 @@ class Player:
         if disk in self.__disk_list:
             self.__disk_list.remove(disk)
 
+    # alive/dead
     def is_eliminated(self):
-        return self.__statue
+        return self.__dead
 
     def check_elimination(self):
         if len(self.__pawn_list) == 0:
-            self.__statue = True
+            self.__dead = True
