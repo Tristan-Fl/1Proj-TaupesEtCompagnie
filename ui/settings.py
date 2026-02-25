@@ -1,31 +1,35 @@
 import pygame
 from .utils import load_background
 
+
 class settings_scene:
-    ZOOM_TARGET = 1.35
+    ZOOM_TARGET = 1.35  # Zoom modéré
+
     def __init__(self, director):
         self.director = director
-        self.font_title = pygame.font.Font(None, 90)
-        self.font_btn = pygame.font.Font(None, 42)
-        self.font = pygame.font.Font(None, 32)
+        self.font_title = pygame.font.Font(None, 90)  # Titre
+        self.font_btn = pygame.font.Font(None, 42)  # Boutons
+        self.font = pygame.font.Font(None, 32)  # Options texte
         self.bg_image = load_background(self.director.screen)
 
-        self.is_fullscreen = getattr(self.director, 'fullscreen', False)
+        self.is_fullscreen = getattr(self.director, 'fullscreen', False)  # État plein écran
 
-        self.btn_labels = ["FULLSCREEN", "BACK"]
+        self.btn_labels = ["FULLSCREEN", "BACK"]  # 2 boutons
         self.btn_rects = []
-        self.btn_offsets = [0.0] * len(self.btn_labels)
+        self.btn_offsets = [0.0] * len(self.btn_labels)  # Animation décalage
 
+    # Bascule plein écran + redimensionne écran
     def toggle_fullscreen(self):
         self.is_fullscreen = not self.is_fullscreen
         self.director.fullscreen = self.is_fullscreen
         if self.is_fullscreen:
             self.director.screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
         else:
-            self.director.screen = pygame.display.set_mode((1200, 700))
-        self.bg_image = load_background(self.director.screen)
+            self.director.screen = pygame.display.set_mode((1200, 700))  # Résolution fixe
+        self.bg_image = load_background(self.director.screen)  # Rafraîchit fond
 
     def handle_event(self, event):
+        # Clic sur bouton → toggle ou back
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             for label, rect in zip(self.btn_labels, self.btn_rects):
                 if rect.collidepoint(event.pos):
@@ -39,6 +43,7 @@ class settings_scene:
         pass
 
     def draw(self, screen):
+        # Fond adaptatif + zoom
         if self.bg_image.get_size() != screen.get_size():
             self.bg_image = load_background(screen)
         from .utils import draw_background_zoomed
@@ -46,21 +51,24 @@ class settings_scene:
 
         w, h = screen.get_size()
 
+        # Titre gauche haut
         title_surf = self.font_title.render("SETTINGS", True, (240, 255, 255))
         screen.blit(title_surf, (60, int(h * 0.08)))
 
+        # Options statiques (langue/volume - placeholders)
         opt_texts = ["Language : Français", "Volume : 75%"]
         for i, text in enumerate(opt_texts):
             txt_surf = self.font.render(text, True, (200, 220, 255))
             screen.blit(txt_surf, (60, int(h * 0.35) + i * 50))
 
+        # GEOMETRIE BOUTONS: bas écran
         btn_w, btn_h = 320, 60
         spacing = 18
         margin_left = 60
         target_offset = 20
         anim_speed = 0.18
         total_h = len(self.btn_labels) * (btn_h + spacing) - spacing
-        start_y = int(h * 0.55)
+        start_y = int(h * 0.55)  # Début bas
 
         self.btn_rects = []
         mouse_pos = pygame.mouse.get_pos()
@@ -69,10 +77,8 @@ class settings_scene:
             base_x = margin_left
             y = start_y + i * (btn_h + spacing)
 
-            hovered = pygame.Rect(
-                base_x + self.btn_offsets[i], y, btn_w, btn_h
-            ).collidepoint(mouse_pos)
-
+            # Survol + animation décalage
+            hovered = pygame.Rect(base_x + self.btn_offsets[i], y, btn_w, btn_h).collidepoint(mouse_pos)
             if hovered:
                 self.btn_offsets[i] += (target_offset - self.btn_offsets[i]) * anim_speed
             else:
@@ -80,8 +86,9 @@ class settings_scene:
 
             x = base_x + self.btn_offsets[i]
             rect = pygame.Rect(x, y, btn_w, btn_h)
-            self.btn_rects.append(pygame.Rect(base_x, y, btn_w, btn_h))
+            self.btn_rects.append(pygame.Rect(base_x, y, btn_w, btn_h))  # Collision fixe
 
+            # Label dynamique FULLSCREEN (ON/OFF + couleur)
             if label == "FULLSCREEN":
                 fs_state = "ON" if self.is_fullscreen else "OFF"
                 display_label = f"FULLSCREEN : {fs_state}"

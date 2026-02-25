@@ -1,27 +1,33 @@
 import pygame
 from .utils import load_background
 
+
 class mode_menu_scene:
-    ZOOM_TARGET = 1.45
+    ZOOM_TARGET = 1.45  # Zoom standard
+
     def __init__(self, director):
         self.director = director
-        self.font_title = pygame.font.Font(None, 90)
-        self.font_btn = pygame.font.Font(None, 42)
+        self.font_title = pygame.font.Font(None, 90)  # Titre
+        self.font_btn = pygame.font.Font(None, 42)  # Boutons
         self.bg_image = load_background(self.director.screen)
 
+        # 3 options: CLASSIC/CUSTOM/BACK
         self.btn_labels = ["CLASSIC", "CUSTOM", "BACK"]
         self.btn_rects = []
-        self.btn_offsets = [0.0] * len(self.btn_labels)
+        self.btn_offsets = [0.0] * len(self.btn_labels)  # Animation
 
     def handle_event(self, event):
+        # Clic → choix mode ou navigation
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             for i, (label, rect) in enumerate(zip(self.btn_labels, self.btn_rects)):
                 if rect.collidepoint(event.pos):
                     if label == "CLASSIC":
+                        # Mode classique → menu joueurs
                         self.director.game_config = {"mode": "classic"}
                         from .players_menu import players_scene
                         self.director.change_scene(players_scene)
                     elif label == "CUSTOM":
+                        # Mode custom → plateau personnalisé
                         from .custom_menu import custom_boards_scene
                         self.director.change_scene(custom_boards_scene)
                     elif label == "BACK":
@@ -32,6 +38,7 @@ class mode_menu_scene:
         pass
 
     def draw(self, screen):
+        # Fond + zoom
         if self.bg_image.get_size() != screen.get_size():
             self.bg_image = load_background(screen)
         from .utils import draw_background_zoomed
@@ -39,9 +46,11 @@ class mode_menu_scene:
 
         w, h = screen.get_size()
 
+        # Titre
         title_surf = self.font_title.render("GAMEMODE", True, (240, 255, 255))
         screen.blit(title_surf, (60, int(h * 0.08)))
 
+        # BOUTONS CENTRÉS: même système animation
         btn_w, btn_h = 320, 60
         spacing = 18
         margin_left = 60
@@ -57,10 +66,8 @@ class mode_menu_scene:
             base_x = margin_left
             y = start_y + i * (btn_h + spacing)
 
-            hovered = pygame.Rect(
-                base_x + self.btn_offsets[i], y, btn_w, btn_h
-            ).collidepoint(mouse_pos)
-
+            # Survol + animation
+            hovered = pygame.Rect(base_x + self.btn_offsets[i], y, btn_w, btn_h).collidepoint(mouse_pos)
             if hovered:
                 self.btn_offsets[i] += (target_offset - self.btn_offsets[i]) * anim_speed
             else:

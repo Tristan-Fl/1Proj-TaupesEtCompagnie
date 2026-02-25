@@ -1,20 +1,24 @@
 import pygame
 from .utils import load_background
 
+
 class custom_boards_scene:
-    ZOOM_TARGET = 1.65
+    ZOOM_TARGET = 1.65  # Zoom pour menu serré
+
     def __init__(self, director):
         self.director = director
-        self.font_title = pygame.font.Font(None, 90)
-        self.font_btn = pygame.font.Font(None, 42)
+        self.font_title = pygame.font.Font(None, 90)  # Titre
+        self.font_btn = pygame.font.Font(None, 42)  # Boutons
         self.bg_image = load_background(self.director.screen)
 
-        self.board_choices = [3, 4, 5, 6]
+        self.board_choices = [3, 4, 5, 6]  # Options plateaux
+        # Boutons: "3 BOARDS", "4 BOARDS"..., "BACK"
         self.btn_labels = [f"{n} BOARDS" for n in self.board_choices] + ["BACK"]
         self.btn_rects = []
-        self.btn_offsets = [0.0] * len(self.btn_labels)
+        self.btn_offsets = [0.0] * len(self.btn_labels)  # Animation
 
     def handle_event(self, event):
+        # Clic → choix nb plateaux ou back
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             for i, (label, rect) in enumerate(zip(self.btn_labels, self.btn_rects)):
                 if rect.collidepoint(event.pos):
@@ -22,6 +26,7 @@ class custom_boards_scene:
                         from .mode_menu import mode_menu_scene
                         self.director.change_scene(mode_menu_scene)
                     else:
+                        # Mode custom + nb plateaux → menu joueurs
                         n = self.board_choices[i]
                         self.director.game_config = {"mode": "custom", "boards": n}
                         from .players_menu import players_scene
@@ -31,6 +36,7 @@ class custom_boards_scene:
         pass
 
     def draw(self, screen):
+        # Fond + zoom
         if self.bg_image.get_size() != screen.get_size():
             self.bg_image = load_background(screen)
         from .utils import draw_background_zoomed
@@ -38,9 +44,11 @@ class custom_boards_scene:
 
         w, h = screen.get_size()
 
+        # Titre long
         title_surf = self.font_title.render("NUMBER OF BOARDS", True, (240, 255, 255))
         screen.blit(title_surf, (60, int(h * 0.08)))
 
+        # BOUTONS CENTRÉS: système standard
         btn_w, btn_h = 320, 60
         spacing = 18
         margin_left = 60
@@ -56,10 +64,8 @@ class custom_boards_scene:
             base_x = margin_left
             y = start_y + i * (btn_h + spacing)
 
-            hovered = pygame.Rect(
-                base_x + self.btn_offsets[i], y, btn_w, btn_h
-            ).collidepoint(mouse_pos)
-
+            # Survol + animation décalage
+            hovered = pygame.Rect(base_x + self.btn_offsets[i], y, btn_w, btn_h).collidepoint(mouse_pos)
             if hovered:
                 self.btn_offsets[i] += (target_offset - self.btn_offsets[i]) * anim_speed
             else:
