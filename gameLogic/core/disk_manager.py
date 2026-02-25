@@ -1,5 +1,5 @@
 import random
-from ghgh.disk import Disk
+from gameLogic.disk import Disk
 
 class DiskManager:
 

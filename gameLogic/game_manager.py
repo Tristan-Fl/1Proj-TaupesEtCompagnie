@@ -1,7 +1,7 @@
 from board.hexagonal_grid import HexGrid
-from ghgh.core.disk_manager import DiskManager
-from ghgh.player import Player
-from ghgh.core.action_rules import ActionRules
+from gameLogic.core.disk_manager import DiskManager
+from gameLogic.player import Player
+from gameLogic.core.action_rules import ActionRules
 
 class GameManager:
     def __init__(self, board: HexGrid, state):
