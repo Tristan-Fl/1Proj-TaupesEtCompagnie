@@ -1,11 +1,18 @@
 import pygame
 
-def load_background(screen):
-    bg = pygame.image.load("ui/assets/bg/spy_bg.png").convert()
-    return pygame.transform.scale(bg, screen.get_size())
+_bg_original = None
 
-def load_background_raw(path="ui/assets/bg/spy_bg.png"):
-    return pygame.image.load(path).convert()
+def load_background(screen):
+    global _bg_original
+    if _bg_original is None:
+        _bg_original = pygame.image.load("ui/assets/bg/spy_bg.jpg").convert()
+    return pygame.transform.smoothscale(_bg_original, screen.get_size())
+
+def load_background_raw():
+    global _bg_original
+    if _bg_original is None:
+        _bg_original = pygame.image.load("ui/assets/bg/spy_bg.jpg").convert()
+    return _bg_original
 
 def draw_background_zoomed(screen, bg_image, zoom):
     w, h = screen.get_size()

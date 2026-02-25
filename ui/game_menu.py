@@ -86,6 +86,11 @@ class game_scene:
         self.bg_hex_pos = (0, 0)
         self._last_grid_rect = None
 
+        self._show_quit_confirm = False
+        # Init rects popup (évite AttributeError si clic avant premier draw)
+        self._confirm_yes_rect = pygame.Rect(0, 0, 0, 0)
+        self._confirm_no_rect = pygame.Rect(0, 0, 0, 0)
+
     def _load_assets(self, size):
         asset_files = {
             'pawn_red':    'pion_rouge.png',
@@ -214,11 +219,22 @@ class game_scene:
 
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            if self.back_rect.collidepoint(event.pos):
-                from .menu import main_menu_scene
-                self.director.change_scene(main_menu_scene)
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-            self.current_player = (self.current_player + 1) % self.n_players
+            if self._show_quit_confirm:
+                if self._confirm_yes_rect.collidepoint(event.pos):
+                    from .menu import main_menu_scene
+                    self.director.change_scene(main_menu_scene)
+                elif self._confirm_no_rect.collidepoint(event.pos):
+                    self._show_quit_confirm = False
+                return
+            else:
+                if self.back_rect.collidepoint(event.pos):
+                    self._show_quit_confirm = True
+
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_ESCAPE:
+                self._show_quit_confirm = not self._show_quit_confirm
+            if event.key == pygame.K_SPACE and not self._show_quit_confirm:
+                self.current_player = (self.current_player + 1) % self.n_players
 
     def update(self):
         pass
@@ -313,8 +329,42 @@ class game_scene:
         py += 95
         self._box(screen, px, py, bw, 75, "placeholder board actif")
 
+        # Popup confirmation quitter (par-dessus tout)
+        if self._show_quit_confirm:
+            self._draw_quit_popup(screen)
+
     def _box(self, screen, x, y, w, h, label):
         box = pygame.Rect(x, y, w, h)
         pygame.draw.rect(screen, (22,22,42), box, border_radius=8)
         pygame.draw.rect(screen, (55,55,80), box, 1, border_radius=8)
         screen.blit(self.font_ui.render(label, True, (100,100,130)), (x+12, y+8))
+
+    def _draw_quit_popup(self, screen):
+        w, h = screen.get_size()
+
+        overlay = pygame.Surface((w, h), pygame.SRCALPHA)
+        overlay.fill((0, 0, 0, 200))
+        screen.blit(overlay, (0, 0))
+
+        box_w, box_h = 420, 200
+        box = pygame.Rect(0, 0, box_w, box_h)
+        box.center = (w//2, h//2)
+        pygame.draw.rect(screen, (20, 20, 38), box, border_radius=14)
+        pygame.draw.rect(screen, (80, 80, 140), box, 2, border_radius=14)
+
+        font_msg = pygame.font.Font(None, 38)
+        msg = font_msg.render("Quit to menu ?", True, (240, 255, 255))
+        screen.blit(msg, msg.get_rect(center=(w//2, box.top+55)))
+
+        btn_w, btn_h = 140, 48
+        self._confirm_yes_rect = pygame.Rect(0, 0, btn_w, btn_h)
+        self._confirm_yes_rect.center = (w//2-85, box.top+135)
+        pygame.draw.rect(screen, (180, 50, 50), self._confirm_yes_rect, border_radius=8)
+        yes_surf = self.font_ui.render("YES", True, (255, 255, 255))
+        screen.blit(yes_surf, yes_surf.get_rect(center=self._confirm_yes_rect.center))
+
+        self._confirm_no_rect = pygame.Rect(0, 0, btn_w, btn_h)
+        self._confirm_no_rect.center = (w//2+85, box.top+135)
+        pygame.draw.rect(screen, (50, 130, 50), self._confirm_no_rect, border_radius=8)
+        no_surf = self.font_ui.render("NO", True, (255, 255, 255))
+        screen.blit(no_surf, no_surf.get_rect(center=self._confirm_no_rect.center))

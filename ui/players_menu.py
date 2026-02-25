@@ -3,7 +3,7 @@ from .utils import load_background
 
 
 class players_scene:
-    ZOOM_TARGET = 1.85  # Zoom serré pour boutons
+    ZOOM_TARGET = 2  # Zoom serré pour boutons
 
     def __init__(self, director):
         self.director = director

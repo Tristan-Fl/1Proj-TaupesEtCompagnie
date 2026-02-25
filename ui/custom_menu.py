@@ -3,7 +3,7 @@ from .utils import load_background
 
 
 class custom_boards_scene:
-    ZOOM_TARGET = 1.65  # Zoom pour menu serré
+    ZOOM_TARGET = 1.75  # Zoom pour menu serré
 
     def __init__(self, director):
         self.director = director
