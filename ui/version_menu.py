@@ -29,8 +29,8 @@ class versions_scene:
                         from .orientation_menu import orientation_scene
                         self.director.change_scene(orientation_scene)
                     else:
-                        from .game_menu import game_scene
-                        self.director.change_scene(game_scene)
+                        from .loading import loading_scene
+                        self.director.change_scene(loading_scene)
             # Clic BACK
             if self._back_rect.collidepoint(event.pos):
                 from .players_menu import players_scene
