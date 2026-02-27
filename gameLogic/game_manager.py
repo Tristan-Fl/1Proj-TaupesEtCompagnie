@@ -19,13 +19,15 @@ class GameManager:
         self.__disk_see = 1
         self.__rules = ActionRules(self.__board)
 
-        # État du jeu
         self.__phase = "PLACEMENT"
         self.__disk_value = None
         self.__selected_pawn = None
 
         self.__game_over = False
         self.__winner = None
+
+        self.__disk_value = None
+        self.__current_disk = None
 
     def init_players(self, n_players):
         for i in range(n_players):
@@ -52,26 +54,23 @@ class GameManager:
         return self.__winner
 
     def next_player(self):
+        if self.__disk_value is not None:
+            self.cancel_disk()
         self.__current_player_index = (self.__current_player_index + 1) % len(self.__players)
-
         self.__disk_value = None
         self.__selected_pawn = None
-
         self.check_and_reset(self.get_current_player())
 
     def place_pawn(self, tile):
         pawn = Pawn(self.__current_player_index, tile)
         if self.__phase != "PLACEMENT":
             return False
-
         if tile is None:
             return False
-
         if tile.get_hole() or tile.get_special() or tile.is_occupied():
             return False
 
         tile.set_pawn(pawn)
-
         self.get_current_player().set_pawn(pawn)
 
         if self.all_pawns_placed():
@@ -84,7 +83,6 @@ class GameManager:
 
     def all_pawns_placed(self):
         n = len(self.__players)
-
         if n == 2:
             required = 10
         elif n == 3:
@@ -95,7 +93,6 @@ class GameManager:
         for player in self.__players:
             if len(player.get_pawn_list()) < required:
                 return False
-
         return True
 
     def pick_disk(self, index):
@@ -108,6 +105,7 @@ class GameManager:
         if not disk:
             return None
 
+        self.__current_disk = disk
         self.__disk_value = disk.get_value()
 
         if self.__rules.can_pass_turn(player, self.__disk_value):
@@ -122,15 +120,17 @@ class GameManager:
         if not hidden_disks:
             self.__disk_manager.reset_disks(player)
 
+    def reset_to_select(self):
+        self.__phase = "SELECT_PAWN"
+        self.__selected_pawn = None
+
     def select_pawn(self, pawn):
         if self.__phase != "SELECT_PAWN":
             return False
-
         if pawn.get_player() != self.get_current_player().get_id():
             return False
 
-        moves = self.__rules.possible_moves(pawn.get_tile(),self.__disk_value)
-
+        moves = self.__rules.possible_moves(pawn.get_tile(), self.__disk_value)
         if not moves:
             return False
 
@@ -143,18 +143,13 @@ class GameManager:
             return False
 
         pawn = self.__selected_pawn
-
-        possible_tiles = self.__rules.possible_moves(
-            pawn.get_tile(),
-            self.__disk_value
-        )
+        possible_tiles = self.__rules.possible_moves(pawn.get_tile(), self.__disk_value)
 
         if destination_tile not in possible_tiles:
             return False
 
         old_tile = pawn.get_tile()
         old_tile.remove_pawn()
-
         destination_tile.set_pawn(pawn)
         pawn.set_tile(destination_tile)
 
@@ -168,11 +163,14 @@ class GameManager:
     def end_turn(self):
         if self.__phase != "END_TURN":
             return False
-
         self.next_player()
         self.__phase = "WAIT_DISK"
-
         return True
+
+    def cancel_disk(self):
+        if self.__current_disk is not None:
+            self.__current_disk.hide()
+            self.__current_disk = None
 
     def change_grid(self):
         if self.__phase != "GRID_OVER":
@@ -189,17 +187,11 @@ class GameManager:
         self.__board.initialise_level()
         self.__board.get_grid()
         self.__board.initialise_board()
-
         self.__phase = "WAIT_DISK"
         return True
 
     def compute_winner(self):
-        alive_players = [
-            p for p in self.__players
-            if len(p.get_pawn_list()) > 0
-        ]
-
+        alive_players = [p for p in self.__players if len(p.get_pawn_list()) > 0]
         if alive_players:
             self.__winner = alive_players[0]
-
         self.__game_over = True

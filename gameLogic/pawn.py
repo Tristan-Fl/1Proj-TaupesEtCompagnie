@@ -3,11 +3,9 @@ class Pawn:
         self.__player_id = player
         self.__tile = tile
 
-    # player
     def get_player(self):
         return self.__player_id
 
-    # tile
     def get_tile(self):
         return self.__tile
 

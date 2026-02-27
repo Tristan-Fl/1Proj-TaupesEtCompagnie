@@ -37,7 +37,7 @@ class loading_scene:
                 self._dot_timer = 0
                 self._dot_count = (self._dot_count+1)%4
 
-            if self._timer >= 150:
+            if self._timer >= 90:
                 self._phase = "launch"
 
         elif self._phase == "launch":
