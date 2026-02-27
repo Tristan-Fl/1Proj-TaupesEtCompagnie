@@ -39,7 +39,6 @@ class DiskManager:
     def pick_random_hidden_disk(self, player, index):
         disks = player.get_disk_list()
         if disks[index].is_hidden():
-            print(f"Disk value: {disks[index].get_value()}")
             disks[index].reveal()
             return disks[index]
         return None

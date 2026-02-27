@@ -2,52 +2,88 @@ from board.hexagonal_grid import HexGrid
 from gameLogic.core.disk_manager import DiskManager
 from gameLogic.player import Player
 from gameLogic.core.action_rules import ActionRules
+from gameLogic.pawn import Pawn
+from board.tile import Tile
+
+import random
+
 
 class GameManager:
-    def __init__(self, board: HexGrid, state):
+
+    def __init__(self, board: HexGrid):
         self.__board = board
         self.__players = []
         self.__current_player_index = 0
 
         self.__disk_manager = DiskManager()
-        self.__current_disk_value = None
-
-        self.__state = state
-
+        self.__disk_see = 1
         self.__rules = ActionRules(self.__board)
 
-    # Initialisation des joueurs
+        # État du jeu
+        self.__phase = "PLACEMENT"
+        self.__disk_value = None
+        self.__selected_pawn = None
+
+        self.__game_over = False
+        self.__winner = None
+
     def init_players(self, n_players):
         for i in range(n_players):
             player = Player(i)
             self.__disk_manager.create_disk(player)
             self.__players.append(player)
-        self.__state.set_players(self.__players)
 
-    # Phase de placement
-    def place_pawn(self, pawn, tile):
-        if self.__state.get_phase() != "PLACEMENT":
+    def get_phase(self):
+        return self.__phase
+
+    def get_current_player(self):
+        return self.__players[self.__current_player_index]
+
+    def get_disk_value(self):
+        return self.__disk_value
+
+    def get_selected_pawn(self):
+        return self.__selected_pawn
+
+    def is_game_over(self):
+        return self.__game_over
+
+    def get_winner(self):
+        return self.__winner
+
+    def next_player(self):
+        self.__current_player_index = (self.__current_player_index + 1) % len(self.__players)
+
+        self.__disk_value = None
+        self.__selected_pawn = None
+
+        self.check_and_reset(self.get_current_player())
+
+    def place_pawn(self, tile):
+        pawn = Pawn(self.__current_player_index, tile)
+        if self.__phase != "PLACEMENT":
+            return False
+
+        if tile is None:
             return False
 
         if tile.get_hole() or tile.get_special() or tile.is_occupied():
             return False
 
         tile.set_pawn(pawn)
-        pawn.set_tile(tile)
 
-        player = self.__state.get_current_player()
-        player.add_pawn(pawn)
+        self.get_current_player().set_pawn(pawn)
 
-        # Joueur suivant
-        self.__state.next_player()
-
-        if self._all_pawns_placed():
-            self.__state.set_phase("WAIT_DISK")
+        if self.all_pawns_placed():
+            self.next_player()
+            self.__phase = "WAIT_DISK"
+        else:
+            self.next_player()
 
         return True
 
-    def _all_pawns_placed(self):
-        n = len(self.__state.get_players())
+    def all_pawns_placed(self):
+        n = len(self.__players)
 
         if n == 2:
             required = 10
@@ -56,109 +92,114 @@ class GameManager:
         else:
             required = 6
 
-        for player in self.__state.get_players():
+        for player in self.__players:
             if len(player.get_pawn_list()) < required:
                 return False
+
         return True
 
-    # Phase de disque
-    def pick_disk(self):
-        if self.__state.get_phase() != "WAIT_DISK":
+    def pick_disk(self, index):
+        if self.__phase != "WAIT_DISK":
             return None
 
-        player = self.__state.get_current_player()
-        disk = player.pick_random_hidden_disk()
+        player = self.get_current_player()
+        disk = self.__disk_manager.pick_random_hidden_disk(player, index)
+
         if not disk:
             return None
 
-        value = disk.get_value()
-        self.__state.set_disk_value(value)
+        self.__disk_value = disk.get_value()
 
-        if self.__rules.can_pass_turn(player, value, self.__state.get_phase()):
-            self.__state.set_phase("END_TURN")
+        if self.__rules.can_pass_turn(player, self.__disk_value):
+            self.__phase = "END_TURN"
         else:
-            self.__state.set_phase("SELECT_PAWN")
+            self.__phase = "SELECT_PAWN"
 
-        return value
+        return self.__disk_value
 
-    # Sélection d’un pion
+    def check_and_reset(self, player):
+        hidden_disks = [d for d in player.get_disk_list() if d.is_hidden()]
+        if not hidden_disks:
+            self.__disk_manager.reset_disks(player)
+
     def select_pawn(self, pawn):
-        if self.__state.get_phase() != "SELECT_PAWN":
+        if self.__phase != "SELECT_PAWN":
             return False
 
-        player = self.__state.get_current_player()
-        if pawn.get_player() != player:
+        if pawn.get_player() != self.get_current_player().get_id():
             return False
 
-        moves = self.__rules.possible_moves(pawn.get_tile(), self.__state.get_disk_value())
+        moves = self.__rules.possible_moves(pawn.get_tile(),self.__disk_value)
+
         if not moves:
             return False
 
-        self.__state.set_selected_pawn(pawn)
-        self.__state.set_phase("MOVE")
+        self.__selected_pawn = pawn
+        self.__phase = "MOVE"
         return True
 
-    # Mouvement du pion
     def move_pawn(self, destination_tile):
-        if self.__state.get_phase() != "MOVE":
+        if self.__phase != "MOVE":
             return False
 
-        pawn = self.__state.get_selected_pawn()
-        possible_tiles = self.__rules.possible_moves(pawn.get_tile(), self.__state.get_disk_value())
+        pawn = self.__selected_pawn
+
+        possible_tiles = self.__rules.possible_moves(
+            pawn.get_tile(),
+            self.__disk_value
+        )
 
         if destination_tile not in possible_tiles:
             return False
 
-        # Déplacement
         old_tile = pawn.get_tile()
         old_tile.remove_pawn()
 
         destination_tile.set_pawn(pawn)
         pawn.set_tile(destination_tile)
 
-        # Vérification fin de plateau
         if self.__rules.check_plateau_completion():
-            self.__state.set_phase("GRID_OVER")
+            self.__phase = "GRID_OVER"
         else:
-            self.__state.set_phase("END_TURN")
+            self.__phase = "END_TURN"
 
         return True
 
-    # Fin de tour
     def end_turn(self):
-        if self.__state.get_phase() != "END_TURN":
+        if self.__phase != "END_TURN":
             return False
 
-        self.__state.next_player()
-        self.__state.set_phase("WAIT_DISK")
+        self.next_player()
+        self.__phase = "WAIT_DISK"
+
         return True
 
-    # Changement de plateau
     def change_grid(self):
-        if self.__state.get_phase() != "GRID_OVER":
+        if self.__phase != "GRID_OVER":
             return False
 
-        level = self.__state.get_board().get_level()
-        self.__state.get_board().set_level(level + 1)
+        level = self.__board.get_level()
+        self.__board.set_level(level + 1)
 
-        if self.__state.get_board().get_level() == 5:
-            self.__state.set_phase("GAME_OVER")
+        if self.__board.get_level() == 5:
+            self.__phase = "GAME_OVER"
             self.compute_winner()
             return True
 
-        self.__state.get_board().initialise_level()
-        self.__state.get_board().get_grid()
-        self.__state.get_board().initialise_board()
+        self.__board.initialise_level()
+        self.__board.get_grid()
+        self.__board.initialise_board()
 
-        self.__state.set_phase("WAIT_DISK")
+        self.__phase = "WAIT_DISK"
         return True
 
-    # Calcul du gagnant
     def compute_winner(self):
-        alive_players = [p for p in self.__state.get_players() if len(p.get_pawn_list()) > 0]
+        alive_players = [
+            p for p in self.__players
+            if len(p.get_pawn_list()) > 0
+        ]
 
         if alive_players:
-            winner = alive_players[0]
-            self.__state.set_winner(winner)
+            self.__winner = alive_players[0]
 
-        self.__state.set_game_over(True)
+        self.__game_over = True

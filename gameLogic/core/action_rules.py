@@ -9,11 +9,9 @@
 #Si tous les pions d'un joueur sont dans des trous, il peut cependant choisir de passer son tour afin de ne pas perdre ses positions.
 #Si un joueur ne peut déplacer aucun de ses pions, il doit nécessairement passer son tour.
 
-from board.hexagonal_grid import HexGrid
-
 class ActionRules:
-    def __init__(self, board: HexGrid):
-        self.__board = board.get_board()
+    def __init__(self, board):
+        self.__board = board
         self.__directions = [
             (+1, -1, 0), (+1, 0, -1), (0, +1, -1),
             (-1, +1, 0), (-1, 0, +1), (0, -1, +1)
@@ -76,9 +74,7 @@ class ActionRules:
 
 
     # Vérifie si le joueur peut passer son tour
-    def can_pass_turn(self, player, disk_value, game_state):
-        if game_state == "PLACEMENT":
-            return False
+    def can_pass_turn(self, player, disk_value):
         pawns = player.get_pawn_list()
         all_in_holes = True
         any_move_possible = False

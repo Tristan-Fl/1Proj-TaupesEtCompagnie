@@ -1,6 +1,8 @@
 import pygame
 import math
 import os
+
+from gameLogic.game_manager import GameManager
 from .utils import load_background
 from board.tile import Tile
 from board.hexagonal_grid import HexGrid
@@ -70,11 +72,15 @@ class game_scene:
         self.back_rect = pygame.Rect(10, 8, 90, 34)
 
         self.grid_obj = HexGrid(1)
-        self.grid_obj.initialise_level()
-        self.grid_obj.get_grid()
-        self.grid_obj.initialise_board()
+        level = self.grid_obj.get_level()
+        self.grid_obj.initialisationComplete(level)
         board = self.grid_obj.get_board()
         self.all_tiles = get_all_tiles_flat(board)
+        self.__gameManager = GameManager(board)
+        self.__gameManager.init_players(self.n_players)
+        self.__diskValue = None
+
+        self.selected_tile = None
 
         self.IMAGES = {}
         self._load_assets(35)
@@ -93,11 +99,16 @@ class game_scene:
 
     def _load_assets(self, size):
         asset_files = {
-            'pawn_red':    'pion_rouge.png',
-            'pawn_yellow': 'pion_jaune.png',
-            'pawn_blue':   'pion_bleu.png',
-            'pawn_green':  'pion_vert.png',
-            'hole':        'assets/trap/trappe1.png',
+            'pawn_red': 'assets/pawn/pion_rouge.png',
+            'pawn_yellow': 'assets/pawn/pion_jaune.png',
+            'pawn_blue': 'assets/pawn/pion_bleu.png',
+            'pawn_green': 'assets/pawn/pion_vert.png',
+            'hole': 'assets/trap/trappe1.png',
+            'disk_return': 'assets/disk/disk_return.png',
+            'disk_1': 'assets/disk/disk1.png',
+            'disk_2': 'assets/disk/disk2.png',
+            'disk_3': 'assets/disk/disk3.png',
+            'disk_4': 'assets/disk/disk4.png'
         }
         for key, filename in asset_files.items():
             path = get_path(filename)
@@ -109,7 +120,9 @@ class game_scene:
                         max_side = int(d_in / math.sqrt(2) * 0.98)
                         img = scale_contain(img, max_side, max_side)
                     else:
-                        img = pygame.transform.smoothscale(img, (int(size * 1.1), int(size * 1.1)))
+                        d_in = math.sqrt(3) * size
+                        max_side = int(d_in / math.sqrt(2) * 1.20)
+                        img = scale_contain(img, max_side, max_side)
                     self.IMAGES[key] = img
                 except pygame.error:
                     print(f"Erreur chargement : {filename}")
@@ -185,10 +198,64 @@ class game_scene:
         self._load_assets(self.hex_size)
         self._last_grid_rect = grid_rect.copy()
 
+    def processPhase(self, mouse_pos):
+        tile = self.get_click_tile(mouse_pos)
+        if self.__gameManager.get_phase() == "PLACEMENT":
+            if tile:
+                placed = self.__gameManager.place_pawn(tile)
+                if not placed:
+                    self.selected_tile = tile
+                else:
+                    self.selected_tile = None
+                    self.current_player = self.__gameManager.get_current_player().get_id()
+
+
+        elif self.__gameManager.get_phase() == "WAIT_DISK":
+            clicked_disk = self._handle_disk_click(mouse_pos)
+            if clicked_disk and clicked_disk.is_hidden():
+                player = self.__gameManager.get_current_player()
+                disks = player.get_disk_list()
+                index = None
+                for i in range(len(disks)):
+                    if disks[i] == clicked_disk:
+                        index = i
+                value = self.__gameManager.pick_disk(index)
+                if value is not None:
+                    self.current_player = self.__gameManager.get_current_player().get_id()
+
+
+        elif self.__gameManager.get_phase() == "SELECT_PAWN":
+            if tile and tile.is_occupied():
+                pawn = tile.get_pawn()
+                selected = self.__gameManager.select_pawn(pawn)
+                if selected:
+                    self.selected_tile = tile
+
+        elif self.__gameManager.get_phase() == "MOVE":
+            if tile:
+                moved = self.__gameManager.move_pawn(tile)
+                if moved:
+                    self.selected_tile = None
+                    # après le move, end_turn automatiquement
+                    self.__gameManager.end_turn()
+                    self.current_player = self.__gameManager.get_current_player().get_id()
+
+
+
+    def _handle_disk_click(self, mouse_pos):
+        current_player = self.__gameManager.get_current_player()
+        disks = current_player.get_disk_list()
+
+        for rect, i in self._disk_rects:
+            if rect.collidepoint(mouse_pos):
+                return disks[i]
+
+        return None
+
     def _hex_to_pixel(self, q, r):
         x = self.hex_size * (math.sqrt(3) * q + math.sqrt(3) / 2 * r) + self.offset_x
         y = self.hex_size * (3 / 2 * r) + self.offset_y
-        return (x, y)
+        return x, y
 
     def _draw_hexagon(self, surface, color, center, opacity=120):
         size = self.hex_size
@@ -202,7 +269,57 @@ class game_scene:
         pygame.draw.polygon(temp, (255, 255, 255, 50), points, 1)
         surface.blit(temp, (center[0] - size, center[1] - size))
 
-    def _get_hovered_tile(self, mouse_pos):
+    def _draw_disk_panel(self, screen, x, y, w, h):
+        box = pygame.Rect(x, y, w, h)
+        pygame.draw.rect(screen, (22, 22, 42), box, border_radius=8)
+        pygame.draw.rect(screen, (55, 55, 80), box, 1, border_radius=8)
+
+        label = self.font_ui.render("Disques", True, (100, 100, 130))
+        screen.blit(label, (x + 12, y + 8))
+
+        current_player = self.__gameManager.get_current_player()
+        disks = current_player.get_disk_list()
+
+        if not disks:
+            return
+
+        disk_size = 70
+        padding = 6
+        disks_per_row = 3
+        start_x = x + (w - (disks_per_row * (disk_size + padding) - padding)) // 2
+        disk_y_start = y + 45
+
+        self._disk_rects = []  # reset
+
+        for i, disk in enumerate(disks):
+            col = i % disks_per_row
+            row = i // disks_per_row
+            disk_x = start_x + col * (disk_size + padding)
+            disk_y = disk_y_start + row * (disk_size + padding)
+
+            self._disk_rects.append((pygame.Rect(disk_x, disk_y, disk_size, disk_size), i))
+
+            cx = disk_x + disk_size // 2
+            cy = disk_y + disk_size // 2
+
+            if disk.is_hidden():
+                key = 'disk_return'
+            else:
+                key = f'disk_{disk.get_value()}'
+
+            if key in self.IMAGES:
+                img = pygame.transform.smoothscale(self.IMAGES[key], (disk_size, disk_size))
+                screen.blit(img, (disk_x, disk_y))
+            else:
+                color = (80, 80, 120) if disk.is_hidden() else (180, 140, 60)
+                pygame.draw.circle(screen, color, (cx, cy), disk_size // 2)
+                if not disk.is_hidden():
+                    val_surf = self.font_ui.render(str(disk.get_value()), True, (255, 255, 255))
+                    screen.blit(val_surf, val_surf.get_rect(center=(cx, cy)))
+
+        return box
+
+    def get_click_tile(self, mouse_pos):
         mx, my = mouse_pos
         closest = None
         best = 10**18
@@ -229,6 +346,8 @@ class game_scene:
             else:
                 if self.back_rect.collidepoint(event.pos):
                     self._show_quit_confirm = True
+            self.processPhase(event.pos)
+
 
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
@@ -281,12 +400,6 @@ class game_scene:
             pos = self._hex_to_pixel(q, r)
             self._draw_hexagon(screen, get_tile_color(tile), pos, opacity=0)
 
-        hovered = self._get_hovered_tile(mouse)
-        if hovered:
-            q, r, _ = hovered.get_qrs()
-            pos = self._hex_to_pixel(q, r)
-            self._draw_hexagon(screen, get_tile_color(hovered), pos, opacity=155)
-
         for tile in self.all_tiles:
             if tile.get_hole() and 'hole' in self.IMAGES:
                 q, r, _ = tile.get_qrs()
@@ -294,12 +407,14 @@ class game_scene:
                 img = self.IMAGES['hole']
                 screen.blit(img, img.get_rect(center=pos))
 
+        PAWN_KEYS = {0: 'pawn_red', 1: 'pawn_blue', 2: 'pawn_green', 3: 'pawn_yellow'}
+
         for tile in self.all_tiles:
             if tile.is_occupied():
                 q, r, _ = tile.get_qrs()
                 pos = self._hex_to_pixel(q, r)
                 pawn = tile.get_pawn()
-                pawn_key = getattr(pawn, 'image_key', 'pawn_red')
+                pawn_key = PAWN_KEYS.get(pawn.get_player(), 'pawn_red')
                 if pawn_key in self.IMAGES:
                     img = self.IMAGES[pawn_key]
                     screen.blit(img, img.get_rect(center=pos))
@@ -325,8 +440,8 @@ class game_scene:
             py += 68
         py += 12
 
-        self._box(screen, px, py, bw, 85, "placeholder disc")
-        py += 95
+        self._draw_disk_panel(screen, px, py, bw, 200)
+        py += 210
         self._box(screen, px, py, bw, 75, "placeholder board actif")
 
         # Popup confirmation quitter (par-dessus tout)
