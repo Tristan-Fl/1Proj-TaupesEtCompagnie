@@ -238,6 +238,7 @@ class game_scene:
         self.disk_rects = []
 
         active_disk_value = self.gameManager.get_disk_value()
+
         if active_disk_value is not None and phase in ("SELECT_PAWN", "MOVE", "END_TURN"):
             big_size = min(w - 40, 100)
             big_rect = pygame.Rect(x + (w - big_size) // 2, y + 35, big_size, big_size)
@@ -259,46 +260,43 @@ class game_scene:
             val_label = self.font_phase.render(f"VALUE  {active_disk_value}", True, (255, 210, 80))
             screen.blit(val_label, val_label.get_rect(centerx=x + w // 2, top=big_rect.bottom + 6))
 
-            disk_y_start = big_rect.bottom + 38
         else:
+            disk_size = min(70, (w - 40) // 3 - 10)
+            padding = 10
+            disks_per_row = 3
+            total_row_w = disks_per_row * disk_size + (disks_per_row - 1) * padding
+            start_x = x + (w - total_row_w) // 2
             disk_y_start = y + 38
 
-        disk_size = min(70, (w - 40) // 3 - 10)
-        padding = 10
-        disks_per_row = 3
-        total_row_w = disks_per_row * disk_size + (disks_per_row - 1) * padding
-        start_x = x + (w - total_row_w) // 2
+            for i, disk in enumerate(disks):
+                col = i % disks_per_row
+                row = i // disks_per_row
+                disk_x = start_x + col * (disk_size + padding)
+                disk_y = disk_y_start + row * (disk_size + padding)
+                rect = pygame.Rect(disk_x, disk_y, disk_size, disk_size)
+                self.disk_rects.append((rect, i))
 
-        for i, disk in enumerate(disks):
-            col = i % disks_per_row
-            row = i // disks_per_row
-            disk_x = start_x + col * (disk_size + padding)
-            disk_y = disk_y_start + row * (disk_size + padding)
-            rect = pygame.Rect(disk_x, disk_y, disk_size, disk_size)
-            self.disk_rects.append((rect, i))
+                hovered = rect.collidepoint(mouse_pos) and phase == "WAIT_DISK"
+                alpha = 255 if disk.is_hidden() else 80
 
-            cx = disk_x + disk_size // 2
-            cy = disk_y + disk_size // 2
+                if hovered:
+                    glow = pygame.Surface((disk_size + 10, disk_size + 10), pygame.SRCALPHA)
+                    glow.fill((255, 255, 255, 40))
+                    screen.blit(glow, (disk_x - 5, disk_y - 5))
+                    pygame.draw.rect(screen, (255, 255, 255),
+                                     pygame.Rect(disk_x - 3, disk_y - 3, disk_size + 6, disk_size + 6), 2,
+                                     border_radius=8)
 
-            hovered = rect.collidepoint(mouse_pos) and phase == "WAIT_DISK"
-            alpha = 255 if disk.is_hidden() else 80
-
-            if hovered:
-                glow = pygame.Surface((disk_size + 10, disk_size + 10), pygame.SRCALPHA)
-                glow.fill((255, 255, 255, 40))
-                screen.blit(glow, (disk_x - 5, disk_y - 5))
-                pygame.draw.rect(screen, (255, 255, 255), pygame.Rect(disk_x - 3, disk_y - 3, disk_size + 6, disk_size + 6), 2, border_radius=8)
-
-            key = 'disk_return' if disk.is_hidden() else f'disk_{disk.get_value()}'
-            if key in self.IMAGES:
-                img = pygame.transform.smoothscale(self.IMAGES[key], (disk_size, disk_size)).copy()
-                img.set_alpha(alpha)
-                screen.blit(img, (disk_x, disk_y))
-            else:
-                color = (80, 80, 120) if disk.is_hidden() else (100, 80, 40)
-                surf = pygame.Surface((disk_size, disk_size), pygame.SRCALPHA)
-                pygame.draw.circle(surf, (*color, alpha), (disk_size // 2, disk_size // 2), disk_size // 2)
-                screen.blit(surf, (disk_x, disk_y))
+                key = 'disk_return' if disk.is_hidden() else f'disk_{disk.get_value()}'
+                if key in self.IMAGES:
+                    img = pygame.transform.smoothscale(self.IMAGES[key], (disk_size, disk_size)).copy()
+                    img.set_alpha(alpha)
+                    screen.blit(img, (disk_x, disk_y))
+                else:
+                    color = (80, 80, 120) if disk.is_hidden() else (100, 80, 40)
+                    surf = pygame.Surface((disk_size, disk_size), pygame.SRCALPHA)
+                    pygame.draw.circle(surf, (*color, alpha), (disk_size // 2, disk_size // 2), disk_size // 2)
+                    screen.blit(surf, (disk_x, disk_y))
 
         return box
 
