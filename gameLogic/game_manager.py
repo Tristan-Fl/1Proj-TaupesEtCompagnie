@@ -28,6 +28,7 @@ class GameManager:
 
         self.__disk_value = None
         self.__current_disk = None
+        self.__skipped = False
 
     def init_players(self, n_players):
         for i in range(n_players):
@@ -54,10 +55,12 @@ class GameManager:
         return self.__winner
 
     def next_player(self):
-        if self.__disk_value is not None:
+        if self.__skipped and self.__current_disk is not None:
             self.cancel_disk()
+        self.__skipped = False
         self.__current_player_index = (self.__current_player_index + 1) % len(self.__players)
         self.__disk_value = None
+        self.__current_disk = None
         self.__selected_pawn = None
         self.check_and_reset(self.get_current_player())
 
@@ -110,8 +113,10 @@ class GameManager:
 
         if self.__rules.can_pass_turn(player, self.__disk_value):
             self.__phase = "END_TURN"
+            self.__skipped = True
         else:
             self.__phase = "SELECT_PAWN"
+            self.__skipped = False
 
         return self.__disk_value
 
