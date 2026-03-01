@@ -70,7 +70,7 @@ class game_scene:
         config = self.director.game_config
         self.n_players = config.get("players")
         self.game_mode = config.get("mode", "classic")
-        self.n_boards = config.get("boards")
+        self.n_boards = config.get("boards") or 4
         self.version = config.get("version", "local")
 
         self.player_colors = [(220,70,70),(70,120,220),(70,200,70),(220,190,60)]
@@ -104,6 +104,9 @@ class game_scene:
         self.confirm_yes_rect = pygame.Rect(0, 0, 0, 0)
         self.confirm_no_rect = pygame.Rect(0, 0, 0, 0)
 
+        self.rotations = config.get("rotations", [0, 0, 0, 0])
+        self.current_board_index = 0
+
     def load_assets(self, size):
         asset_files = {
             'pawn_red':'assets/pawn/pion_rouge.png',
@@ -133,6 +136,15 @@ class game_scene:
                     self.IMAGES[key] = img
                 except pygame.error:
                     print(f"Erreur chargement : {filename}")
+
+    def rotate_coords(self, q, r, steps):
+        for _ in range(steps%6):
+            q, r =-r, q+r
+        return q, r
+
+    def on_board_change(self):
+        self.current_board_index = min(self.current_board_index+1, self.n_boards-1)
+        self.last_grid_rect = None
 
     def compute_grid_layout(self, grid_rect):
         cx = grid_rect.centerx
@@ -188,8 +200,10 @@ class game_scene:
         self.last_grid_rect = grid_rect.copy()
 
     def hex_to_pixel(self, q, r):
-        x = self.hex_size*(math.sqrt(3)*q + math.sqrt(3)/2*r) + self.offset_x
-        y = self.hex_size*(3/2*r) + self.offset_y
+        steps = self.rotations[self.current_board_index]
+        q, r = self.rotate_coords(q, r, steps)
+        x = self.hex_size*(math.sqrt(3)*q+math.sqrt(3)/2*r)+self.offset_x
+        y = self.hex_size*(3/2*r)+self.offset_y
         return x, y
 
     def draw_hexagon(self, surface, color, center, opacity=120, border_color=None, border_width=2):

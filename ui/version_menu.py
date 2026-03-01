@@ -3,7 +3,7 @@ from .utils import load_background
 
 
 class versions_scene:
-    ZOOM_TARGET = 2.2  # Zoom plus serré pour cette scène
+    ZOOM_TARGET = 2.2
 
     def __init__(self, director):
         self.director = director  # Gestionnaire scènes
