@@ -1,6 +1,7 @@
 import pygame
 from .utils import load_background, draw_background_zoomed
 
+# Chargement du plateau
 
 class loading_scene:
     ZOOM_TARGET = 4
@@ -37,7 +38,7 @@ class loading_scene:
                 self._dot_timer = 0
                 self._dot_count = (self._dot_count+1)%4
 
-            if self._timer >= 90:
+            if self._timer >= 60:
                 self._phase = "launch"
 
         elif self._phase == "launch":

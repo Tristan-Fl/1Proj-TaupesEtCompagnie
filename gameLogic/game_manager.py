@@ -39,6 +39,9 @@ class GameManager:
     def get_phase(self):
         return self.__phase
 
+    def set_phase(self, phase):
+        self.__phase = phase
+
     def get_current_player(self):
         return self.__players[self.__current_player_index]
 
@@ -47,6 +50,9 @@ class GameManager:
 
     def get_selected_pawn(self):
         return self.__selected_pawn
+
+    def set_selected_pawn(self, pawn):
+        self.__selected_pawn = pawn
 
     def is_game_over(self):
         return self.__game_over
@@ -89,7 +95,7 @@ class GameManager:
         if n == 2:
             required = 10
         elif n == 3:
-            required = 7
+            required = 1
         else:
             required = 6
 
@@ -134,11 +140,9 @@ class GameManager:
             return False
         if pawn.get_player() != self.get_current_player().get_id():
             return False
-
         moves = self.__rules.possible_moves(pawn.get_tile(), self.__disk_value)
         if not moves:
             return False
-
         self.__selected_pawn = pawn
         self.__phase = "MOVE"
         return True
@@ -195,8 +199,12 @@ class GameManager:
         self.__phase = "WAIT_DISK"
         return True
 
+
+
+
     def compute_winner(self):
         alive_players = [p for p in self.__players if len(p.get_pawn_list()) > 0]
         if alive_players:
             self.__winner = alive_players[0]
         self.__game_over = True
+        print("Game Finish")

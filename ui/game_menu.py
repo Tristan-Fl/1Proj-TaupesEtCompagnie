@@ -6,6 +6,7 @@ from gameLogic.game_manager import GameManager
 from .utils import load_background
 from board.tile import Tile
 from board.hexagonal_grid import HexGrid
+from gameLogic.core.action_rules import ActionRules
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -17,6 +18,7 @@ def dist2(a, b):
     dy = a[1]-b[1]
     return dx*dx + dy*dy
 
+# Affichage couleur hover
 COLORS = {
     'normal':(30, 30, 30),
     'hole':(30, 30, 30),
@@ -24,11 +26,12 @@ COLORS = {
     'occupied':(30, 30, 30),
 }
 
+
 PHASE_LABELS = {
-    "PLACEMENT":("PLACEMENT", (100, 200, 255)),
-    "WAIT_DISK":("PICK A DISK", (255, 200, 80)),
-    "SELECT_PAWN":("SELECT PAWN", (180, 120, 255)),
-    "MOVE":("MOVE PAWN", (100, 255, 150)),
+    'PLACEMENT':("PLACEMENT", (100, 200, 255)),
+    'WAIT_DISK':("PICK A DISK", (255, 200, 80)),
+    'SELECT_PAWN':("SELECT PAWN", (180, 120, 255)),
+    'MOVE':("MOVE PAWN", (100, 255, 150)),
 }
 
 def scale_contain(surface, max_w, max_h):
@@ -57,7 +60,6 @@ def get_all_tiles_flat(board):
                 tiles.append(tile)
     return tiles
 
-
 class game_scene:
     def __init__(self, director):
         self.director = director
@@ -84,10 +86,12 @@ class game_scene:
         self.grid_obj.initialisationComplete(level)
         board = self.grid_obj.get_board()
         self.all_tiles = get_all_tiles_flat(board)
-        self.gameManager = GameManager(board)
-        self.gameManager.init_players(self.n_players)
-        self.diskValue = None
+        self.__gameManager = GameManager(board)
+        self.__gameManager.init_players(self.n_players)
+        self.__action_rules = ActionRules(board)
+
         self.selected_tile = None
+
 
         self.IMAGES = {}
         self.load_assets(35)
@@ -220,7 +224,7 @@ class game_scene:
         surface.blit(temp, (center[0]-size, center[1]-size))
 
     def draw_phase_banner(self, screen, px, py, bw):
-        phase = self.gameManager.get_phase()
+        phase = self.__gameManager.get_phase()
         label, color = PHASE_LABELS.get(phase, (phase, (200, 200, 200)))
 
         box = pygame.Rect(px, py, bw, 38)
@@ -242,16 +246,16 @@ class game_scene:
         label = self.font_ui.render("DISKS", True, (120, 120, 160))
         screen.blit(label, (x + 12, y + 10))
 
-        current_player = self.gameManager.get_current_player()
+        current_player = self.__gameManager.get_current_player()
         disks = current_player.get_disk_list()
         if not disks:
             return box
 
-        phase = self.gameManager.get_phase()
+        phase = self.__gameManager.get_phase()
         mouse_pos = pygame.mouse.get_pos()
         self.disk_rects = []
 
-        active_disk_value = self.gameManager.get_disk_value()
+        active_disk_value = self.__gameManager.get_disk_value()
 
         if active_disk_value is not None and phase in ("SELECT_PAWN", "MOVE", "END_TURN"):
             big_size = min(w - 40, 100)
@@ -317,64 +321,75 @@ class game_scene:
     def processPhase(self, mouse_pos):
         tile = self.get_click_tile(mouse_pos)
 
-        if self.gameManager.get_phase() == "PLACEMENT":
+        if self.__gameManager.get_phase() == "PLACEMENT":
             if tile:
-                placed = self.gameManager.place_pawn(tile)
+                placed = self.__gameManager.place_pawn(tile)
                 if not placed:
                     self.selected_tile = tile
                 else:
                     self.selected_tile = None
-                    self.current_player = self.gameManager.get_current_player().get_id()
+                    self.current_player = self.__gameManager.get_current_player().get_id()
 
-        elif self.gameManager.get_phase() == "WAIT_DISK":
+
+        elif self.__gameManager.get_phase() == "WAIT_DISK":
             clicked_disk = self.handle_disk_click(mouse_pos)
             if clicked_disk and clicked_disk.is_hidden():
-                player = self.gameManager.get_current_player()
+                player = self.__gameManager.get_current_player()
                 disks = player.get_disk_list()
                 index = None
                 for i in range(len(disks)):
                     if disks[i] == clicked_disk:
                         index = i
-                value = self.gameManager.pick_disk(index)
+                value = self.__gameManager.pick_disk(index)
                 if value is not None:
-                    if self.gameManager.get_phase() == "END_TURN":
-                        self.end_turn()
-                    else:
-                        self.current_player = self.gameManager.get_current_player().get_id()
+                    self.current_player = self.__gameManager.get_current_player().get_id()
 
-        elif self.gameManager.get_phase() == "SELECT_PAWN":
+
+        elif self.__gameManager.get_phase() == "SELECT_PAWN":
             if tile and tile.is_occupied():
                 pawn = tile.get_pawn()
-                selected = self.gameManager.select_pawn(pawn)
+                selected = self.__gameManager.select_pawn(pawn)
                 if selected:
                     self.selected_tile = tile
                 else:
                     self.selected_tile = None
 
-        elif self.gameManager.get_phase() == "MOVE":
+
+        elif self.__gameManager.get_phase() == "MOVE":
             if tile and tile.is_occupied():
                 pawn = tile.get_pawn()
-                if pawn.get_player() == self.gameManager.get_current_player().get_id():
-                    self.gameManager.reset_to_select()
+                if pawn.get_player() == self.__gameManager.get_current_player().get_id():
+                    self.__gameManager.reset_to_select()
                     self.selected_tile = None
-                    selected = self.gameManager.select_pawn(pawn)
+                    selected = self.__gameManager.select_pawn(pawn)
                     if selected:
                         self.selected_tile = tile
                     return
-            if tile:
-                moved = self.gameManager.move_pawn(tile)
-                if moved:
-                    self.end_turn()
 
-    def end_turn(self):
-        if self.gameManager.get_phase() == "END_TURN":
-            self.gameManager.end_turn()
-        self.selected_tile = None
-        self.diskValue = None
-        self.current_player = self.gameManager.get_current_player().get_id()
+
+            if tile:
+                moved = self.__gameManager.move_pawn(tile)
+                if moved:
+                    self.selected_tile = None
+                    self.current_player = self.__gameManager.get_current_player().get_id()
+                    self.__gameManager.end_turn()
+
+        elif self.__gameManager.get_phase() == "GRID_OVER":
+            self.__gameManager.change_grid()
+
+
+
+    def pass_turn(self):
+        if self.__gameManager.get_phase() == "SELECT_PAWN":
+            if self.__action_rules.can_pass_turn(self.__gameManager.get_current_player(),self.__gameManager.get_disk_value()):
+                self.selected_tile = None
+                self.__gameManager.next_player()
+                self.current_player = self.__gameManager.get_current_player().get_id()
+                self.__gameManager.set_phase("WAIT_DISK")
+                #'''hide disk'''
 
     def handle_disk_click(self, mouse_pos):
-        current_player = self.gameManager.get_current_player()
+        current_player = self.__gameManager.get_current_player()
         disks = current_player.get_disk_list()
         for rect, i in self.disk_rects:
             if rect.collidepoint(mouse_pos):
@@ -413,8 +428,6 @@ class game_scene:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 self.show_quit_confirm = not self.show_quit_confirm
-            if event.key == pygame.K_SPACE and not self.show_quit_confirm:
-                self.current_player = (self.current_player + 1) % self.n_players
 
     def update(self):
         pass
@@ -517,6 +530,9 @@ class game_scene:
         py += 210
 
         self.draw_board_panel(screen, px, py, bw, 75)
+        py += 85
+
+        self.switch_player(screen, px, py, bw, 75)
 
 
         if self.show_quit_confirm:
@@ -579,3 +595,18 @@ class game_scene:
             dot_x = bar_x + int(bar_w*(i/max_level))
             color = (100, 180, 255) if i <= level else (60, 60, 90)
             pygame.draw.circle(screen, color, (dot_x, bar_y+bar_h//2), 5)
+
+    def switch_player(self, screen, x, y, w, h):
+        box = pygame.Rect(x, y, w, h)
+        pygame.draw.rect(screen, (22, 22, 42), box, border_radius=8)
+        pygame.draw.rect(screen, (55, 55, 80), box, 1, border_radius=8)
+
+        title = self.font_ui.render("Switch Player", True, (180, 180, 220))
+        screen.blit(title, (x + 12, y + 8))
+
+        self.pass_turn_rect = pygame.Rect(x + 12, y + 38, w - 24, 26)
+        pygame.draw.rect(screen, (100, 180, 255), self.pass_turn_rect, border_radius=6)
+
+        text = self.font_ui.render("PASS TURN", True, (255, 255, 255))
+        screen.blit(text, text.get_rect(center=self.pass_turn_rect.center))
+
