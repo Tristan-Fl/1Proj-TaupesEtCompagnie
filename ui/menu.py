@@ -1,5 +1,6 @@
 import pygame
 from .utils import load_background
+from .variable_ui import VarUi
 
 
 class main_menu_scene:
@@ -11,8 +12,11 @@ class main_menu_scene:
         self._font_btn = pygame.font.Font(None, 42)  # Boutons
         self._bg_image = load_background(self.director.screen)
 
+        self._exit_offset = 0.0
+        self._exit_rect = pygame.Rect(0, 0, 0, 0)
+
         # 5 boutons menu principal
-        self._btn_texts = ["PLAY", "THEMES", "SETTINGS", "CREDITS", "EXIT"]
+        self._btn_texts = ["PLAY", "THEMES", "SETTINGS", "CREDITS"]
         self._btn_rects = []
         self._btn_offsets = [0.0] * len(self._btn_texts)  # Animation décalage
 
@@ -22,18 +26,23 @@ class main_menu_scene:
             mouse_pos = event.pos
             for i, rect in enumerate(self._btn_rects):
                 if rect.collidepoint(mouse_pos):
-                    if i == 0:  # PLAY → mode_menu
+                    #Play
+                    if i == 0:
                         from .mode_menu import mode_menu_scene
                         self.director.change_scene(mode_menu_scene)
-                    elif i == 1:  # THEMES → placeholder
+                    #Thems
+                    elif i == 1:
                         print("themes")
-                    elif i == 2:  # SETTINGS → menu paramètres
+                    #Settings
+                    elif i == 2:
                         from .settings import settings_scene
                         self.director.change_scene(settings_scene)
-                    elif i == 3:  # CREDITS → placeholder
+                    #Credits
+                    elif i == 3:
                         print("credits")
-                    elif i == 4:  # EXIT → ferme jeu
-                        self.director.running = False
+                #Exit
+                if hasattr(self, "_exit_rect") and self._exit_rect.collidepoint(mouse_pos):
+                    self.director.running = False
 
     def update(self):
         pass
@@ -51,32 +60,25 @@ class main_menu_scene:
         title_surf = self._font_title.render("MENU", True, (240, 255, 255))
         screen.blit(title_surf, (60, int(h * 0.08)))
 
-        # BOUTONS CENTRÉS: système standard
-        btn_w, btn_h = 320, 60
-        spacing = 18
-        margin_left = 60
-        target_offset = 20
-        anim_speed = 0.18
-        total_h = len(self._btn_texts) * (btn_h + spacing) - spacing
-        start_y = (h - total_h) // 2
+        start_y = int(h * VarUi.spaceTilte)
 
         self._btn_rects = []
         mouse_pos = pygame.mouse.get_pos()
 
         for i, label in enumerate(self._btn_texts):
-            base_x = margin_left
-            y = start_y + i * (btn_h + spacing)
+            base_x = VarUi.margin_left
+            y = start_y + i * (VarUi.btn_h + VarUi.spacing)
 
             # Survol + animation décalage
-            hovered = pygame.Rect(base_x + self._btn_offsets[i], y, btn_w, btn_h).collidepoint(mouse_pos)
+            hovered = pygame.Rect(base_x + self._btn_offsets[i], y, VarUi.btn_w, VarUi.btn_h).collidepoint(mouse_pos)
             if hovered:
-                self._btn_offsets[i] += (target_offset - self._btn_offsets[i]) * anim_speed
+                self._btn_offsets[i] += (VarUi.target_offset - self._btn_offsets[i]) * VarUi.anim_speed
             else:
-                self._btn_offsets[i] += (0 - self._btn_offsets[i]) * anim_speed
+                self._btn_offsets[i] += (0 - self._btn_offsets[i]) * VarUi.anim_speed
 
             x = base_x + self._btn_offsets[i]
-            rect = pygame.Rect(x, y, btn_w, btn_h)
-            self._btn_rects.append(pygame.Rect(base_x, y, btn_w, btn_h))  # Collision fixe
+            rect = pygame.Rect(x, y, VarUi.btn_w, VarUi.btn_h)
+            self._btn_rects.append(pygame.Rect(base_x, y, VarUi.btn_w, VarUi.btn_h))  # Collision fixe
 
             # Texte bouton
             text_surf = self._font_btn.render(label, True, (240, 255, 255))
@@ -84,3 +86,23 @@ class main_menu_scene:
 
             if hovered:
                 pygame.draw.rect(screen, (255, 255, 255), rect, 2, border_radius=10)
+
+        # Exit
+        exit_y = h - VarUi.btn_h - 30
+        hovered_exit = pygame.Rect(VarUi.margin_left + self._exit_offset, exit_y, VarUi.btn_w, VarUi.btn_h).collidepoint(mouse_pos)
+
+        if hovered_exit:
+            self._exit_offset += (VarUi.target_offset - self._exit_offset) * VarUi.anim_speed
+        else:
+            self._exit_offset += (0 - self._exit_offset) * VarUi.anim_speed
+
+        exit_x = VarUi.margin_left + self._exit_offset
+        self._exit_rect = pygame.Rect(VarUi.margin_left, exit_y, VarUi.btn_w, VarUi.btn_h)
+
+        exit_surf = self._font_btn.render("EXIT", True, (240, 255, 255))
+        screen.blit(exit_surf, exit_surf.get_rect(midleft=(exit_x + 20, exit_y + VarUi.btn_h // 2)))
+
+        if hovered_exit:
+            pygame.draw.rect(screen, (255, 255, 255),
+                             pygame.Rect(exit_x, exit_y, VarUi.btn_w, VarUi.btn_h),
+                             2, border_radius=10)

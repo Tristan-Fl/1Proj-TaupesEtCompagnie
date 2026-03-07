@@ -1,6 +1,7 @@
 import pygame
 import random
 from .utils import load_background, draw_background_zoomed
+from .variable_ui import VarUi
 
 
 class orientation_scene:
@@ -73,29 +74,70 @@ class orientation_scene:
         title_surf = self._font_title.render("ORIENTATION", True, (240, 255, 255))
         screen.blit(title_surf, (margin_left, int(h * 0.08)))
 
+        start_y = int(h * VarUi.spaceTilte)
+
+        play_y = start_y
+        rand_y = play_y + btn_h + spacing
+        boards_start_y = rand_y + btn_h + spacing
+        back_y = h - btn_h - 30
+
         # Bouton play
-        play_y = h - btn_h * 2 - spacing - 30
         self._play_rect = pygame.Rect(margin_left, play_y, btn_w, btn_h)
-        play_hov = pygame.Rect(margin_left + self._play_offset, play_y, btn_w, btn_h).collidepoint(mouse)
+        play_hov = pygame.Rect(
+            margin_left + self._play_offset, play_y, btn_w, btn_h
+        ).collidepoint(mouse)
+
         if play_hov:
             self._play_offset += (target_offset - self._play_offset) * anim_speed
         else:
             self._play_offset += (0 - self._play_offset) * anim_speed
+
         play_x = margin_left + self._play_offset
         play_surf = self._font_btn.render("PLAY", True, (240, 255, 255))
         screen.blit(play_surf, play_surf.get_rect(midleft=(play_x + 20, play_y + btn_h // 2)))
+
         if play_hov:
-            pygame.draw.rect(screen, (255, 255, 255), pygame.Rect(play_x, play_y, btn_w, btn_h), 2, border_radius=10)
+            pygame.draw.rect(
+                screen,
+                (255, 255, 255),
+                pygame.Rect(play_x, play_y, btn_w, btn_h),
+                2,
+                border_radius=10
+            )
+
+        # Bouton randomize avec animation : offset qui augmente quand hover, revient à 0 sinon
+        self._random_rect = pygame.Rect(margin_left, rand_y, btn_w, btn_h)
+        rand_hov = pygame.Rect(
+            margin_left + self._random_offset, rand_y, btn_w, btn_h
+        ).collidepoint(mouse)
+
+        if rand_hov:
+            self._random_offset += (target_offset - self._random_offset) * anim_speed
+        else:
+            self._random_offset += (0 - self._random_offset) * anim_speed
+
+        rand_x = margin_left + self._random_offset
+        rand_surf = self._font_btn.render("RANDOMIZE", True, (240, 255, 255))
+        screen.blit(rand_surf, rand_surf.get_rect(midleft=(rand_x + 20, rand_y + btn_h // 2)))
+
+        if rand_hov:
+            pygame.draw.rect(
+                screen,
+                (255, 255, 255),
+                pygame.Rect(rand_x, rand_y, btn_w, btn_h),
+                2,
+                border_radius=10
+            )
 
         # Lignes des boards + fleches
-        total_h = self.n_boards * (btn_h + spacing) +130 - spacing
+        total_h = 2 * (btn_h + spacing) + self.n_boards * (btn_h + spacing) + (btn_h + spacing) - spacing
         start_y = (h - total_h) // 2
 
         self._btn_left_rects = []
         self._btn_right_rects = []
 
         for i in range(self.n_boards):
-            y = start_y + i * (btn_h + spacing)
+            y = boards_start_y + i * (btn_h + spacing)
 
             # Label "BOARD 1,2,3,4"
             lbl = self._font_btn.render(f"BOARD {i+1}", True, (240, 255, 255))
@@ -106,6 +148,7 @@ class orientation_scene:
             self._btn_left_rects.append(left_rect)
             if left_rect.collidepoint(mouse):
                 pygame.draw.rect(screen, (255, 255, 255), left_rect, 2, border_radius=6)
+
             arr_l = self._font_btn.render("<", True, (240, 255, 255))
             screen.blit(arr_l, arr_l.get_rect(center=left_rect.center))
 
@@ -118,33 +161,30 @@ class orientation_scene:
             self._btn_right_rects.append(right_rect)
             if right_rect.collidepoint(mouse):
                 pygame.draw.rect(screen, (255, 255, 255), right_rect, 2, border_radius=6)
+
             arr_r = self._font_btn.render(">", True, (240, 255, 255))
             screen.blit(arr_r, arr_r.get_rect(center=right_rect.center))
 
-        # Bouton randomize avec animation : offset qui augmente quand hover, revient à 0 sinon
-        rand_y = h - btn_h * 3 - spacing * 2 - 30
-        self._random_rect = pygame.Rect(margin_left, rand_y, btn_w, btn_h)
-        rand_hov = pygame.Rect(margin_left + self._random_offset, rand_y, btn_w, btn_h).collidepoint(mouse)
-        if rand_hov:
-            self._random_offset += (target_offset - self._random_offset) * anim_speed
-        else:
-            self._random_offset += (0 - self._random_offset) * anim_speed
-        rand_x = margin_left + self._random_offset
-        rand_surf = self._font_btn.render("RANDOMIZE", True, (240, 255, 255))
-        screen.blit(rand_surf, rand_surf.get_rect(midleft=(rand_x + 20, rand_y + btn_h // 2)))
-        if rand_hov:
-            pygame.draw.rect(screen, (255, 255, 255), pygame.Rect(rand_x, rand_y, btn_w, btn_h), 2, border_radius=10)
-
         # Bouton back
-        back_y = h - btn_h - 30
         self._back_rect = pygame.Rect(margin_left, back_y, btn_w, btn_h)
-        back_hov = pygame.Rect(margin_left + self._back_offset, back_y, btn_w, btn_h).collidepoint(mouse)
+        back_hov = pygame.Rect(
+            margin_left + self._back_offset, back_y, btn_w, btn_h
+        ).collidepoint(mouse)
+
         if back_hov:
             self._back_offset += (target_offset - self._back_offset) * anim_speed
         else:
             self._back_offset += (0 - self._back_offset) * anim_speed
+
         back_x = margin_left + self._back_offset
         back_surf = self._font_btn.render("BACK", True, (240, 255, 255))
         screen.blit(back_surf, back_surf.get_rect(midleft=(back_x + 20, back_y + btn_h // 2)))
+
         if back_hov:
-            pygame.draw.rect(screen, (255, 255, 255), pygame.Rect(back_x, back_y, btn_w, btn_h), 2, border_radius=10)
+            pygame.draw.rect(
+                screen,
+                (255, 255, 255),
+                pygame.Rect(back_x, back_y, btn_w, btn_h),
+                2,
+                border_radius=10
+            )
