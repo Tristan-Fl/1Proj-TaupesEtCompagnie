@@ -4,7 +4,7 @@ from .utils import load_background, draw_background_zoomed
 
 
 class orientation_scene:
-    ZOOM_TARGET = 1.45
+    ZOOM_TARGET = 2.5
 
     # Initialise la scene, les boutons, etc
     def __init__(self, director):
