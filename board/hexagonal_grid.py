@@ -19,19 +19,19 @@ class HexGrid:
     def initialise_level(self):
         if self.__levelMap == 1:
             self.__map = "board/map/map1.txt"
-            self.__pathPlateau = "assets/plateau/plateau 1.png"
+            self.__pathPlateau = "assets/plateau/board1.png"
             return True
         elif self.__levelMap == 2:
             self.__map = "board/map/map2.txt"
-            self.__pathPlateau = "assets/plateau/plateau 2.png"
+            self.__pathPlateau = "assets/plateau/board2.png"
             return True
         elif self.__levelMap == 3:
             self.__map = "board/map/map3.txt"
-            self.__pathPlateau = "assets/plateau/plateau 3.png"
+            self.__pathPlateau = "assets/plateau/board3.png"
             return True
         elif self.__levelMap == 4:
             self.__map = "board/map/map4.txt"
-            self.__pathPlateau = "assets/plateau/plateau 4.png"
+            self.__pathPlateau = "assets/plateau/board4.png"
             return True
         else:
             print("Problème initialisation de map")
