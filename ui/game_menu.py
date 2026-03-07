@@ -444,8 +444,8 @@ class game_scene:
         pass
 
     def draw(self, screen):
-        if self.bg_image.get_size() != screen.get_size():
-            self.bg_image = load_background(screen)
+        # if self.bg_image.get_size() != screen.get_size():
+        #     self.bg_image = load_background(screen)
 
         w, h = screen.get_size()
         HEADER_H = 50

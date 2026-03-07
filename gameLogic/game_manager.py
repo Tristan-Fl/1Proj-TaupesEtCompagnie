@@ -190,7 +190,7 @@ class GameManager:
             return False
 
         level = self.__hexGrid.get_level()
-        self.__board.__hexGrid(level + 1)
+        self.__hexGrid.set_level(level + 1)
 
         if self.__hexGrid.get_level() == 5:
             self.__phase = "GAME_OVER"
