@@ -8,8 +8,8 @@ class orientation_scene:
 
     def __init__(self, director):
         self.director = director
-        self.font_title = pygame.font.Font(None, 52)
-        self.font_ui = pygame.font.Font(None, 30)
+        self.font_title = pygame.font.Font(None, 90)
+        self.font_ui = pygame.font.Font(None, )
         self.font_btn = pygame.font.Font(None, 36)
         self.bg_image = load_background(self.director.screen)
 
