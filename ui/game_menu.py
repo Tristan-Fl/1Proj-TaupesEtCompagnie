@@ -84,14 +84,12 @@ class game_scene:
         self.grid_obj = HexGrid(1)
         level = self.grid_obj.get_level()
         self.grid_obj.initialisationComplete(level)
-        board = self.grid_obj.get_board()
-        self.all_tiles = get_all_tiles_flat(board)
-        self.__gameManager = GameManager(board)
+        self.all_tiles = get_all_tiles_flat(self.grid_obj.get_board())
+        self.__gameManager = GameManager(self.grid_obj)
         self.__gameManager.init_players(self.n_players)
-        self.__action_rules = ActionRules(board)
+        self.__action_rules = ActionRules(self.grid_obj.get_board())
 
         self.selected_tile = None
-
 
         self.IMAGES = {}
         self.load_assets(35)
@@ -110,6 +108,8 @@ class game_scene:
 
         self.rotations = config.get("rotations", [0, 0, 0, 0])
         self.current_board_index = 0
+
+        self.pass_turn_rect = pygame.Rect(0, 0, 0, 0)
 
     def load_assets(self, size):
         asset_files = {
@@ -193,7 +193,7 @@ class game_scene:
         grid_h = int(bottom - top)
         self.bg_hex_pos = (int(left), int(top))
 
-        bg_path = get_path('assets/plateau/plateau 1.png')
+        bg_path = get_path(self.grid_obj.get_path_plateau())
         if os.path.isfile(bg_path) and grid_w > 10 and grid_h > 10:
             original_bg = pygame.image.load(bg_path).convert_alpha()
             self.bg_hex_image = pygame.transform.smoothscale(original_bg, (grid_w, grid_h))
@@ -374,19 +374,24 @@ class game_scene:
                     self.current_player = self.__gameManager.get_current_player().get_id()
                     self.__gameManager.end_turn()
 
+
+
         elif self.__gameManager.get_phase() == "GRID_OVER":
-            self.__gameManager.change_grid()
-
-
+            changed = self.__gameManager.change_grid()
+            if changed:
+                board = self.__gameManager.get_board()
+                self.all_tiles = get_all_tiles_flat(board)
+                self.last_grid_rect = None
 
     def pass_turn(self):
+        print("Bouton cliqué")
         if self.__gameManager.get_phase() == "SELECT_PAWN":
-            if self.__action_rules.can_pass_turn(self.__gameManager.get_current_player(),self.__gameManager.get_disk_value()):
-                self.selected_tile = None
-                self.__gameManager.next_player()
-                self.current_player = self.__gameManager.get_current_player().get_id()
-                self.__gameManager.set_phase("WAIT_DISK")
-                #'''hide disk'''
+            self.selected_tile = None
+            self.__gameManager.next_player()
+            self.current_player = self.__gameManager.get_current_player().get_id()
+            self.__gameManager.set_phase("WAIT_DISK")
+        else:
+            print("Pas possible")
 
     def handle_disk_click(self, mouse_pos):
         current_player = self.__gameManager.get_current_player()
@@ -420,9 +425,15 @@ class game_scene:
                 elif self.confirm_no_rect.collidepoint(event.pos):
                     self.show_quit_confirm = False
                 return
-            else:
-                if self.back_rect.collidepoint(event.pos):
-                    self.show_quit_confirm = True
+
+            if self.back_rect.collidepoint(event.pos):
+                self.show_quit_confirm = True
+                return
+
+            if hasattr(self, "pass_turn_rect") and self.pass_turn_rect.collidepoint(event.pos):
+                self.pass_turn()
+                return
+
             self.processPhase(event.pos)
 
         if event.type == pygame.KEYDOWN:
@@ -433,8 +444,8 @@ class game_scene:
         pass
 
     def draw(self, screen):
-        if self.bg_image.get_size() != screen.get_size():
-            self.bg_image = load_background(screen)
+        # if self.bg_image.get_size() != screen.get_size():
+        #     self.bg_image = load_background(screen)
 
         w, h = screen.get_size()
         HEADER_H = 50
@@ -476,7 +487,7 @@ class game_scene:
         if self.selected_tile:
             q, r, _ = self.selected_tile.get_qrs()
             pos = self.hex_to_pixel(q, r)
-            color = self.player_colors[self.current_player]
+            color = self.player_colors[self.__gameManager.get_current_player().get_id()]
             self.draw_hexagon(screen, color, pos, opacity=180, border_color=color, border_width=3)
 
         hovered = self.get_click_tile(mouse)
@@ -513,7 +524,7 @@ class game_scene:
         bw = PANEL_W - 24
 
         for i in range(self.n_players):
-            active = (i == self.current_player)
+            active = (i == self.__gameManager.get_current_player().get_id())
             box = pygame.Rect(px, py, bw, 60)
             pygame.draw.rect(screen, (45,32,65) if active else (25,25,45), box, border_radius=8)
             pygame.draw.rect(screen, self.player_colors[i], box, 2, border_radius=8)
@@ -609,4 +620,3 @@ class game_scene:
 
         text = self.font_ui.render("PASS TURN", True, (255, 255, 255))
         screen.blit(text, text.get_rect(center=self.pass_turn_rect.center))
-

@@ -11,7 +11,8 @@ import random
 class GameManager:
 
     def __init__(self, board: HexGrid):
-        self.__board = board
+        self.__hexGrid = board
+        self.__board = board.get_board()
         self.__players = []
         self.__current_player_index = 0
 
@@ -35,6 +36,9 @@ class GameManager:
             player = Player(i)
             self.__disk_manager.create_disk(player)
             self.__players.append(player)
+
+    def get_board(self):
+        return self.__board
 
     def get_phase(self):
         return self.__phase
@@ -118,7 +122,7 @@ class GameManager:
         self.__disk_value = disk.get_value()
 
         if self.__rules.can_pass_turn(player, self.__disk_value):
-            self.__phase = "END_TURN"
+            self.__phase = "SELECT_PAWN"
             self.__skipped = True
         else:
             self.__phase = "SELECT_PAWN"
@@ -162,7 +166,7 @@ class GameManager:
         destination_tile.set_pawn(pawn)
         pawn.set_tile(destination_tile)
 
-        if self.__rules.check_plateau_completion():
+        if self.check_plateau_completion():
             self.__phase = "GRID_OVER"
         else:
             self.__phase = "END_TURN"
@@ -185,21 +189,37 @@ class GameManager:
         if self.__phase != "GRID_OVER":
             return False
 
-        level = self.__board.get_level()
-        self.__board.set_level(level + 1)
+        level = self.__hexGrid.get_level()
+        self.__hexGrid.set_level(level + 1)
 
-        if self.__board.get_level() == 5:
+        if self.__hexGrid.get_level() == 5:
             self.__phase = "GAME_OVER"
             self.compute_winner()
             return True
 
-        self.__board.initialise_level()
-        self.__board.get_grid()
-        self.__board.initialise_board()
+        self.__hexGrid.initialise_level()
+        self.__hexGrid.get_grid()
+        self.__hexGrid.initialise_board()
         self.__phase = "WAIT_DISK"
         return True
 
+    #   Vérifie si tous les trous sont remplies
+    def check_plateau_completion(self):
+        for row in self.__board:
+            for tile in row:
+                if tile.get_hole():
+                    if not tile.is_occupied():
+                        return False
 
+        for player in self.__players:
+            pawns_to_remove = [p for p in player.get_pawn_list() if not p.get_tile().get_hole()]
+            for pawn in pawns_to_remove:
+                pawn.get_tile().remove_pawn()
+                player.remove_pawn(pawn)
+            if len(player.get_pawn_list()) == 0:
+                player.check_elimination()
+
+        return True
 
 
     def compute_winner(self):

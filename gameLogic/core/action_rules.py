@@ -93,32 +93,3 @@ class ActionRules:
                 any_move_possible = True
 
         return not any_move_possible or all_in_holes
-
-    #   Vérifie si tous les trous sont remplies
-    def check_plateau_completion(self):
-        all_occupied = True
-        for row in self.__board:
-            for tile in row:
-                if tile.get_hole():
-                    if not tile.is_occupied():
-                        all_occupied = False
-                        break
-
-                    if not all_occupied:
-                        break
-
-            if all_occupied:
-                for player in self.__players:
-                    pawns_to_remove = []
-                    for pawn in player.get_pawn_list():
-                        tile = pawn.get_tile()
-                        if not tile.get_hole():
-                            tile.remove_pawn()
-                            pawns_to_remove.append(pawn)
-
-                    for pawn in pawns_to_remove:
-                        player.remove_pawn(pawn)
-
-                    if len(player.get_pawn_list()) == 0:
-                        player.check_elimination()
-        return all_occupied
