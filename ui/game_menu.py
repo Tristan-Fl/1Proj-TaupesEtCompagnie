@@ -236,7 +236,7 @@ class game_scene:
         for tile in self.all_tiles:
             q, r, _ = tile.get_qrs()
             pos = self.hex_to_pixel(q, r)
-            pygame.draw.circle(surface, (255, 0, 0), (int(pos[0]), int(pos[1])), 5)
+            pygame.draw.circle(surface, (255, 0, 0), (int(pos[0])+1, int(pos[1])), 5)
 
     def draw_hexagon(self, surface, color, center, opacity=120, border_color=None, border_width=2):
         size = self.hex_size
