@@ -210,6 +210,34 @@ class game_scene:
         y = self.hex_size*(3/2*r)+self.offset_y
         return x, y
 
+    #Dessine des lignes rouges entre les centres des hexagones voisins.
+    def draw_hex_edges(self, surface):
+        HEX_NEIGHBORS = [(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1)]
+        tile_set = {}
+        for tile in self.all_tiles:
+            q, r, _ = tile.get_qrs()
+            tile_set[(q, r)] = tile
+
+        drawn = set()
+        for tile in self.all_tiles:
+            q, r, _ = tile.get_qrs()
+            pos_a = self.hex_to_pixel(q, r)
+            for dq, dr in HEX_NEIGHBORS:
+                nq, nr = q + dq, r + dr
+                if (nq, nr) in tile_set:
+                    edge = tuple(sorted(((q, r), (nq, nr))))
+                    if edge not in drawn:
+                        drawn.add(edge)
+                        pos_b = self.hex_to_pixel(nq, nr)
+                        pygame.draw.line(surface, (255, 0, 0), (int(pos_a[0]), int(pos_a[1])),
+                                         (int(pos_b[0]), int(pos_b[1])), 2)
+
+        # Points au centre de chaque hexagone
+        for tile in self.all_tiles:
+            q, r, _ = tile.get_qrs()
+            pos = self.hex_to_pixel(q, r)
+            pygame.draw.circle(surface, (255, 0, 0), (int(pos[0]), int(pos[1])), 5)
+
     def draw_hexagon(self, surface, color, center, opacity=120, border_color=None, border_width=2):
         size = self.hex_size
         temp = pygame.Surface((size*2, size*2), pygame.SRCALPHA)
@@ -478,6 +506,9 @@ class game_scene:
 
         if self.bg_hex_image:
             screen.blit(self.bg_hex_image, self.bg_hex_pos)
+
+        # Affichage point et rond
+        self.draw_hex_edges(screen)
 
         for tile in self.all_tiles:
             q, r, _ = tile.get_qrs()
