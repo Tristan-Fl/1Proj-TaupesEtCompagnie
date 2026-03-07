@@ -196,7 +196,17 @@ class game_scene:
         bg_path = get_path(self.grid_obj.get_path_plateau())
         if os.path.isfile(bg_path) and grid_w > 10 and grid_h > 10:
             original_bg = pygame.image.load(bg_path).convert_alpha()
-            self.bg_hex_image = pygame.transform.smoothscale(original_bg, (grid_w, grid_h))
+
+            board_scale = 1.15
+            bg_w = int(grid_w * board_scale)
+            bg_h = int(grid_h * board_scale)
+
+            self.bg_hex_image = pygame.transform.smoothscale(original_bg, (bg_w, bg_h))
+
+            self.bg_hex_pos = (
+                int(left - (bg_w - grid_w) / 2),
+                int(top - (bg_h - grid_h) / 2)
+            )
         else:
             self.bg_hex_image = None
 
@@ -248,7 +258,8 @@ class game_scene:
                            size + size*math.sin(angle_rad)))
         pygame.draw.polygon(temp, (*color, opacity), points)
         bc = (*border_color, 255) if border_color else (255, 255, 255, 50)
-        pygame.draw.polygon(temp, bc, points, border_width)
+        if border_width > 0:
+            pygame.draw.polygon(temp, bc, points, border_width)
         surface.blit(temp, (center[0]-size, center[1]-size))
 
     def draw_phase_banner(self, screen, px, py, bw):
@@ -513,7 +524,7 @@ class game_scene:
         for tile in self.all_tiles:
             q, r, _ = tile.get_qrs()
             pos = self.hex_to_pixel(q, r)
-            self.draw_hexagon(screen, get_tile_color(tile), pos, opacity=0)
+            self.draw_hexagon(screen, get_tile_color(tile), pos, opacity=0, border_width=0)
 
         if self.selected_tile:
             q, r, _ = self.selected_tile.get_qrs()
