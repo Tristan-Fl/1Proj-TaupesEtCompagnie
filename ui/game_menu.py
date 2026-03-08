@@ -90,6 +90,9 @@ class game_scene:
         self.all_tiles = get_all_tiles_flat(self.grid_obj.get_board())
         self.__gameManager = GameManager(self.grid_obj)
         self.__gameManager.init_players(self.n_players)
+        # TEST: force le game over
+        #self.__gameManager.set_phase("GAME_OVER")
+
         self.__action_rules = ActionRules(self.grid_obj.get_board())
 
         self.selected_tile = None
@@ -472,12 +475,19 @@ class game_scene:
                 self.show_quit_confirm = not self.show_quit_confirm
 
     def update(self):
+        if self.__gameManager.get_phase() == "GAME_OVER":
+            self.director.game_config["winner"] = self.__gameManager.get_winner()
+            from .victory_screen import victory_scene
+            self.director.change_scene(victory_scene)
+            return
+
         if self.__gameManager.get_phase() == "GRID_OVER":
             changed = self.__gameManager.change_grid()
             if changed:
                 self.all_tiles = get_all_tiles_flat(self.__gameManager.get_board())
                 self.last_grid_rect = None
-                self.__gameManager.set_phase("WAIT_DISK")
+                if self.__gameManager.get_phase() != "GAME_OVER":
+                    self.__gameManager.set_phase("WAIT_DISK")
 
     def draw(self, screen):
         # if self.bg_image.get_size() != screen.get_size():
