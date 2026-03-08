@@ -2,6 +2,8 @@ import pygame
 import math
 import os
 
+from pygame.display import update
+
 from gameLogic.game_manager import GameManager
 from .utils import load_background
 from board.tile import Tile
@@ -76,6 +78,7 @@ class game_scene:
         self.version = config.get("version", "local")
 
         self.player_colors = [(220,70,70),(70,120,220),(70,200,70),(220,190,60)]
+        self.dead_color = (128,128,128)
         self.player_names = [f"PLAYER {i+1}" for i in range(self.n_players)]
         self.current_player = 0
 
@@ -414,23 +417,12 @@ class game_scene:
                     self.__gameManager.end_turn()
 
 
-
-        elif self.__gameManager.get_phase() == "GRID_OVER":
-            changed = self.__gameManager.change_grid()
-            if changed:
-                board = self.__gameManager.get_board()
-                self.all_tiles = get_all_tiles_flat(board)
-                self.last_grid_rect = None
-
     def pass_turn(self):
-        print("Bouton cliqué")
         if self.__gameManager.get_phase() == "SELECT_PAWN":
             self.selected_tile = None
             self.__gameManager.next_player()
             self.current_player = self.__gameManager.get_current_player().get_id()
             self.__gameManager.set_phase("WAIT_DISK")
-        else:
-            print("Pas possible")
 
     def handle_disk_click(self, mouse_pos):
         current_player = self.__gameManager.get_current_player()
@@ -480,7 +472,12 @@ class game_scene:
                 self.show_quit_confirm = not self.show_quit_confirm
 
     def update(self):
-        pass
+        if self.__gameManager.get_phase() == "GRID_OVER":
+            changed = self.__gameManager.change_grid()
+            if changed:
+                self.all_tiles = get_all_tiles_flat(self.__gameManager.get_board())
+                self.last_grid_rect = None
+                self.__gameManager.set_phase("WAIT_DISK")
 
     def draw(self, screen):
         # if self.bg_image.get_size() != screen.get_size():
@@ -565,15 +562,30 @@ class game_scene:
         py = HEADER_H + 16
         bw = PANEL_W - 24
 
+        players = self.__gameManager.get_players()
+
         for i in range(self.n_players):
+            player = players[i]
             active = (i == self.__gameManager.get_current_player().get_id())
+
+            if player.is_eliminated():
+                player_color = self.dead_color
+                text_color = (170, 170, 170)
+            else:
+                player_color = self.player_colors[i]
+                text_color = (255, 255, 255)
+
             box = pygame.Rect(px, py, bw, 60)
-            pygame.draw.rect(screen, (45,32,65) if active else (25,25,45), box, border_radius=8)
-            pygame.draw.rect(screen, self.player_colors[i], box, 2, border_radius=8)
-            pygame.draw.circle(screen, self.player_colors[i], (px+16, box.centery), 6)
-            screen.blit(self.font_ui.render(self.player_names[i], True, (255,255,255)), (px+30, box.top+8))
-            if active:
-                screen.blit(self.font_ui.render("your turn", True, (255,210,50)), (px+30, box.top+32))
+            pygame.draw.rect(screen, (45, 32, 65) if active else (25, 25, 45), box, border_radius=8)
+            pygame.draw.rect(screen, player_color, box, 2, border_radius=8)
+            pygame.draw.circle(screen, player_color, (px + 16, box.centery), 6)
+            screen.blit(self.font_ui.render(self.player_names[i], True, text_color), (px + 30, box.top + 8))
+
+            if active and not player.is_eliminated():
+                screen.blit(self.font_ui.render("Your turn", True, (255, 210, 50)), (px + 30, box.top + 32))
+            elif player.is_eliminated():
+                screen.blit(self.font_ui.render("Eliminated", True, (170, 170, 170)), (px + 30, box.top + 32))
+
             py += 68
         py += 8
 
@@ -611,20 +623,20 @@ class game_scene:
         pygame.draw.rect(screen, (80, 80, 140), box, 2, border_radius=14)
 
         font_msg = pygame.font.Font(None, 38)
-        msg = font_msg.render("Quit to menu ?", True, (240, 255, 255))
+        msg = font_msg.render("You want to quit ?", True, (240, 255, 255))
         screen.blit(msg, msg.get_rect(center=(w//2, box.top+55)))
 
         btn_w, btn_h = 140, 48
         self.confirm_yes_rect = pygame.Rect(0, 0, btn_w, btn_h)
         self.confirm_yes_rect.center = (w//2-85, box.top+135)
         pygame.draw.rect(screen, (180, 50, 50), self.confirm_yes_rect, border_radius=8)
-        yes_surf = self.font_ui.render("YES", True, (255, 255, 255))
+        yes_surf = self.font_ui.render("YES, go menu", True, (255, 255, 255))
         screen.blit(yes_surf, yes_surf.get_rect(center=self.confirm_yes_rect.center))
 
         self.confirm_no_rect = pygame.Rect(0, 0, btn_w, btn_h)
         self.confirm_no_rect.center = (w//2+85, box.top+135)
         pygame.draw.rect(screen, (50, 130, 50), self.confirm_no_rect, border_radius=8)
-        no_surf = self.font_ui.render("NO", True, (255, 255, 255))
+        no_surf = self.font_ui.render("NO, go back", True, (255, 255, 255))
         screen.blit(no_surf, no_surf.get_rect(center=self.confirm_no_rect.center))
 
     def draw_board_panel(self, screen, x, y, w, h):
