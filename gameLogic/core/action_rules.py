@@ -17,7 +17,6 @@ class ActionRules:
             (-1, +1, 0), (-1, 0, +1), (0, -1, +1)
         ]
 
-
     # Obtien la tile de board et vérifie si elle est dans la liste
     def get_tile(self,q,r,s):
         for row in self.__board:
@@ -74,22 +73,16 @@ class ActionRules:
 
 
     # Vérifie si le joueur peut passer son tour
-    def can_pass_turn(self, player, disk_value):
-        pawns = player.get_pawn_list()
-        all_in_holes = True
-        any_move_possible = False
-
-        for pawn in pawns:
+    def must_pass_turn(self, player, disk_value):
+        for pawn in player.get_pawn_list():
             tile = pawn.get_tile()
+            if tile and self.possible_moves(tile, disk_value):
+                return False
+        return True
 
-            if not tile:
-                continue
-
-            if not tile.get_hole():
-                all_in_holes = False
-
-            moves = self.possible_moves(tile, disk_value)
-            if len(moves) > 0:
-                any_move_possible = True
-
-        return not any_move_possible or all_in_holes
+    def all_in_holes(self, player):
+        for pawn in player.get_pawn_list():
+            tile = pawn.get_tile()
+            if tile and not tile.get_hole():
+                return False
+        return True

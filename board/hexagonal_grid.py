@@ -89,3 +89,10 @@ class HexGrid:
 
     def get_oath_plateau(self):
         return self.__pathPlateau
+
+    def get_all_tiles_flat(self):
+        tiles = []
+        for row in self.__board:
+            for tile in row:
+                tiles.append(tile)
+        return tiles

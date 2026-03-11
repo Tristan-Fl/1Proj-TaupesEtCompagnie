@@ -3,6 +3,7 @@ import pygame
 from ui.welcome import welcome_scene
 from ui.utils import load_background
 from ui.menu import main_menu_scene
+from ui.variable_ui import *
 
 
 class Director:
@@ -10,46 +11,47 @@ class Director:
 
     def __init__(self):
         pygame.init()
-        self._screen = pygame.display.set_mode((1200, 700))  # Résolution par défaut
+        self.__screen = pygame.display.set_mode((1200, 700))  # Résolution par défaut
         pygame.display.set_caption("Taupes et Compagnies")
-        self._clock = pygame.time.Clock()  # 60 FPS
-        self.scene = None
-        self.running = True
-        self.game_config = {}  # Stocke mode/players/boards/version
-        self.fullscreen = False
-        self.current_zoom = 1.0
-        self.target_zoom = 1.0  # Zoom cible par scène
+        self.__clock = pygame.time.Clock()  # 60 FPS
+        self.__scene = None
+        self.__running = True
+        self.__game_config = {}  # Stocke mode/players/boards/version
+        self.__fullscreen = False
+        self.__current_zoom = current_zoom
+        self.__target_zoom = target_zoom
 
-    @property
-    def screen(self):
-        return self._screen
+    def get_screen(self):
+        return self.__screen
 
-    @screen.setter
-    def screen(self, value):
-        self._screen = value
+    def set_screen(self, value):
+        self.__screen = value
+
+    def get_zoom(self):
+        return self.__current_zoom
 
     def change_scene(self, scene_class):
         # Passe à nouvelle scène + définit son zoom cible
-        self.scene = scene_class(self)
-        self.target_zoom = getattr(scene_class, "ZOOM_TARGET", 1.0)
+        self.__scene = scene_class(self)
+        self.__target_zoom = getattr(scene_class, "ZOOM_TARGET", 1.0)
 
     def loop(self):
-        while self.running:  # Boucle principale 60 FPS
+        while self.__running:  # Boucle principale 60 FPS
             # ÉVÉNEMENTS: Quitter ou passer à scène
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
-                    self.running = False
-                elif self.scene:
-                    self.scene.handle_event(event)
+                    self.__running = False
+                elif self.__scene:
+                    self.__scene.handle_event(event)
 
-            if self.scene:
+            if self.__scene:
                 # ZOOM FLUIDE: Interpolation vers target_zoom
-                self.current_zoom += (self.target_zoom - self.current_zoom) * 0.08
-                self.scene.update()  # Logique scène
-                self.scene.draw(self._screen)  # Rendu
+                self.__current_zoom += (self.__target_zoom - self.__current_zoom) * 0.08
+                self.__scene.update()  # Logique scène
+                self.__scene.draw(self.__screen)  # Rendu
 
             pygame.display.flip()  # Rafraîchit écran
-            self._clock.tick(120)  # Limite 120 FPS
+            self.__clock.tick(120)  # Limite 120 FPS
 
         pygame.quit()
         sys.exit()

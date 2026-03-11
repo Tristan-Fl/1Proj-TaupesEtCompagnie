@@ -7,6 +7,7 @@ class Tile:
         self.__pawn = None
         self.__hole = False
         self.__special = False
+        self.__restricted = False
 
     # coord
     def set_qrs(self,q,r,s):
@@ -43,3 +44,10 @@ class Tile:
 
     def get_special(self):
         return self.__special
+
+    # restricted
+    def set_restricted(self):
+        self.__restricted = True
+
+    def is_restricted(self):
+        return self.__restricted
