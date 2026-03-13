@@ -1,8 +1,8 @@
 import math
 
 from gameLogic.game_manager import GameManager
-from .utils import *
-from .variable_ui import *
+from ui.utils import *
+from ui.variable_ui import UIConfig
 from board.hexagonal_grid import HexGrid
 
 class GameScene:
@@ -14,22 +14,24 @@ class GameScene:
         self.__font_big = pygame.font.Font(None, 90)
         self.__bg_image = load_background(self.__director.get_screen())
 
-        config = self.__director.game_config
-        self.__n_players = config.get("players")
-        self.__game_mode = config.get("mode", "classic")
-        self.__n_boards = config.get("boards") or 4
-        self.__version = config.get("__version", "local")
+        self.__config = self.__director.game_config
+        self.__n_players = self.__config.get("players")
+        self.__game_mode = self.__config.get("mode", "classic")
+        self.__n_boards = self.__config.get("boards") or 4
+        self.__version = self.__config.get("__version", "local")
 
         self.__player_names = [f"PLAYER {i+1}" for i in range(self.__n_players)]
 
         self.__back_rect = pygame.Rect(10, 8, 90, 34)
 
         self.__grid_obj = HexGrid(1)
-        level = self.__grid_obj.get_level()
-        self.__grid_obj.initialisationComplete(level)
+        self.__level = self.__grid_obj.get_level()
+        self.__grid_obj.initialisationComplete(self.__level)
         self.__all_tiles = self.__grid_obj.get_all_tiles_flat()
         self.__gameManager = GameManager(self.__grid_obj)
         self.__gameManager.init_players(self.__n_players)
+
+        self.__ui_config = UIConfig()
 
         self.__IMAGES = {}
         self.load_assets(35)
@@ -46,13 +48,13 @@ class GameScene:
         self.__confirm_yes_rect = pygame.Rect(0, 0, 0, 0)
         self.__confirm_no_rect = pygame.Rect(0, 0, 0, 0)
 
-        self.__rotations = config.get("rotations", [0, 0, 0, 0])
+        self.__rotations = self.__config.get("rotations", [0, 0, 0, 0])
         self.__current_board_index = 0
 
         self.__pass_turn_rect = pygame.Rect(0, 0, 0, 0)
 
     def load_assets(self, size):
-        for key, filename in asset_files.items():
+        for key, filename in self.__ui_config.asset_files.items():
             path = get_path(filename)
             if os.path.isfile(path):
                 try:
@@ -187,7 +189,7 @@ class GameScene:
 
     def draw_phase_banner(self, screen, px, py, bw):
         phase = self.__gameManager.get_phase()
-        label, color = PHASE_LABELS.get(phase, (phase, (200, 200, 200)))
+        label, color = self.__ui_config.PHASE_LABELS.get(phase, (phase, (200, 200, 200)))
 
         box = pygame.Rect(px, py, bw, 38)
         surf = pygame.Surface((bw, 38), pygame.SRCALPHA)
@@ -331,7 +333,6 @@ class GameScene:
                         self.__gameManager.end_turn()
 
 
-
     def handle_disk_click(self, mouse_pos):
         current_player = self.__gameManager.get_current_player()
         disks = current_player.get_disk_list()
@@ -359,8 +360,7 @@ class GameScene:
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if self.__show_quit_confirm:
                 if self.__confirm_yes_rect.collidepoint(event.pos):
-                    from .menu import main_menu_scene
-                    self.__director.change_scene(main_menu_scene)
+                    self.__director.change_scene("main")
                 elif self.__confirm_no_rect.collidepoint(event.pos):
                     self.__show_quit_confirm = False
                 return
@@ -382,8 +382,7 @@ class GameScene:
     def update(self):
         if self.__gameManager.get_phase() == "GAME_OVER":
             self.__director.game_config["winner"] = self.__gameManager.get_winner()
-            from .victory_screen import victory_scene
-            self.__director.change_scene(victory_scene)
+            self.__director.change_scene("victory")
             return
 
         if self.__gameManager.get_phase() == "GRID_OVER":
@@ -436,12 +435,12 @@ class GameScene:
         for tile in self.__all_tiles:
             q, r, _ = tile.get_qrs()
             pos = self.hex_to_pixel(q, r)
-            self.draw_hexagon(screen, get_tile_color(tile), pos, opacity=0, border_width=0)
+            self.draw_hexagon(screen, self.__ui_config.get_tile_color(tile), pos, opacity=0, border_width=0)
 
         if self.__gameManager.get_selected_tile():
             q, r, _ = self.__gameManager.get_selected_tile().get_qrs()
             pos = self.hex_to_pixel(q, r)
-            color = player_colors[self.__gameManager.get_current_player().get_id()]
+            color = self.__ui_config.player_colors[self.__gameManager.get_current_player().get_id()]
             self.draw_hexagon(screen, color, pos, opacity=180, border_color=color, border_width=3)
 
         hovered = self.get_click_tile(mouse)
@@ -483,11 +482,11 @@ class GameScene:
             active = (i == self.__gameManager.get_current_player().get_id())
 
             if player.is_eliminated():
-                player_color = dead_color
-                text_color = dead_color
+                player_color = self.__ui_config.dead_color
+                text_color = self.__ui_config.dead_color
             else:
-                player_color = player_colors[i]
-                text_color = player_colors[i]
+                player_color = self.__ui_config.player_colors[i]
+                text_color = self.__ui_config.player_colors[i]
 
             box = pygame.Rect(px, py, bw, 60)
             pygame.draw.rect(screen, (45, 32, 65) if active else (25, 25, 45), box, border_radius=8)
@@ -496,9 +495,9 @@ class GameScene:
             screen.blit(self.__font_ui.render(self.__player_names[i], True, text_color), (px + 30, box.top + 8))
 
             if active and not player.is_eliminated():
-                screen.blit(self.__font_ui.render("Your turn", True, your_turn_color), (px + 30, box.top + 32))
+                screen.blit(self.__font_ui.render("Your turn", True, self.__ui_config.your_turn_color), (px + 30, box.top + 32))
             elif player.is_eliminated():
-                screen.blit(self.__font_ui.render("Eliminated", True, eliminated_color), (px + 30, box.top + 32))
+                screen.blit(self.__font_ui.render("Eliminated", True, self.__ui_config.eliminated_color), (px + 30, box.top + 32))
 
             py += 68
         py += 8
@@ -544,7 +543,7 @@ class GameScene:
         self.__confirm_yes_rect = pygame.Rect(0, 0, btn_w, btn_h)
         self.__confirm_yes_rect.center = (w//2-85, box.top+135)
         pygame.draw.rect(screen, (180, 50, 50), self.__confirm_yes_rect, border_radius=8)
-        yes_surf = self.__font_ui.render("YES, go menu", True, (255, 255, 255))
+        yes_surf = self.__font_ui.render("YES, go scenes", True, (255, 255, 255))
         screen.blit(yes_surf, yes_surf.get_rect(center=self.__confirm_yes_rect.center))
 
         self.__confirm_no_rect = pygame.Rect(0, 0, btn_w, btn_h)

@@ -1,11 +1,10 @@
 import pygame
-from .utils import load_background
-from .variable_ui import *
+from ui.utils import load_background
+from ui.variable_ui import UIConfig
+from ui.utils import draw_background_zoomed
 
 
-class welcome_scene:
-    ZOOM_TARGET = welcome_zoom  # Zoom fixe pour cette scène
-
+class WelcomeScene:
     def __init__(self, director):
         self.__director = director  # Gestionnaire scènes global
         self.__title_font = pygame.font.Font(None, 90)  # Police titre gros
@@ -13,11 +12,13 @@ class welcome_scene:
         self.__alpha = 0  # Opacité animation clignotement
         self.__bg_image = load_background(self.__director.get_screen())
 
+        self.__ui_config = UIConfig()
+        self.__ZOOM_TARGET = self.__ui_config.welcome_zoom  # Zoom fixe pour cette scène
+
     def handle_event(self, event):
-        # N'importe quel appui touche/clic → menu principal
+        # N'importe quel appui touche/clic → scenes principal
         if event.type == pygame.KEYDOWN or event.type == pygame.MOUSEBUTTONDOWN:
-            from .menu import main_menu_scene
-            self.__director.change_scene(main_menu_scene)
+            self.__director.change_scene("main")
 
     def update(self):
         # Animation: message clignote (0→255→0...)
@@ -29,7 +30,6 @@ class welcome_scene:
             self.__bg_image = load_background(screen)
 
         # Fond zoomé selon director
-        from .utils import draw_background_zoomed
         draw_background_zoomed(screen, self.__bg_image, self.__director.get_zoom())
 
         w, h = screen.get_size()

@@ -1,25 +1,51 @@
 import sys
 import pygame
-from ui.welcome import welcome_scene
-from ui.utils import load_background
-from ui.menu import main_menu_scene
-from ui.variable_ui import *
 
+from ui.variable_ui import UIConfig
 
 class Director:
     # MOTEUR PRINCIPAL: Gère scènes, zoom, config, boucle jeu
 
     def __init__(self):
+        from ui.scenes.welcome import WelcomeScene
+        from ui.scenes.main_menu import MainMenuScene
+        from ui.scenes.mode import ModeMenuScene
+        from ui.scenes.players import PlayersScene
+        from ui.scenes.version import VersionsScene
+        from ui.scenes.orientation import OrientationScene
+        from ui.scenes.loading import LoadingScene
+        from ui.scenes.victory import VictoryScene
+        from ui.scenes.custom import CustomBoardsScene
+        from ui.scenes.game import GameScene
+        from ui.scenes.settings import SettingsScene
+
+        self.__scenes = {
+            "welcome": WelcomeScene,
+            "main": MainMenuScene,
+            "mode": ModeMenuScene,
+            "players": PlayersScene,
+            "version": VersionsScene,
+            "orientation": OrientationScene,
+            "loading": LoadingScene,
+            "victory": VictoryScene,
+            "custom": CustomBoardsScene,
+            "settings": SettingsScene,
+            "game": GameScene
+        }
+
         pygame.init()
         self.__screen = pygame.display.set_mode((1200, 700))  # Résolution par défaut
         pygame.display.set_caption("Taupes et Compagnies")
+
+        self.__ui_config = UIConfig()
+
         self.__clock = pygame.time.Clock()  # 60 FPS
         self.__scene = None
         self.__running = True
         self.__game_config = {}  # Stocke mode/players/boards/version
         self.__fullscreen = False
-        self.__current_zoom = current_zoom
-        self.__target_zoom = target_zoom
+        self.__current_zoom = self.__ui_config.current_zoom
+        self.__target_zoom = self.__ui_config.target_zoom
 
     def get_screen(self):
         return self.__screen
@@ -30,8 +56,9 @@ class Director:
     def get_zoom(self):
         return self.__current_zoom
 
-    def change_scene(self, scene_class):
+    def change_scene(self, scene_name):
         # Passe à nouvelle scène + définit son zoom cible
+        scene_class = self.__scenes[scene_name]
         self.__scene = scene_class(self)
         self.__target_zoom = getattr(scene_class, "ZOOM_TARGET", 1.0)
 
@@ -60,5 +87,5 @@ class Director:
 # LANCEUR
 if __name__ == "__main__":
     director = Director()
-    director.change_scene(welcome_scene)
+    director.change_scene("welcome")
     director.loop()

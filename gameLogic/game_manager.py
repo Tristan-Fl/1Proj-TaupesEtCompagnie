@@ -4,7 +4,6 @@ from gameLogic.player import Player
 from gameLogic.core.action_rules import ActionRules
 from gameLogic.pawn import Pawn
 
-
 class GameManager:
 
     def __init__(self, board: HexGrid):
@@ -18,9 +17,10 @@ class GameManager:
         self.__rules = ActionRules(self.__board)
 
         self.__phase = "PLACEMENT"
-        self.__disk_value = None
+
         self.__selected_pawn = None
         self.__selected_tile = None
+
         self.__special_case = False
 
         self.__game_over = False

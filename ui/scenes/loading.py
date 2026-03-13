@@ -1,15 +1,19 @@
 import pygame
-from .utils import load_background, draw_background_zoomed
-from .variable_ui import *
+from ui.utils import load_background, draw_background_zoomed
+from ui.variable_ui import UIConfig
 
 # Chargement du plateau
 
-class loading_scene:
-    ZOOM_TARGET = loading_zoom
-
+class LoadingScene:
     def __init__(self, director):
         self.__director = director
         self.__bg_image = load_background(self.__director.get_screen())
+
+        self.__ui_config = UIConfig()
+
+        # Zoom pour scenes serré
+        self.__ZOOM_TARGET = self.__ui_config.loading_zoom
+
         self.__timer = 0
         self.__phase = "zoom"
         self.__black_alpha = 0
@@ -43,8 +47,7 @@ class loading_scene:
                 self.__phase = "launch"
 
         elif self.__phase == "launch":
-            from .game_menu import GameScene
-            self.__director.change_scene(GameScene)
+            self.__director.change_scene("game")
 
     def draw(self, screen):
         if self.__bg_image.get_size() != screen.get_size():
