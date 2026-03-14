@@ -14,7 +14,7 @@ class GameManager:
 
         self.__disk_manager = DiskManager()
         self.__disk_see = 1
-        self.__rules = ActionRules(self.__board)
+        self.__rules = ActionRules(self.__board, len(self.__players))
 
         self.__phase = "PLACEMENT"
 
@@ -35,6 +35,8 @@ class GameManager:
             player = Player(i)
             self.__disk_manager.create_disk(player)
             self.__players.append(player)
+
+        self.__rules = ActionRules(self.__board, len(self.__players))
 
     def get_board(self):
         return self.__board
@@ -228,7 +230,7 @@ class GameManager:
                 pawn.set_tile(new_tile)
 
         self.next_player()
-        self.__rules = ActionRules(self.__board)
+        self.__rules = ActionRules(self.__board, len(self.__players))
         self.__phase = "WAIT_DISK"
         self.compute_winner()
         return True
@@ -264,6 +266,7 @@ class GameManager:
 
     def check_special_case(self, tile):
         if tile.get_special() and not self.__special_case:
+            self.check_and_reset(self.get_current_player())
             self.__phase = "WAIT_DISK"
             self.__special_case = True
             self.__selected_tile = None

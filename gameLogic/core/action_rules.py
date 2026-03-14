@@ -5,13 +5,16 @@
 #On ne peut pas terminer un déplacement sur une case déjà occupée (quelque soit le pion y figurant). possible move
 #On ne peut pas passer au-dessus d'un autre pion (quelque soit sa couleur). possible move
 #On doit donc passer au-dessus de cases vides (qu'elles soient spéciales ou non, voir plus loin). possible move
+#À deux joueurs, on ne peut pas entrer dans un trou si le déplacement passe par une case spéciale en pointillé.
+#À trois ou quatre joueurs, on peut entrer dans un trou par n'importe quel chemin, plein ou pointillé.
 #On doit nécessairement chercher à déplacer un pion, et si le seul pion pouvant se déplacer est dans un trou alors il doit quitter celui-ci.
 #Si tous les pions d'un joueur sont dans des trous, il peut cependant choisir de passer son tour afin de ne pas perdre ses positions.
 #Si un joueur ne peut déplacer aucun de ses pions, il doit nécessairement passer son tour.
 
 class ActionRules:
-    def __init__(self, board):
+    def __init__(self, board, player_count):
         self.__board = board
+        self.__player_count = player_count
         self.__directions = [
             (+1, -1, 0), (+1, 0, -1), (0, +1, -1),
             (-1, +1, 0), (-1, 0, +1), (0, -1, +1)
@@ -25,6 +28,15 @@ class ActionRules:
                     return tile
         return None
 
+    # Vérifie si le mouvement vers le trou est autorisé
+    def can_enter_hole(self, target_tile, crossed_restricted):
+        if not target_tile.get_hole():
+            return True
+
+        if self.__player_count == 2 and crossed_restricted:
+            return False
+
+        return True
 
     # Mets dans une liste tous les moves faisable par le pion
     def possible_moves(self, start_tile, disk_value):
@@ -40,6 +52,7 @@ class ActionRules:
 
             valid = True
             next_tile = None
+            crossed_restricted = False
 
             for step in range(disk_value):
 
@@ -53,11 +66,14 @@ class ActionRules:
                     valid = False
                     break
 
-                elif next_tile.is_occupied():
+                if next_tile.is_occupied():
                     valid = False
                     break
 
-            if valid:
+                if next_tile.is_restricted():
+                    crossed_restricted = True
+
+            if valid and self.can_enter_hole(next_tile, crossed_restricted):
                 possible_tiles.append(next_tile)
 
         return possible_tiles

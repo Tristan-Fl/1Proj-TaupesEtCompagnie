@@ -15,7 +15,7 @@ class HexGrid:
         self.initialise_board()
         return self.get_board()
 
-    # initialisation de la map en fonction du level
+    # Initialisation de la map en fonction du level
     def initialise_level(self):
         if self.__levelMap == 1:
             self.__map = "board/map/map1.txt"
@@ -40,7 +40,7 @@ class HexGrid:
     def get_path_plateau(self):
         return self.__pathPlateau
 
-    # obtention de la grille contenue dans map
+    # Obtention de la grille contenue dans map
     def get_grid(self):
         with open(self.__map, "r") as myFile:
             lignes = myFile.readlines()
@@ -48,7 +48,7 @@ class HexGrid:
         self.__board = [[int(c) for c in line if c != '.'] for line in self.__raw_lines]
         return True
 
-    # initialisation de board en fonction de la map en créant les tiles
+    # Initialisation de board en fonction de la map en créant les tiles
     def initialise_board(self):
         rows = len(self.__raw_lines)
         half = rows // 2
@@ -72,6 +72,8 @@ class HexGrid:
                     tile.set_hole()
                 elif value == 6:
                     tile.set_special()
+                elif value == 7:
+                    tile.set_restricted()
 
                 self.__board[i][tile_index] = tile
                 tile_index += 1

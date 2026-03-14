@@ -4,9 +4,13 @@ class Tile:
         self.__r = r
         self.__s = s
 
+        # pions
         self.__pawn = None
+        # trous
         self.__hole = False
+        # bonus
         self.__special = False
+        # restricted case
         self.__restricted = False
 
     # coord
@@ -45,7 +49,7 @@ class Tile:
     def get_special(self):
         return self.__special
 
-    # restricted
+    # restricted case
     def set_restricted(self):
         self.__restricted = True
 
