@@ -5,7 +5,6 @@ from gameLogic.core.action_rules import ActionRules
 from gameLogic.pawn import Pawn
 
 class GameManager:
-
     def __init__(self, board: HexGrid):
         self.__hexGrid = board
         self.__board = board.get_board()
@@ -38,61 +37,7 @@ class GameManager:
 
         self.__rules = ActionRules(self.__board, len(self.__players))
 
-    def get_board(self):
-        return self.__board
-
-    def get_phase(self):
-        return self.__phase
-
-    def set_phase(self, phase):
-        self.__phase = phase
-
-    def get_current_player(self):
-        return self.__players[self.__current_player_index]
-
-    def get_disk_value(self):
-        return self.__disk_value
-
-    def get_selected_pawn(self):
-        return self.__selected_pawn
-
-    def set_selected_pawn(self, pawn):
-        self.__selected_pawn = pawn
-
-    def get_players(self):
-        return self.__players
-
-    def is_game_over(self):
-        return self.__game_over
-
-    def get_winner(self):
-        return self.__winner
-
-    def get_selected_tile(self):
-        return self.__selected_tile
-
-    def set_selected_tile(self, tile):
-        self.__selected_tile = tile
-
-    def get_list_possible_move(self):
-        pawn = self.__selected_pawn
-        possible_tiles = self.__rules.possible_moves(pawn.get_tile(), self.__disk_value)
-        return possible_tiles
-
-    def next_player(self):
-        if self.__return_disk and self.__current_disk is not None:
-            self.cancel_disk()
-
-        self.__return_disk = False
-        self.__disk_value = None
-        self.__current_disk = None
-        self.__selected_pawn = None
-        self.__special_case = False
-
-        self.__current_player_index = (self.__current_player_index + 1) % len(self.__players)
-        if not self.get_current_player().is_eliminated():
-            self.check_and_reset(self.get_current_player())
-            return
+#---------------------------------------------------#process phase------------------------------------------------------#
 
     def place_pawn(self, tile):
         if self.get_current_player().is_eliminated():
@@ -116,20 +61,6 @@ class GameManager:
 
         return True
 
-    def all_pawns_placed(self):
-        n = len(self.__players)
-        if n == 2:
-            required = 10
-        elif n == 3:
-            required = 7
-        else:
-            required = 6
-
-        for player in self.__players:
-            if len(player.get_pawn_list()) < required:
-                return False
-        return True
-
     def pick_disk(self, index):
         if self.__phase != "WAIT_DISK":
             return None
@@ -147,15 +78,6 @@ class GameManager:
         self.__phase = "SELECT_PAWN"
 
         return self.__disk_value
-
-    def check_and_reset(self, player):
-        hidden_disks = [d for d in player.get_disk_list() if d.is_hidden()]
-        if not hidden_disks:
-            self.__disk_manager.reset_disks(player)
-
-    def reset_to_select(self):
-        self.__phase = "SELECT_PAWN"
-        self.__selected_pawn = None
 
     def select_pawn(self, pawn):
         if self.__phase != "SELECT_PAWN":
@@ -200,10 +122,6 @@ class GameManager:
         self.__phase = "WAIT_DISK"
         return True
 
-    def cancel_disk(self):
-        if self.__current_disk is not None:
-            self.__current_disk.hide()
-            self.__current_disk = None
 
     def change_grid(self):
         if self.__phase != "GRID_OVER":
@@ -239,13 +157,19 @@ class GameManager:
         self.compute_winner()
         return True
 
-    def find_tile_by_coords(self, q, r, s):
-        for row in self.__board:
-            for tile in row:
-                tq, tr, ts = tile.get_qrs()
-                if tq == q and tr == r and ts == s:
-                    return tile
-        return None
+    def compute_winner(self):
+        alive_players = [p for p in self.__players if len(p.get_pawn_list()) > 0]
+        if len(alive_players) == 1:
+            self.__phase = "GAME_OVER"
+            self.__winner = alive_players[0]
+            self.__game_over = True
+
+#---------------------------------------------------util function-------------------------------------------------------#
+
+    def check_and_reset(self, player):
+        hidden_disks = [d for d in player.get_disk_list() if d.is_hidden()]
+        if not hidden_disks:
+            self.__disk_manager.reset_disks(player)
 
     def check_plateau_completion(self):
         for row in self.__board:
@@ -277,9 +201,50 @@ class GameManager:
             return True
         return False
 
+    def all_pawns_placed(self):
+        n = len(self.__players)
+        if n == 2:
+            required = 10
+        elif n == 3:
+            required = 7
+        else:
+            required = 6
+
+        for player in self.__players:
+            if len(player.get_pawn_list()) < required:
+                return False
+        return True
+
+
+    def reset_to_select(self):
+        self.__phase = "SELECT_PAWN"
+        self.__selected_pawn = None
+
+
+    def next_player(self):
+        if self.__return_disk and self.__current_disk is not None:
+            self.cancel_disk()
+
+        self.__return_disk = False
+        self.__disk_value = None
+        self.__current_disk = None
+        self.__selected_pawn = None
+        self.__special_case = False
+
+        self.__current_player_index = (self.__current_player_index + 1) % len(self.__players)
+        if not self.get_current_player().is_eliminated():
+            self.check_and_reset(self.get_current_player())
+            return
+
+
+    def cancel_disk(self):
+        if self.__current_disk is not None:
+            self.__current_disk.hide()
+            self.__current_disk = None
+
+
     def pass_turn(self):
         player = self.get_current_player()
-
         if self.__phase == "WAIT_DISK":
             if self.__rules.all_in_holes(player):
                 self.__selected_tile = None
@@ -294,12 +259,55 @@ class GameManager:
                 self.next_player()
                 self.__phase = "WAIT_DISK"
                 return True
-
         return False
 
-    def compute_winner(self):
-        alive_players = [p for p in self.__players if len(p.get_pawn_list()) > 0]
-        if len(alive_players) == 1:
-            self.__phase = "GAME_OVER"
-            self.__winner = alive_players[0]
-            self.__game_over = True
+    def find_tile_by_coords(self, q, r, s):
+        for row in self.__board:
+            for tile in row:
+                tq, tr, ts = tile.get_qrs()
+                if tq == q and tr == r and ts == s:
+                    return tile
+        return None
+
+#---------------------------------------------------#getter/setter------------------------------------------------------#
+
+    def get_board(self):
+        return self.__board
+
+    def get_phase(self):
+        return self.__phase
+
+    def set_phase(self, phase):
+        self.__phase = phase
+
+    def get_current_player(self):
+        return self.__players[self.__current_player_index]
+
+    def get_disk_value(self):
+        return self.__disk_value
+
+    def get_selected_pawn(self):
+        return self.__selected_pawn
+
+    def set_selected_pawn(self, pawn):
+        self.__selected_pawn = pawn
+
+    def get_players(self):
+        return self.__players
+
+    def is_game_over(self):
+        return self.__game_over
+
+    def get_winner(self):
+        return self.__winner
+
+    def get_selected_tile(self):
+        return self.__selected_tile
+
+    def set_selected_tile(self, tile):
+        self.__selected_tile = tile
+
+    def get_list_possible_move(self):
+        pawn = self.__selected_pawn
+        possible_tiles = self.__rules.possible_moves(pawn.get_tile(), self.__disk_value)
+        return possible_tiles
