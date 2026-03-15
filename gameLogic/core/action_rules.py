@@ -30,12 +30,9 @@ class ActionRules:
 
     # Vérifie si le mouvement vers le trou est autorisé
     def can_enter_hole(self, target_tile, crossed_restricted):
-        if not target_tile.get_hole():
-            return True
-
-        if self.__player_count == 2 and crossed_restricted:
-            return False
-
+        if self.__player_count == 2:
+            if target_tile.get_hole() and crossed_restricted:
+                return False
         return True
 
     # Mets dans une liste tous les moves faisable par le pion
@@ -70,7 +67,7 @@ class ActionRules:
                     valid = False
                     break
 
-                if next_tile.is_restricted():
+                if start_tile.is_restricted() or next_tile.is_restricted():
                     crossed_restricted = True
 
             if valid and self.can_enter_hole(next_tile, crossed_restricted):

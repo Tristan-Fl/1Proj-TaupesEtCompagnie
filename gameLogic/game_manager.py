@@ -74,6 +74,11 @@ class GameManager:
     def set_selected_tile(self, tile):
         self.__selected_tile = tile
 
+    def get_list_possible_move(self):
+        pawn = self.__selected_pawn
+        possible_tiles = self.__rules.possible_moves(pawn.get_tile(), self.__disk_value)
+        return possible_tiles
+
     def next_player(self):
         if self.__return_disk and self.__current_disk is not None:
             self.cancel_disk()
@@ -84,11 +89,10 @@ class GameManager:
         self.__selected_pawn = None
         self.__special_case = False
 
-        for i in range(len(self.__players)):
-            self.__current_player_index = (self.__current_player_index + 1) % len(self.__players)
-            if not self.get_current_player().is_eliminated():
-                self.check_and_reset(self.get_current_player())
-                return
+        self.__current_player_index = (self.__current_player_index + 1) % len(self.__players)
+        if not self.get_current_player().is_eliminated():
+            self.check_and_reset(self.get_current_player())
+            return
 
     def place_pawn(self, tile):
         if self.get_current_player().is_eliminated():
@@ -299,4 +303,3 @@ class GameManager:
             self.__phase = "GAME_OVER"
             self.__winner = alive_players[0]
             self.__game_over = True
-            print("Game Finish")
