@@ -174,16 +174,37 @@ class GameScene:
         y = self.__hex_size*(3/2*r)+self.__offset_y
         return x, y
 
+    #Dessine les lignes pointillées
+    def draw_dashed_line(self, surface, start_pos, end_pos):
+        x1, y1 = start_pos[0], start_pos[1]
+        x2, y2 = end_pos[0], end_pos[1]
+        dx = x2 - x1
+        dy = y2 - y1
+        length = (dx * dx + dy * dy) ** 0.5
+        dx = dx / length
+        dy = dy / length
+        step = 12
+        for i in range(6):
+            start = i * step
+            end = start + 8
+            dash_x1 = x1 + dx * start
+            dash_y1 = y1 + dy * start
+            dash_x2 = x1 + dx * min(end, length)
+            dash_y2 = y1 + dy * min(end, length)
+            if (dash_x2 - dash_x1) ** 2 + (dash_y2 - dash_y1) ** 2 :
+                pygame.draw.line(surface,(255, 0, 0),
+                                 (int(dash_x1), int(dash_y1)),
+                                 (int(dash_x2), int(dash_y2)), 2)
+
     # Dessine des lignes entre les centres des hexagones voisins
     def draw_hex_edges(self, surface):
-        hex_neighbors = [(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1)]
+        center_qr = (0, 0)
         tile_set = {}
         for tile in self.__all_tiles:
             q, r, _ = tile.get_qrs()
             tile_set[(q, r)] = tile
-
         drawn = set()
-
+        hex_neighbors = [(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1)]
         for tile in self.__all_tiles:
             q, r, _ = tile.get_qrs()
             pos_a = self.hex_to_pixel(q, r)
@@ -195,7 +216,10 @@ class GameScene:
                     if edge not in drawn:
                         drawn.add(edge)
                         pos_b = self.hex_to_pixel(nq, nr)
-                        pygame.draw.line(surface, (255, 0, 0), (int(pos_a[0]), int(pos_a[1])),(int(pos_b[0]), int(pos_b[1])), 2)
+                        if ((tile.is_restricted() and (nq, nr) == center_qr) or ((q, r) == center_qr and tile_set[(nq, nr)].is_restricted())) and self.__n_players == 2:
+                            self.draw_dashed_line(surface,(int(pos_a[0]), int(pos_a[1])),(int(pos_b[0]), int(pos_b[1])))
+                        else:
+                            pygame.draw.line(surface, (255, 0, 0),(int(pos_a[0]), int(pos_a[1])),(int(pos_b[0]), int(pos_b[1])), 2)
 
         # Points au centre de chaque hexagone
         for tile in self.__all_tiles:
