@@ -23,6 +23,9 @@ class MainMenuScene:
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * len(self.__btn_texts)  # Animation décalage
 
+    def get_zoom_target(self):
+        return self.__ZOOM_TARGET
+
     def handle_event(self, event):
         # Clic sur bouton par index (0=PLAY, 4=EXIT)
         if event.type == pygame.MOUSEBUTTONDOWN:

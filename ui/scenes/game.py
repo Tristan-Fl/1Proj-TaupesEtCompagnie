@@ -32,7 +32,7 @@ class GameScene:
         self.__back_rect = pygame.Rect(10, 8, 90, 34)
 
         # Initialisation de la grille et du moteur de jeu
-        self.__grid_obj = HexGrid(1)
+        self.__grid_obj = HexGrid()
         self.__level = self.__grid_obj.get_level()
         self.__grid_obj.initialisationComplete(self.__level)
         self.__all_tiles = self.__grid_obj.get_all_tiles_flat()
@@ -41,6 +41,7 @@ class GameScene:
 
         # Style par defaut menu
         self.__ui_config = UIConfig()
+        self.__ZOOM_TARGET = self.__ui_config.welcome_zoom  # Zoom fixe pour cette scène
 
         # Chargement des images du jeu
         self.__IMAGES = {}
@@ -66,6 +67,9 @@ class GameScene:
 
         # Bouton pour passer le tour
         self.__pass_turn_rect = pygame.Rect(0, 0, 0, 0)
+
+    def get_zoom_target(self):
+        return self.__ZOOM_TARGET
 
     # Chargement/mise en forme des images du jeu
     def load_assets(self, size):
@@ -205,6 +209,7 @@ class GameScene:
             tile_set[(q, r)] = tile
         drawn = set()
         hex_neighbors = [(1, 0), (0, 1), (-1, 1), (-1, 0), (0, -1), (1, -1)]
+
         for tile in self.__all_tiles:
             q, r, _ = tile.get_qrs()
             pos_a = self.hex_to_pixel(q, r)
@@ -216,17 +221,20 @@ class GameScene:
                     if edge not in drawn:
                         drawn.add(edge)
                         pos_b = self.hex_to_pixel(nq, nr)
-                        if ((tile.is_restricted() and (nq, nr) == center_qr) or ((q, r) == center_qr and tile_set[(nq, nr)].is_restricted())) and self.__n_players == 2:
-                            self.draw_dashed_line(surface,(int(pos_a[0]), int(pos_a[1])),(int(pos_b[0]), int(pos_b[1])))
+
+                        if ((tile.is_restricted() and (nq, nr) == center_qr) or
+                            ((q, r) == center_qr and tile_set[(nq, nr)].is_restricted())) and self.__n_players == 2:
+                            self.draw_dashed_line(surface, (int(pos_a[0]), int(pos_a[1])),
+                                                  (int(pos_b[0]), int(pos_b[1])))
                         else:
-                            pygame.draw.line(surface, (255, 0, 0),(int(pos_a[0]), int(pos_a[1])),(int(pos_b[0]), int(pos_b[1])), 2)
+                            pygame.draw.line(surface, (255, 0, 0), (int(pos_a[0]), int(pos_a[1])),
+                                             (int(pos_b[0]), int(pos_b[1])), 2)
 
         # Points au centre de chaque hexagone
         for tile in self.__all_tiles:
             size = 5
             if tile.get_special():
                 size = 10
-
             q, r, _ = tile.get_qrs()
             pos = self.hex_to_pixel(q, r)
             pygame.draw.circle(surface, (255, 0, 0), (int(pos[0]) + 1, int(pos[1])), size)
@@ -450,6 +458,9 @@ class GameScene:
     def update(self):
         if self.__gameManager.get_phase() == "GAME_OVER":
             self.__director.game_config["winner"] = self.__gameManager.get_winner()
+            self.__director.game_config["final_tiles"] = self.__all_tiles
+            self.__director.game_config["final_rotations"] = self.__rotations
+            self.__director.game_config["final_board"] = self.__current_board_index
             self.__director.change_scene("victory")
             return
 
@@ -499,7 +510,7 @@ class GameScene:
         if self.__bg_hex_image:
             screen.blit(self.__bg_hex_image, self.__hex_sizebg_hex_pos)
 
-        # Affichage point et rond
+        # Affichage lignes
         self.draw_hex_edges(screen)
 
         for tile in self.__all_tiles:
@@ -543,6 +554,14 @@ class GameScene:
                 if pawn_key in self.__IMAGES:
                     img = self.__IMAGES[pawn_key]
                     screen.blit(img, img.get_rect(center=pos))
+
+        if self.__gameManager.get_phase() == "MOVE":
+            possible_tiles = self.__gameManager.get_list_possible_move()
+            color = "grey"
+            for tile in possible_tiles:
+                q, r, _ = tile.get_qrs()
+                pos = self.hex_to_pixel(q,r)
+                pygame.draw.circle(screen, color, (int(pos[0]), int(pos[1])), self.__hex_size//3)
 
         screen.set_clip(None)
 

@@ -15,6 +15,10 @@ class WelcomeScene:
         self.__ui_config = UIConfig()
         self.__ZOOM_TARGET = self.__ui_config.welcome_zoom  # Zoom fixe pour cette scène
 
+    def get_zoom_target(self):
+        return self.__ZOOM_TARGET
+
+
     def handle_event(self, event):
         # N'importe quel appui touche/clic → scenes principal
         if event.type == pygame.KEYDOWN or event.type == pygame.MOUSEBUTTONDOWN:

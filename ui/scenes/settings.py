@@ -49,6 +49,9 @@ class SettingsScene:
             if self.__back_rect.collidepoint(event.pos):
                 self.__director.change_scene("main")
 
+    def get_zoom_target(self):
+        return self.__ZOOM_TARGET
+
     def update(self):
         pass
 

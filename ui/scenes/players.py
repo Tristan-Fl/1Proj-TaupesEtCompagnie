@@ -21,6 +21,9 @@ class PlayersScene:
         self.__back_offset = 0.0  # Animation BACK
         self.__back_rect = pygame.Rect(0, 0, 0, 0)  # Init vide
 
+    def get_zoom_target(self):
+        return self.__ZOOM_TARGET
+
     def handle_event(self, event):
         # Clic → choix joueurs ou back
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:

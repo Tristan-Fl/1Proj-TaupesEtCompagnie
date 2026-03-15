@@ -21,6 +21,9 @@ class LoadingScene:
         self.__dot_timer = 0
         self.__dot_count = 0
 
+    def get_zoom_target(self):
+        return self.__ZOOM_TARGET
+
     def handle_event(self, event):
         pass
 

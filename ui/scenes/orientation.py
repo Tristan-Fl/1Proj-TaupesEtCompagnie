@@ -32,6 +32,9 @@ class OrientationScene:
 
         self.__board_images = self.load_board_images()
 
+    def get_zoom_target(self):
+        return self.__ZOOM_TARGET
+
     # Charge les boards
     def load_board_images(self):
         images = []

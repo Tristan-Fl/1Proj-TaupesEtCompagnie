@@ -1,6 +1,7 @@
 import sys
 import pygame
 
+from ui.scenes.game import GameScene
 from ui.variable_ui import UIConfig
 
 class Director:
@@ -18,6 +19,8 @@ class Director:
         from ui.scenes.custom import CustomBoardsScene
         from ui.scenes.game import GameScene
         from ui.scenes.settings import SettingsScene
+
+
 
         self.__scenes = {
             "welcome": WelcomeScene,
@@ -45,7 +48,7 @@ class Director:
         self.__game_config = {}  # Stocke mode/players/boards/version
         self.__fullscreen = False
         self.__current_zoom = self.__ui_config.current_zoom
-        self.__target_zoom = self.__ui_config.target_zoom
+
 
     def get_screen(self):
         return self.__screen
@@ -60,7 +63,7 @@ class Director:
         # Passe à nouvelle scène + définit son zoom cible
         scene_class = self.__scenes[scene_name]
         self.__scene = scene_class(self)
-        self.__target_zoom = getattr(scene_class, "ZOOM_TARGET", 1.0)
+        self.__target_zoom = self.__scene.get_zoom_target()
 
     def loop(self):
         while self.__running:  # Boucle principale 60 FPS
@@ -88,4 +91,5 @@ class Director:
 if __name__ == "__main__":
     director = Director()
     director.change_scene("welcome")
+
     director.loop()

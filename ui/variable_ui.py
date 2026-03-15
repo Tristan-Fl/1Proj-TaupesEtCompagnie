@@ -23,6 +23,7 @@ class UIConfig:
         self.version_zoom = 2.2
         self.orientation_zoom = 2.5
         self.loading_zoom = 4
+        self.game_zoom = 1.0
 
         self.victory_zoom = 1.45
 
