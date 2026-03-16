@@ -37,7 +37,7 @@ class GameManager:
 
         self.__rules = ActionRules(self.__board, len(self.__players))
 
-#---------------------------------------------------#process phase------------------------------------------------------#
+#----------------------------------------------------process phase------------------------------------------------------#
 
     def place_pawn(self, tile):
         if self.get_current_player().is_eliminated():
@@ -269,7 +269,7 @@ class GameManager:
                     return tile
         return None
 
-#---------------------------------------------------#getter/setter------------------------------------------------------#
+#---------------------------------------------------getter/setter------------------------------------------------------#
 
     def get_board(self):
         return self.__board

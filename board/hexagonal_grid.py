@@ -11,7 +11,7 @@ class HexGrid:
     def initialisationComplete(self, level):
         self.set_level(level)
         self.initialise_level()
-        self.get_grid()
+        self.get_grid_by_files()
         self.initialise_board()
         return self.get_board()
 
@@ -41,7 +41,7 @@ class HexGrid:
         return self.__pathPlateau
 
     # Obtention de la grille contenue dans map
-    def get_grid(self):
+    def get_grid_by_files(self):
         with open(self.__map, "r") as myFile:
             lignes = myFile.readlines()
         self.__raw_lines = [line.strip() for line in lignes if line.strip()]
@@ -88,9 +88,6 @@ class HexGrid:
 
     def set_level(self, level):
         self.__levelMap = level
-
-    def get_oath_plateau(self):
-        return self.__pathPlateau
 
     def get_all_tiles_flat(self):
         tiles = []

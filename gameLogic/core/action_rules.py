@@ -1,16 +1,3 @@
-#Ce joueur va maintenant devoir déplacer l'un de ses pions, au choix, du nombre de cases inscrit sur le disque qu'il vient
-# de retourner :
-
-#Les déplacements se font nécessairement en ligne droite. possible move
-#On ne peut pas terminer un déplacement sur une case déjà occupée (quelque soit le pion y figurant). possible move
-#On ne peut pas passer au-dessus d'un autre pion (quelque soit sa couleur). possible move
-#On doit donc passer au-dessus de cases vides (qu'elles soient spéciales ou non, voir plus loin). possible move
-#À deux joueurs, on ne peut pas entrer dans un trou si le déplacement passe par une case spéciale en pointillé.
-#À trois ou quatre joueurs, on peut entrer dans un trou par n'importe quel chemin, plein ou pointillé.
-#On doit nécessairement chercher à déplacer un pion, et si le seul pion pouvant se déplacer est dans un trou alors il doit quitter celui-ci.
-#Si tous les pions d'un joueur sont dans des trous, il peut cependant choisir de passer son tour afin de ne pas perdre ses positions.
-#Si un joueur ne peut déplacer aucun de ses pions, il doit nécessairement passer son tour.
-
 class ActionRules:
     def __init__(self, board, player_count):
         self.__board = board

@@ -32,7 +32,7 @@ class GameScene:
         self.__back_rect = pygame.Rect(10, 8, 90, 34)
 
         # Initialisation de la grille et du moteur de jeu
-        self.__grid_obj = HexGrid()
+        self.__grid_obj = HexGrid(1)
         self.__level = self.__grid_obj.get_level()
         self.__grid_obj.initialisationComplete(self.__level)
         self.__all_tiles = self.__grid_obj.get_all_tiles_flat()
