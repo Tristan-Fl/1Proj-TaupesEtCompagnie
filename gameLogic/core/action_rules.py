@@ -27,6 +27,8 @@ class ActionRules:
 
         q, r, s = start_tile.get_qrs()
         possible_tiles = []
+        if disk_value == 0:
+            return possible_tiles
 
         for dq, dr, ds in self.__directions:
 

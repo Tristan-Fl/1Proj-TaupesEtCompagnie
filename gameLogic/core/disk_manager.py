@@ -2,12 +2,17 @@ import random
 from gameLogic.disk import Disk
 
 class DiskManager:
+    def __init__(self, game_mode):
+        self.__game_mode = game_mode
 
     # Prends les valeurs, les mélanges, et les assignent en crée des class Disk dans le Player
     def create_disk(self, player):
-        values = [1, 2, 2, 3, 3, 4]
+        values = []
+        if self.__game_mode == "classic":
+            values = [1, 2, 2, 3, 3, 4]
+        elif self.__game_mode == "custom" :
+            values = [random.randint(0, 5) for i in range(6)]
         random.shuffle(values)
-
         for value in values:
             player.set_disk(Disk(value))
 

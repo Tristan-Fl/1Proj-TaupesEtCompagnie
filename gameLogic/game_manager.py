@@ -12,7 +12,7 @@ class GameManager:
         self.__players = []
         self.__current_player_index = 0
 
-        self.__disk_manager = DiskManager()
+        self.__disk_manager = DiskManager(game_mode)
         self.__disk_see = 1
         self.__rules = None
 
