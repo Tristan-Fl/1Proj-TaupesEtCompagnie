@@ -31,7 +31,7 @@ class GameScene:
         self.__back_rect = pygame.Rect(10, 8, 90, 34)
 
         # Initialisation de la grille et du moteur de jeu
-        self.__gameManager = GameManager(self.__game_mode,self.__n_players)
+        self.__gameManager = GameManager(self.__game_mode,self.__n_players, self.__n_boards)
         self.__level = self.__gameManager.get_current_level()
         self.__all_tiles = self.__gameManager.get_all_tiles_flat()
 

@@ -5,12 +5,14 @@ from gameLogic.core.action_rules import ActionRules
 from gameLogic.pawn import Pawn
 
 class GameManager:
-    def __init__(self, game_mode, n_players):
+    def __init__(self, game_mode, n_players, n_boards):
         self.__hexGrid = HexGrid(game_mode)
         self.__board = None
         self.__n_players = n_players
         self.__players = []
         self.__current_player_index = 0
+        self.__game_mode = game_mode
+        self.__n_boards = n_boards
 
         self.__disk_manager = DiskManager(game_mode)
         self.__disk_see = 1
@@ -213,19 +215,22 @@ class GameManager:
         return False
 
     def all_pawns_placed(self):
-        n = len(self.__players)
-        if n == 2:
-            required = 10
-        elif n == 3:
-            required = 7
+        if self.__game_mode == "classic":
+            pawn_limits = {2: 10, 3: 7, 4: 6}
+            required = pawn_limits[self.__n_players]
         else:
-            required = 6
+            pawn_limits = {
+                3: {2: 8, 3: 6, 4: 4},
+                4: {2: 12, 3: 9, 4: 6},
+                5: {2: 18, 3: 12, 4: 9},
+                6: {2: 19, 3: 15, 4: 12}
+            }
+            required = pawn_limits[self.__n_boards][self.__n_players]
 
         for player in self.__players:
             if len(player.get_pawn_list()) < required:
                 return False
         return True
-
 
     def reset_to_select(self):
         self.__phase = "SELECT_PAWN"
