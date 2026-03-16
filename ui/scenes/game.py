@@ -86,12 +86,6 @@ class GameScene:
                 except pygame.error:
                     print(f"Erreur chargement : {filename}")
 
-    # Rotation hexagonal pour choix d'orientation
-    def rotate_coords(self, q, r, steps):
-        for _ in range(steps%6):
-            q, r =-r, q+r
-        return q, r
-
     # Passe au plateau suivant
     def on_board_change(self):
         self.__current_board_index = min(self.__current_board_index+1, self.__n_boards-1)
@@ -169,7 +163,7 @@ class GameScene:
     # Convertit des coordonnées (q, r) en pixel (x, y)
     def hex_to_pixel(self, q, r):
         steps = self.__rotations[self.__current_board_index]
-        q, r = self.rotate_coords(q, r, steps)
+        q, r = self.__gameManager.rotate_coords(q, r, steps)
         x = self.__hex_size*(math.sqrt(3)*q+math.sqrt(3)/2*r)+self.__offset_x
         y = self.__hex_size*(3/2*r)+self.__offset_y
         return x, y

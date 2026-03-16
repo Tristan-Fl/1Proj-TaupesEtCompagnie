@@ -172,6 +172,11 @@ class GameManager:
 
 #---------------------------------------------------util function-------------------------------------------------------#
 
+    def rotate_coords(self, q, r, steps):
+        for _ in range(steps%6):
+            q, r =-r, q+r
+        return q, r
+
     def check_and_reset(self, player):
         hidden_disks = [d for d in player.get_disk_list() if d.is_hidden()]
         if not hidden_disks:
