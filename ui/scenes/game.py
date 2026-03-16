@@ -3,7 +3,6 @@ import math
 from gameLogic.game_manager import GameManager
 from ui.utils import *
 from ui.variable_ui import UIConfig
-from board.hexagonal_grid import HexGrid
 
 class GameScene:
     def __init__(self, director):
@@ -21,7 +20,7 @@ class GameScene:
         # Configuration de la partie récupérée depuis le director
         self.__config = self.__director.game_config
         self.__n_players = self.__config.get("players")
-        self.__game_mode = self.__config.get("mode", "classic")
+        self.__game_mode = self.__config.get("mode")
         self.__n_boards = self.__config.get("boards") or 4
         self.__version = self.__config.get("__version", "local")
 
@@ -32,12 +31,9 @@ class GameScene:
         self.__back_rect = pygame.Rect(10, 8, 90, 34)
 
         # Initialisation de la grille et du moteur de jeu
-        self.__grid_obj = HexGrid(1)
-        self.__level = self.__grid_obj.get_level()
-        self.__grid_obj.initialisationComplete(self.__level)
-        self.__all_tiles = self.__grid_obj.get_all_tiles_flat()
-        self.__gameManager = GameManager(self.__grid_obj)
-        self.__gameManager.init_players(self.__n_players)
+        self.__gameManager = GameManager(self.__game_mode,self.__n_players)
+        self.__level = self.__gameManager.get_current_level()
+        self.__all_tiles = self.__gameManager.get_all_tiles_flat()
 
         # Style par defaut menu
         self.__ui_config = UIConfig()
@@ -153,7 +149,7 @@ class GameScene:
 
         # Image de fond
         self.__hex_sizebg_hex_pos = (int(left), int(top))
-        bg_path = get_path(self.__grid_obj.get_path_plateau())
+        bg_path = get_path(self.__gameManager.get_path_plateau())
         if os.path.isfile(bg_path) and grid_w > 10 and grid_h > 10:
             original_bg = pygame.image.load(bg_path).convert_alpha()
 
@@ -467,7 +463,7 @@ class GameScene:
         if self.__gameManager.get_phase() == "GRID_OVER":
             changed = self.__gameManager.change_grid()
             if changed:
-                self.__all_tiles = self.__grid_obj.get_all_tiles_flat()
+                self.__all_tiles = self.__gameManager.get_all_tiles_flat()
                 self.__last_grid_rect = None
                 if self.__gameManager.get_phase() != "GAME_OVER":
                     self.__gameManager.set_phase("WAIT_DISK")
@@ -660,7 +656,7 @@ class GameScene:
         box = pygame.Rect(x, y, w, h)
         pygame.draw.rect(screen, (22, 22, 42), box, border_radius=8)
         pygame.draw.rect(screen, (55, 55, 80), box, 1, border_radius=8)
-        level = self.__grid_obj.get_level()
+        level = self.__gameManager.get_current_level()
         max_level = self.__n_boards
 
         title = self.__font_ui.render(f"BOARD  {level}/{max_level}", True, (180, 180, 220))

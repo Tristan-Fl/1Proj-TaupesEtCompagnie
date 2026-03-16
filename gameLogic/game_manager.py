@@ -5,15 +5,16 @@ from gameLogic.core.action_rules import ActionRules
 from gameLogic.pawn import Pawn
 
 class GameManager:
-    def __init__(self, board: HexGrid):
-        self.__hexGrid = board
-        self.__board = board.get_board()
+    def __init__(self, game_mode, n_players):
+        self.__hexGrid = HexGrid(game_mode)
+        self.__board = None
+        self.__n_players = n_players
         self.__players = []
         self.__current_player_index = 0
 
         self.__disk_manager = DiskManager()
         self.__disk_see = 1
-        self.__rules = ActionRules(self.__board, len(self.__players))
+        self.__rules = None
 
         self.__phase = "PLACEMENT"
 
@@ -29,13 +30,18 @@ class GameManager:
         self.__current_disk = None
         self.__return_disk = False
 
-    def init_players(self, n_players):
-        for i in range(n_players):
+        self.init_board()
+        self.init_players()
+
+    def init_board(self):
+        self.__board = self.__hexGrid.initialisationComplete()
+
+    def init_players(self):
+        for i in range(self.__n_players):
             player = Player(i)
             self.__disk_manager.create_disk(player)
             self.__players.append(player)
-
-        self.__rules = ActionRules(self.__board, len(self.__players))
+        self.__rules = ActionRules(self.__board,self.__n_players)
 
 #----------------------------------------------------process phase------------------------------------------------------#
 
@@ -142,7 +148,7 @@ class GameManager:
             self.compute_winner()
             return True
 
-        self.__hexGrid.initialisationComplete(self.__hexGrid.get_level())
+        self.__hexGrid.initialisationComplete()
         self.__board = self.__hexGrid.get_board()
 
         for pawn, (q, r, s) in pawn_positions:
@@ -152,7 +158,7 @@ class GameManager:
                 pawn.set_tile(new_tile)
 
         self.next_player()
-        self.__rules = ActionRules(self.__board, len(self.__players))
+        self.__rules = ActionRules(self.__board, self.__n_players)
         self.__phase = "WAIT_DISK"
         self.compute_winner()
         return True
@@ -311,3 +317,12 @@ class GameManager:
         pawn = self.__selected_pawn
         possible_tiles = self.__rules.possible_moves(pawn.get_tile(), self.__disk_value)
         return possible_tiles
+
+    def get_current_level(self):
+        return self.__hexGrid.get_level()
+
+    def get_all_tiles_flat(self):
+        return self.__hexGrid.get_all_tiles_flat()
+
+    def get_path_plateau(self):
+        return self.__hexGrid.get_path_plateau()

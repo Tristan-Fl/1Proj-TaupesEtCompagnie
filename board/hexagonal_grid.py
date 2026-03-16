@@ -1,22 +1,24 @@
 from board.tile import Tile
 
 class HexGrid:
-    def __init__(self, level = 1):
+    def __init__(self, game_mode, level = 1):
         self.__board = None
         self.__levelMap = level
         self.__map = ""
         self.__pathPlateau = ""
         self.__raw_lines = []
 
-    def initialisationComplete(self, level):
-        self.set_level(level)
-        self.initialise_level()
-        self.get_grid_by_files()
+        self.__game_mode = game_mode
+
+    def initialisationComplete(self):
+        if self.__game_mode == "classic":
+            self.load_level_config()
+            self.get_grid_by_files()
         self.initialise_board()
-        return self.get_board()
+        return self.__board
 
     # Initialisation de la map en fonction du level
-    def initialise_level(self):
+    def load_level_config(self):
         if self.__levelMap == 1:
             self.__map = "board/map/map1.txt"
             self.__pathPlateau = "assets/plateau/board1.png"
