@@ -549,6 +549,8 @@ class GameScene:
             possible_tiles = self.__gameManager.get_list_possible_move()
             color = "grey"
             for tile in possible_tiles:
+                if tile.get_special():
+                    color = "yellow"
                 q, r, _ = tile.get_qrs()
                 pos = self.hex_to_pixel(q,r)
                 pygame.draw.circle(screen, color, (int(pos[0]), int(pos[1])), self.__hex_size//3)
