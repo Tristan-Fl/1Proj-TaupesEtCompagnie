@@ -45,8 +45,8 @@ class MainMenuScene:
                     elif i == 3:
                         print("credits")
                 #Exit
-                if hasattr(self, "_exit_rect") and self.__exit_rect.collidepoint(mouse_pos):
-                    self.__director.running = False
+                if self.__exit_rect.collidepoint(mouse_pos):
+                    self.__director.set_running_f()
 
     def update(self):
         pass
