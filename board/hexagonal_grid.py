@@ -45,7 +45,18 @@ class HexGrid:
                 return False
         else :
             self.__map = "board/map/map_custom.txt"
-            self.__pathPlateau = "assets/plateau/map_custom.png"
+            if self.__levelMap == 1:
+                self.__pathPlateau = "assets/plateau/board1.png"
+            elif self.__levelMap == 2:
+                self.__pathPlateau = "assets/plateau/map_custom.png"
+            elif self.__levelMap == 3:
+                self.__pathPlateau = "assets/plateau/map_custom.png"
+            elif self.__levelMap == 4:
+                self.__pathPlateau = "assets/plateau/map_custom.png"
+            elif self.__levelMap == 5:
+                self.__pathPlateau = "assets/plateau/map_custom.png"
+            elif self.__levelMap == 6:
+                self.__pathPlateau = "assets/plateau/map_custom.png"
             return True
 
     # Obtention de la grille contenue dans map
@@ -82,9 +93,6 @@ class HexGrid:
             liste_raw = list(self.__raw_lines[i])
             liste_raw[j] = '5'
             self.__raw_lines[i] = ''.join(liste_raw)
-
-
-        print(self.__raw_lines)
 
     # Initialisation de board en fonction de la map en créant les tiles
     def initialise_board(self):
