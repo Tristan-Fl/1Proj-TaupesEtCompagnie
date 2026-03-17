@@ -6,7 +6,7 @@ from gameLogic.pawn import Pawn
 
 class GameManager:
     def __init__(self, game_mode, n_players, n_boards):
-        self.__hexGrid = HexGrid(game_mode)
+        self.__hexGrid = HexGrid(game_mode,n_boards)
         self.__board = None
         self.__n_players = n_players
         self.__players = []
