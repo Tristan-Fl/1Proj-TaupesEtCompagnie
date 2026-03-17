@@ -221,9 +221,9 @@ class GameManager:
         else:
             pawn_limits = {
                 3: {2: 8, 3: 6, 4: 4},
-                4: {2: 12, 3: 9, 4: 6},
-                5: {2: 14, 3: 8, 4: 5},
-                6: {2: 14, 3: 10, 4: 7}
+                4: {2: 12, 3: 9, 4: 7},
+                5: {2: 16, 3: 10, 4: 7},
+                6: {2: 16, 3: 10, 4: 7}
             }
             required = pawn_limits[self.__n_boards][self.__n_players]
 
