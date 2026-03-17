@@ -42,10 +42,12 @@ class UIConfig:
                     'pawn_green':'assets/pawn/pion_vert.png',
                     'hole':'assets/trap/trappe1.png',
                     'disk_return':'assets/disk/disk_return.png',
+                    'disk_0':'assets/disk/disk0.png',
                     'disk_1':'assets/disk/disk1.png',
                     'disk_2':'assets/disk/disk2.png',
                     'disk_3':'assets/disk/disk3.png',
                     'disk_4':'assets/disk/disk4.png',
+                    'disk_5':'assets/disk/disk5.png',
                 }
 
         # Hover tuile hex
