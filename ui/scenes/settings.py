@@ -5,7 +5,7 @@ from ui.scenes.base_scene import BaseScene
 class SettingsScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
-        self._ZOOM_TARGET = self._ui_config.settigs_zoom
+        self._ZOOM_TARGET = self._ui_config.settings_zoom
         self.__font_info = pygame.font.Font(None, 32)
 
         self.__btn_labels = ["FULLSCREEN"]

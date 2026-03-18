@@ -20,7 +20,8 @@ class UIConfig:
 
         self.welcome_zoom = 1.0
         self.menu_zoom = 1.15
-        self.settigs_zoom = 1.35
+        self.settings_zoom = 1.35
+        self.theme_zoom = 1.35
         self.mode_zoom = 1.45
         self.custom_zoom = 1.75
         self.players_zoom = 2.0
@@ -56,6 +57,10 @@ class UIConfig:
             'disk_5': 'assets/disk/disk5.png',
         }
 
+        self.THEMES = {
+            'classic' : "ui/assets/bg/classic_bg.jpg",
+            'spy' : "ui/assets/bg/spy_bg.jpg",
+        }
         # Couleurs des cases hexagonales
         self.COLORS = {
             'normal': (30, 30, 30),

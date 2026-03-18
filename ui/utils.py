@@ -2,12 +2,14 @@ import pygame
 import os
 
 
+
 class Utils:
     def __init__(self, director):
         self.__director = director
         self.__bg_original = None
         self.__BASE_DIR = os.path.dirname(os.path.abspath(__file__))
         self.__is_fullscreen = getattr(self.__director, 'fullscreen', False)
+
 
     def display_title(self, screen, text, color=None):
         cfg = self.__director.ui_config
@@ -19,9 +21,13 @@ class Utils:
 
     def load_background(self, screen):
         if self.__bg_original is None:
-            self.__bg_original = pygame.image.load(
-                "ui/assets/bg/spy_bg.jpg").convert()
+            theme = self.__director.game_config.get("theme", "classic").lower()
+            path = self.__director.ui_config.THEMES.get(theme)
+            self.__bg_original = pygame.image.load(path).convert()
         return pygame.transform.smoothscale(self.__bg_original, screen.get_size())
+
+    def update_background(self):
+        self.__bg_original = None
 
     def draw_background_zoomed(self, screen, bg_image, zoom):
         w, h = screen.get_size()

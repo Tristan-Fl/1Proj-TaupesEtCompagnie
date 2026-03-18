@@ -19,7 +19,8 @@ class MainMenuScene(BaseScene):
                     if i == 0:
                         self._director.change_scene("mode")
                     elif i == 1:
-                        print("themes")   # TODO
+                        self._director.change_scene("themes")
+
                     elif i == 2:
                         self._director.change_scene("settings")
                     elif i == 3:
