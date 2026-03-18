@@ -23,9 +23,9 @@ class OrientationScene(BaseScene):
         self.__play_rect = pygame.Rect(0, 0, 0, 0)
         self.__random_rect = pygame.Rect(0, 0, 0, 0)
 
-        self.__board_images = self.__load_board_images()
+        self.__board_images = self.load_board_images()
 
-    def __load_board_images(self):
+    def load_board_images(self):
         images = []
         for i in range(1, self.__n_boards + 1):
             path = self._utils.get_path(f"assets/plateau/board{i}.png")
@@ -35,7 +35,7 @@ class OrientationScene(BaseScene):
                 images.append(None)
         return images
 
-    def __draw_board_preview(self, screen, cx, cy, size, rotation_steps, board_index):
+    def draw_board_preview(self, screen, cx, cy, size, rotation_steps, board_index):
         img = self.__board_images[board_index]
         if img is None:
             return
@@ -104,7 +104,7 @@ class OrientationScene(BaseScene):
             cx = cfg.margin_left + i * cell_w + cell_w // 2
             cy = boards_top + available_h // 2
 
-            self.__draw_board_preview(screen, cx, cy - 20, hex_size, self.__rotations[i], i)
+            self.draw_board_preview(screen, cx, cy - 20, hex_size, self.__rotations[i], i)
 
             lbl = self.__font_label.render(f"BOARD {i + 1}", True, (200, 200, 240))
             screen.blit(lbl, lbl.get_rect(centerx=cx, top=cy + hex_size - 10))

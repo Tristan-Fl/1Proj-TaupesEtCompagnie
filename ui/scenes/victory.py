@@ -32,7 +32,7 @@ class VictoryScene(BaseScene):
             if self._back_rect.collidepoint(event.pos):
                 self._director.change_scene("main")
 
-    def __draw_final_board(self, screen, board_rect):
+    def draw_final_board(self, screen, board_rect):
         if not self.__final_tiles:
             return
 
@@ -80,7 +80,7 @@ class VictoryScene(BaseScene):
 
         # Plateau final (moitié droite de l'écran)
         board_rect = pygame.Rect(w // 2, int(h * 0.08), w // 2 - 20, h - int(h * 0.08) - 20)
-        self.__draw_final_board(screen, board_rect)
+        self.draw_final_board(screen, board_rect)
 
         # Bouton MAIN MENU
         menu_surf = self._font_btn.render("MAIN MENU", True, (240, 255, 255))

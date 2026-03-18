@@ -26,7 +26,7 @@ class CustomBoardsScene(BaseScene):
         self._utils.zoom_in_background(screen)
         self._utils.display_title(screen, "NUMBER OF BOARDS")
 
-        _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._font_btn)
+        _ , self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._font_btn)
 
         back_surf = self._font_btn.render("BACK", True, (240, 255, 255))
         self._back_rect, _ = self._utils.display_btn_back(screen, self._back_offset, back_surf)

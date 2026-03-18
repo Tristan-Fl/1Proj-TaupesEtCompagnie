@@ -43,7 +43,7 @@ class GameScene(BaseScene):
 
         # Images du jeu
         self.__IMAGES = {}
-        self.__load_assets(35)
+        self.load_assets(35)
 
         # UI
         self.__disk_rects = []
@@ -52,7 +52,7 @@ class GameScene(BaseScene):
         self.__confirm_yes_rect = pygame.Rect(0, 0, 0, 0)
         self.__confirm_no_rect = pygame.Rect(0, 0, 0, 0)
 
-    def __load_assets(self, size):
+    def load_assets(self, size):
         for key, filename in self._ui_config.asset_files.items():
             path = self._utils.get_path(filename)
             if not os.path.isfile(path):
@@ -66,13 +66,13 @@ class GameScene(BaseScene):
             except pygame.error:
                 print(f"Erreur chargement : {filename}")
 
-    def __px(self, q, r):
+    def px(self, q, r):
         return self.__hex.hex_to_pixel(q, r, self.__hex_size, self.__offset_x, self.__offset_y,self.__rotations, self.__current_board)
 
-    def __compute_grid_layout(self, grid_rect):
+    def compute_grid_layout(self, grid_rect):
         self.__hex_size, self.__offset_x, self.__offset_y = self.__hex.compute_layout(self.__all_tiles, grid_rect)
 
-        positions = [self.__px(*t.get_qrs()[:2]) for t in self.__all_tiles]
+        positions = [self.px(*t.get_qrs()[:2]) for t in self.__all_tiles]
         hw = (math.sqrt(3) / 2) * self.__hex_size
         hh = self.__hex_size
         xs = [p[0] for p in positions]
@@ -92,10 +92,10 @@ class GameScene(BaseScene):
         else:
             self.__bg_hex_image = None
 
-        self.__load_assets(self.__hex_size)
+        self.load_assets(self.__hex_size)
         self.__last_grid_rect = grid_rect.copy()
 
-    def __draw_dashed_line(self, surface, a, b):
+    def draw_dashed_line(self, surface, a, b):
         dx, dy = b[0] - a[0], b[1] - a[1]
         length = (dx * dx + dy * dy) ** 0.5
         if length == 0:
@@ -108,7 +108,7 @@ class GameScene(BaseScene):
             p2 = (int(a[0] + dx * min(e, length)), int(a[1] + dy * min(e, length)))
             pygame.draw.line(surface, (255, 0, 0), p1, p2, 2)
 
-    def __draw_hex_edges(self, surface):
+    def draw_hex_edges(self, surface):
         tile_set = {(t.get_qrs()[0], t.get_qrs()[1]): t for t in self.__all_tiles}
         drawn = set()
         neighbors = [(1,0),(0,1),(-1,1),(-1,0),(0,-1),(1,-1)]
@@ -116,7 +116,7 @@ class GameScene(BaseScene):
 
         for tile in self.__all_tiles:
             q, r, _ = tile.get_qrs()
-            pa = self.__px(q, r)
+            pa = self.px(q, r)
             for dq, dr in neighbors:
                 nq, nr = q + dq, r + dr
                 if (nq, nr) not in tile_set:
@@ -125,12 +125,11 @@ class GameScene(BaseScene):
                 if edge in drawn:
                     continue
                 drawn.add(edge)
-                pb = self.__px(nq, nr)
+                pb = self.px(nq, nr)
                 if (((tile.is_restricted() and (nq, nr) == center_qr) or
                      ((q, r) == center_qr and tile_set[(nq, nr)].is_restricted()))
                         and self.__n_players == 2):
-                    self.__draw_dashed_line(surface, (int(pa[0]), int(pa[1])),
-                                            (int(pb[0]), int(pb[1])))
+                    self.draw_dashed_line(surface, (int(pa[0]), int(pa[1])),(int(pb[0]), int(pb[1])))
                 else:
                     pygame.draw.line(surface, (255, 0, 0),
                                      (int(pa[0]), int(pa[1])),
@@ -138,12 +137,12 @@ class GameScene(BaseScene):
 
         for tile in self.__all_tiles:
             q, r, _ = tile.get_qrs()
-            pos  = self.__px(q, r)
+            pos  = self.px(q, r)
             size = 10 if tile.get_special() else 5
             pygame.draw.circle(surface, (255, 0, 0), (int(pos[0]) + 1, int(pos[1])), size)
 
-    def __process_phase(self, mouse_pos):
-        tile = self.__get_click_tile(mouse_pos)
+    def process_phase(self, mouse_pos):
+        tile = self.get_click_tile(mouse_pos)
         gm = self.__gameManager
 
         if gm.get_phase() == "PLACEMENT":
@@ -154,7 +153,7 @@ class GameScene(BaseScene):
                     gm.set_selected_tile(None)
 
         elif gm.get_phase() == "WAIT_DISK":
-            disk = self.__handle_disk_click(mouse_pos)
+            disk = self.handle_disk_click(mouse_pos)
             if disk and disk.is_hidden():
                 disks = gm.get_current_player().get_disk_list()
                 index = next((i for i, d in enumerate(disks) if d == disk), None)
@@ -180,18 +179,18 @@ class GameScene(BaseScene):
                         gm.set_selected_tile(None)
                         gm.end_turn()
 
-    def __handle_disk_click(self, mouse_pos):
+    def handle_disk_click(self, mouse_pos):
         disks = self.__gameManager.get_current_player().get_disk_list()
         for rect, i in self.__disk_rects:
             if rect.collidepoint(mouse_pos):
                 return disks[i]
         return None
 
-    def __get_click_tile(self, mouse_pos):
+    def get_click_tile(self, mouse_pos):
         best, closest = 10 ** 18, None
         for tile in self.__all_tiles:
             q, r, _ = tile.get_qrs()
-            cx, cy = self.__px(q, r)
+            cx, cy = self.px(q, r)
             d = self._utils.dist2(mouse_pos, (cx, cy))
             if d < best:
                 best, closest = d, tile
@@ -213,7 +212,7 @@ class GameScene(BaseScene):
             if self.__pass_turn_rect.collidepoint(event.pos):
                 self.__gameManager.pass_turn()
                 return
-            self.__process_phase(event.pos)
+            self.process_phase(event.pos)
 
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             self.__show_quit_confirm = not self.__show_quit_confirm
@@ -250,7 +249,7 @@ class GameScene(BaseScene):
         screen.blit(self._utils.load_background(screen), (0, 0))
 
         if self.__last_grid_rect != grid_rect:
-            self.__compute_grid_layout(grid_rect)
+            self.compute_grid_layout(grid_rect)
 
         pygame.draw.rect(screen, dark, header_rect)
         col = (255,255,255) if self.__back_rect.collidepoint(mouse) else (140,140,160)
@@ -266,34 +265,31 @@ class GameScene(BaseScene):
         screen.set_clip(grid_rect)
         if self.__bg_hex_image:
             screen.blit(self.__bg_hex_image, self.__bg_hex_pos)
-        self.__draw_hex_edges(screen)
+        self.draw_hex_edges(screen)
 
         cfg = self._ui_config
         for tile in self.__all_tiles:
             q, r, _ = tile.get_qrs()
-            HexRenderer.draw_hexagon(screen, cfg.get_tile_color(tile),
-                                     self.__px(q, r), self.__hex_size,
-                                     opacity=0, border_width=0)
+            HexRenderer.draw_hexagon(screen, cfg.get_tile_color(tile),self.px(q, r), self.__hex_size,opacity=0, border_width=0)
 
         sel = self.__gameManager.get_selected_tile()
         if sel:
             q, r, _ = sel.get_qrs()
             color = cfg.player_colors[self.__gameManager.get_current_player().get_id()]
-            HexRenderer.draw_hexagon(screen, color, self.__px(q, r), self.__hex_size,
-                                     opacity=180, border_color=color, border_width=3)
+            HexRenderer.draw_hexagon(screen, color, self.px(q, r), self.__hex_size, opacity=180, border_color=color, border_width=3)
 
-        hovered = self.__get_click_tile(mouse)
+        hovered = self.get_click_tile(mouse)
         if hovered and hovered != sel:
             q, r, _ = hovered.get_qrs()
             col = (255,255,255) if (sel and sel.is_restricted()) else (200,200,255)
-            HexRenderer.draw_hexagon(screen, col, self.__px(q, r), self.__hex_size,
+            HexRenderer.draw_hexagon(screen, col, self.px(q, r), self.__hex_size,
                                      opacity=60 if col != (255,255,255) else 100)
 
         for tile in self.__all_tiles:
             if tile.get_hole() and 'hole' in self.__IMAGES:
                 q, r, _ = tile.get_qrs()
                 img = self.__IMAGES['hole']
-                screen.blit(img, img.get_rect(center=self.__px(q, r)))
+                screen.blit(img, img.get_rect(center=self.px(q, r)))
 
         pawn_keys = {0:'pawn_red', 1:'pawn_blue', 2:'pawn_green', 3:'pawn_yellow'}
         for tile in self.__all_tiles:
@@ -302,13 +298,13 @@ class GameScene(BaseScene):
                 key = pawn_keys.get(tile.get_pawn().get_player(), 'pawn_red')
                 if key in self.__IMAGES:
                     img = self.__IMAGES[key]
-                    screen.blit(img, img.get_rect(center=self.__px(q, r)))
+                    screen.blit(img, img.get_rect(center=self.px(q, r)))
 
         if self.__gameManager.get_phase() == "MOVE":
             for tile in self.__gameManager.get_list_possible_move():
                 q, r, _ = tile.get_qrs()
                 color = "yellow" if tile.get_special() else "grey"
-                pos = self.__px(q, r)
+                pos = self.px(q, r)
                 pygame.draw.circle(screen, color,(int(pos[0]), int(pos[1])), self.__hex_size // 3)
 
         screen.set_clip(None)
@@ -332,17 +328,17 @@ class GameScene(BaseScene):
             py += 68
         py += 8
 
-        py = self.__draw_phase_banner(screen, px, py, bw)
-        self.__draw_disk_panel(screen, px, py, bw, 200)
+        py = self.draw_phase_banner(screen, px, py, bw)
+        self.draw_disk_panel(screen, px, py, bw, 200)
         py += 210
-        self.__draw_board_panel(screen, px, py, bw, 75)
+        self.draw_board_panel(screen, px, py, bw, 75)
         py += 85
-        self.__draw_pass_turn(screen, px, py, bw, 75)
+        self.draw_pass_turn(screen, px, py, bw, 75)
 
         if self.__show_quit_confirm:
-            self.__draw_quit_popup(screen)
+            self.draw_quit_popup(screen)
 
-    def __draw_phase_banner(self, screen, px, py, bw):
+    def draw_phase_banner(self, screen, px, py, bw):
         phase = self.__gameManager.get_phase()
         label, color = self._ui_config.PHASE_LABELS.get(phase, (phase, (200,200,200)))
         box  = pygame.Rect(px, py, bw, 38)
@@ -353,7 +349,7 @@ class GameScene(BaseScene):
         screen.blit(self.__font_phase.render(label, True, color), self.__font_phase.render(label, True, color).get_rect(center=box.center))
         return py + 48
 
-    def __draw_disk_panel(self, screen, x, y, w, h):
+    def draw_disk_panel(self, screen, x, y, w, h):
         box = pygame.Rect(x, y, w, h)
         pygame.draw.rect(screen, (22,22,42), box, border_radius=10)
         pygame.draw.rect(screen, (55,55,80), box, 1, border_radius=10)
@@ -414,7 +410,7 @@ class GameScene(BaseScene):
                     pygame.draw.circle(surf, (*color, alpha), (disk_size//2, disk_size//2), disk_size//2)
                     screen.blit(surf, (dx, dy))
 
-    def __draw_board_panel(self, screen, x, y, w, h):
+    def draw_board_panel(self, screen, x, y, w, h):
         box = pygame.Rect(x, y, w, h)
 
         pygame.draw.rect(screen, (22,22,42), box, border_radius=8)
@@ -432,7 +428,7 @@ class GameScene(BaseScene):
             dx = bx + int(bw2*(i/max_l))
             pygame.draw.circle(screen, (100,180,255) if i<=level else (60,60,90), (dx, by+bh//2), 5)
 
-    def __draw_pass_turn(self, screen, x, y, w, h):
+    def draw_pass_turn(self, screen, x, y, w, h):
         box = pygame.Rect(x, y, w, h)
 
         pygame.draw.rect(screen, (22,22,42), box, border_radius=8)
@@ -445,7 +441,7 @@ class GameScene(BaseScene):
 
         screen.blit(self.__font_ui.render("PASS TURN", True, (255,255,255)),self.__font_ui.render("PASS TURN", True, (255,255,255)).get_rect(center=self.__pass_turn_rect.center))
 
-    def __draw_quit_popup(self, screen):
+    def draw_quit_popup(self, screen):
         w, h = screen.get_size()
 
         overlay = pygame.Surface((w,h), pygame.SRCALPHA)
