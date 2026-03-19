@@ -83,10 +83,16 @@ class GameScene(BaseScene):
 
         self.__bg_hex_pos = (int(left), int(top))
         bg_path = self._utils.get_path(self.__gameManager.get_path_plateau())
-        if os.path.isfile(bg_path) and gw > 10 and gh > 10:
+        if os.path.isfile(bg_path):
             orig = pygame.image.load(bg_path).convert_alpha()
             scale = 1.15
             bw, bh = int(gw * scale), int(gh * scale)
+            angle_deg = self.__rotations[self.__current_board]*60+0.04
+            if angle_deg not in (180.04,0.04 ):
+                rot_scale = abs(math.cos(math.radians(angle_deg))) + abs(math.sin(math.radians(angle_deg)))
+                bw, bh = int(gw*scale*rot_scale-50), int(gh*scale*rot_scale+60)
+                orig = pygame.transform.rotate(orig,-angle_deg)
+
             self.__bg_hex_image = pygame.transform.smoothscale(orig, (bw, bh))
             self.__bg_hex_pos = (int(left - (bw - gw) / 2), int(top - (bh - gh) / 2))
         else:
