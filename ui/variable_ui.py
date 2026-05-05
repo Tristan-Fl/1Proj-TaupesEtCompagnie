@@ -3,6 +3,12 @@ import pygame
 
 class UIConfig:
     def __init__(self):
+        # Layout
+        self.header_h = 52
+        self.footer_h = 80
+        self.left_w = 160
+        self.right_w = 150
+
         # Espace titre / boutons
         self.spaceTilte = 0.22
         self.font_title = pygame.font.Font(None, 90)

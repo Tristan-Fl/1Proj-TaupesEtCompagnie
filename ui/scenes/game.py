@@ -21,7 +21,6 @@ class GameScene(BaseScene):
         bg_path = self._utils.get_path(self._ui_config.asset_files['BG_game'])
         self.__background = pygame.image.load(bg_path).convert() if os.path.isfile(bg_path) else None
 
-
         # Titre centré dans le header
         self.__font_title = pygame.font.Font(None, 36)
         # Labels UI (joueurs, boutons)
@@ -40,7 +39,8 @@ class GameScene(BaseScene):
 
         self.__player_names = [f"PLAYER {i + 1}" for i in range(self.__n_players)]
         # Zone cliquable du bouton QUIT
-        self.__back_rect = pygame.Rect(10, 8, 90, 34)
+        self.__quit_rect = pygame.Rect(10, 8, 80, 34)
+        self.__set_rect = pygame.Rect(104, 8, 60, 34)
 
         # Logique de jeu
         self.__gameManager = GameManager(self.__game_mode, self.__n_players, self.__n_boards)
@@ -308,8 +308,11 @@ class GameScene(BaseScene):
                     self.__show_quit_confirm = False
                 return
 
-            if self.__back_rect.collidepoint(event.pos):
+            if self._back_rect.collidepoint(event.pos):
                 self.__show_quit_confirm = True
+                return
+            if self.__set_rect.collidepoint(event.pos):
+                self._director.change_scene("settings")
                 return
             if self.__pass_turn_rect.collidepoint(event.pos):
                 self.__gameManager.pass_turn()
@@ -357,14 +360,20 @@ class GameScene(BaseScene):
         + popup de confirmation de quitte si active.
         """
         w, h = screen.get_size()
-        header_h = 50
-        grid_w = int(w * 0.78) # 78 % de la largeur pour la grille
-        panel_w = w - grid_w
-        dark, mid = (20, 20, 35), (35, 35, 55)
+        cfg = self._ui_config
 
-        header_rect = pygame.Rect(0, 0, w, header_h)
-        grid_rect = pygame.Rect(0, header_h, grid_w,  h - header_h)
-        panel_rect = pygame.Rect(grid_w, header_h, panel_w, h - header_h)
+        HEADER_H = cfg.header_h
+        FOOTER_H = cfg.footer_h
+        LEFT_W = cfg.left_w
+        RIGHT_W = cfg.right_w
+
+        grid_rect = pygame.Rect(LEFT_W, HEADER_H, w - LEFT_W - RIGHT_W, h - HEADER_H - FOOTER_H)
+        left_rect = pygame.Rect(0, HEADER_H, LEFT_W, h - HEADER_H - FOOTER_H)
+        right_rect = pygame.Rect(w - RIGHT_W, HEADER_H, RIGHT_W, h - HEADER_H - FOOTER_H)
+        header_rect = pygame.Rect(0, 0, w, HEADER_H)
+        footer_rect = pygame.Rect(0, h - FOOTER_H, w, FOOTER_H)
+
+        dark, mid = (20, 20, 35), (35, 35, 55)
         mouse = pygame.mouse.get_pos()
 
         # Image de fond global
@@ -378,23 +387,19 @@ class GameScene(BaseScene):
             self.compute_grid_layout(grid_rect)
 
         # Header
-        header_surf = pygame.Surface((w, header_h), pygame.SRCALPHA)
-        header_surf.fill((20, 20, 35, 200))
-        screen.blit(header_surf, (0, 0))
-        col = (255,255,255) if self.__back_rect.collidepoint(mouse) else (140,140,160)
-        pygame.draw.rect(screen, mid,  self.__back_rect, border_radius=6)
-        pygame.draw.rect(screen, col,  self.__back_rect, 2, border_radius=6)
-        screen.blit(self.__font_ui.render("QUIT", True, col),
-                    self.__font_ui.render("QUIT", True, col).get_rect(center=self.__back_rect.center))
-        screen.blit(self.__font_title.render("TAUPES ET COMPAGNIES", True, (240,255,255)),
-                    self.__font_title.render("TAUPES ET COMPAGNIES", True, (240,255,255))
-                    .get_rect(center=(w // 2, header_h // 2)))
+        self._draw_left_panel(screen, left_rect)
+
+        # Barre de progression
+        self._draw_left_panel(screen, left_rect)
 
         # Zone grille
-        grid_surf = pygame.Surface((grid_w, h - header_h), pygame.SRCALPHA)
+        screen.set_clip(grid_rect)
+
+        grid_surf = pygame.Surface((grid_rect.width, grid_rect.height), pygame.SRCALPHA)
         grid_surf.fill((20, 20, 35, 160))
-        screen.blit(grid_surf, (0, header_h))
-        screen.set_clip(grid_rect) # Clippe pour ne pas déborder dans le panneau
+        screen.blit(grid_surf, grid_rect.topleft)
+
+        screen.set_clip(grid_rect)
 
         if self.__bg_hex_image:
             screen.blit(self.__bg_hex_image, self.__bg_hex_pos)
@@ -449,106 +454,114 @@ class GameScene(BaseScene):
                 pos = self.px(q, r)
                 pygame.draw.circle(screen, color,(int(pos[0]), int(pos[1])), self.__hex_size // 3)
 
-        screen.set_clip(None)    # Libère le clipping pour le panneau latéral
+        screen.set_clip(None)
 
         # Panneau latéral
-        panel_surf = pygame.Surface((panel_w, h - header_h), pygame.SRCALPHA)
-        panel_surf.fill((15, 15, 28, 220))
-        screen.blit(panel_surf, (grid_w, header_h))
-        pygame.draw.rect(screen, (40,40,65), panel_rect, 1)
-        px, py, bw = grid_w + 12, header_h + 16, panel_w - 24
+        self.draw_right_panel(screen, right_rect)
 
-        # Cartes joueurs
-        for i, player in enumerate(self.__gameManager.get_players()):
-            active = (i == self.__gameManager.get_current_player().get_id())
-            p_color = cfg.dead_color if player.is_eliminated() else cfg.player_colors[i]
-            box = pygame.Rect(px, py, bw, 60)
-            pygame.draw.rect(screen, (45,32,65) if active else (25,25,45), box, border_radius=8)
-            pygame.draw.rect(screen, p_color, box, 2, border_radius=8)
-            pygame.draw.circle(screen, p_color, (px + 16, box.centery), 6)  # Pastille couleur joueur
-            screen.blit(self.__font_ui.render(self.__player_names[i], True, p_color), (px + 30, box.top + 8))
-            if active and not player.is_eliminated():
-                screen.blit(self.__font_ui.render("Your turn", True, cfg.your_turn_color), (px + 30, box.top + 32))
-            elif player.is_eliminated():
-                screen.blit(self.__font_ui.render("Eliminated", True, cfg.eliminated_color), (px + 30, box.top + 32))
-            py += 68
-
-        py += 8
-
-        # Widgets empilés verticalement dans le panneau
-        py = self.draw_phase_banner(screen, px, py, bw)
-        self.draw_disk_panel(screen, px, py, bw, 200)
-        py += 210
-        self.draw_board_panel(screen, px, py, bw, 75)
-        py += 85
-        self.draw_pass_turn(screen, px, py, bw, 75)
+        # Cartes joueurs + Pass turn
+        self.draw_footer(screen, footer_rect)
 
         if self.__show_quit_confirm:
             self.draw_quit_popup(screen)
 
-    # Widgets du panneau latéral
-    def draw_phase_banner(self, screen, px, py, bw):
-        """
-        Affiche un bandeau coloré indiquant la phase de jeu en cours.
-        La couleur et le label sont définis dans `ui_config` puis `PHASE_LABELS`.
-        Retourne la coordonnée Y après le bandeau.
-        """
-        phase = self.__gameManager.get_phase()
-        label, color = self._ui_config.PHASE_LABELS.get(phase, (phase, (200,200,200)))
-        box  = pygame.Rect(px, py, bw, 38)
-        surf = pygame.Surface((bw, 38), pygame.SRCALPHA)
-        surf.fill((*color, 40)) # Fond semi-transparent de la couleur de phase
-        screen.blit(surf, (px, py))
-        pygame.draw.rect(screen, color, box, 2, border_radius=6)
-        screen.blit(self.__font_phase.render(label, True, color), self.__font_phase.render(label, True, color).get_rect(center=box.center))
-        return py + 48
+    # Header avec QUIT + SET + PLACEMENT
+    def draw_header(self, screen, rect, mouse):
+        mid = (35, 35, 55)
+        pygame.draw.rect(screen, mid, rect)
+        pygame.draw.line(screen, (50, 50, 75), rect.bottomleft, rect.bottomright, 1)
 
-    def draw_disk_panel(self, screen, x, y, w, h):
-        """
-        Affiche les disques du joueur courant :
-        - En phase WAIT_DISK : grille de disques face cachée, cliquables.
-        - En phase de déplacement : affiche en grand le disque actif (valeur révélée).
-        Les disques déjà utilisés is_hidden() == False sont affichés différemment.
-        """
-        box = pygame.Rect(x, y, w, h)
-        pygame.draw.rect(screen, (22,22,42), box, border_radius=10)
-        pygame.draw.rect(screen, (55,55,80), box, 1, border_radius=10)
-        screen.blit(self.__font_ui.render("DISKS", True, (120,120,160)), (x+12, y+10))
+        # Boutons QUIT / SET
+        for btn_rect, label in ((self.__quit_rect, "QUIT"), (self.__set_rect, "SET")):
+            col = (255, 255, 255) if btn_rect.collidepoint(mouse) else (140, 140, 160)
+            pygame.draw.rect(screen, mid, btn_rect, border_radius=6)
+            pygame.draw.rect(screen, col, btn_rect, 2, border_radius=6)
+            txt = self.__font_ui.render(label, True, col)
+            screen.blit(txt, txt.get_rect(center=btn_rect.center))
+
+        # Bannière de phase centrée
+        phase = self.__gameManager.get_phase()
+        label, color = self._ui_config.PHASE_LABELS.get(phase, (phase, (200, 200, 200)))
+        bw, bh = 220, 36
+        box = pygame.Rect(0, 0, bw, bh)
+        box.center = (screen.get_width() // 2, rect.centery)
+        surf = pygame.Surface((bw, bh), pygame.SRCALPHA)
+        surf.fill((*color, 30))
+        screen.blit(surf, box.topleft)
+        pygame.draw.rect(screen, color, box, 2, border_radius=8)
+        lbl = self.__font_phase.render(label, True, color)
+        screen.blit(lbl, lbl.get_rect(center=box.center))
+
+    # Panneau step board
+    def _draw_left_panel(self, screen, rect):
+        surf = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
+        surf.fill((15, 15, 28, 210))
+        screen.blit(surf, rect.topleft)
+        pygame.draw.rect(screen, (40, 40, 65), rect, 1)
+
+        x, y = rect.x + 12, rect.y + 16
+        w = rect.width - 24
+
+        level, max_l = self.__gameManager.get_current_level(), self.__n_boards
+        lbl = self.__font_ui.render(f"BOARD  {level}/{max_l}", True, (180, 180, 220))
+        screen.blit(lbl, (x, y))
+        y += 36
+
+        # Barre de progression
+        bx, by, bw2, bh = x + 12, y + 42, w - 24, 14
+
+        pygame.draw.rect(screen, (40, 40, 65), pygame.Rect(bx, by, bw2, bh), border_radius=6)
+        pygame.draw.rect(screen, (100, 180, 255), pygame.Rect(bx, by, int(bw2 * (level / max_l)), bh), border_radius=6)
+
+        # Points repères à chaque plateau
+        for i in range(1, max_l + 1):
+            dx = bx + int(bw2 * (i / max_l))
+            pygame.draw.circle(screen, (100, 180, 255) if i <= level else (60, 60, 90), (dx, by + bh // 2), 5)
+
+    # Panneau disque empilés
+    def draw_right_panel(self, screen, rect):
+        surf = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
+        surf.fill((15, 15, 28, 210))
+        screen.blit(surf, rect.topleft)
+        pygame.draw.rect(screen, (40, 40, 65), rect, 1)
 
         player = self.__gameManager.get_current_player()
         disks = player.get_disk_list()
+        phase = self.__gameManager.get_phase()
+        active_val = self.__gameManager.get_disk_value()
+        mouse_pos = pygame.mouse.get_pos()
+        self.__disk_rects = []
+
         if not disks:
             return
 
-        phase = self.__gameManager.get_phase()
-        mouse_pos = pygame.mouse.get_pos()
-        self.__disk_rects = []
-        active_val = self.__gameManager.get_disk_value()
-
-        if active_val is not None and phase in ("SELECT_PAWN","MOVE","END_TURN"):
-            big = min(w - 40, 100)
-            br  = pygame.Rect(x + (w - big)//2, y + 35, big, big)
+        if active_val is not None and phase in ("SELECT_PAWN", "MOVE", "END_TURN"):
+            big = min(rect.width - 40, 100)
+            br = pygame.Rect(rect.x + (rect.width - big) // 2, rect.y + 35, big, big)
             # Halo doré autour du disque actif
-            glow = pygame.Surface((big+20, big+20), pygame.SRCALPHA)
-            pygame.draw.rect(glow, (255,210,80,60), glow.get_rect(), border_radius=14)
-            screen.blit(glow, (br.x-10, br.y-10))
-            pygame.draw.rect(screen, (255,210,80), br, 2, border_radius=10)
+            glow = pygame.Surface((big + 20, big + 20), pygame.SRCALPHA)
+            pygame.draw.rect(glow, (255, 210, 80, 60), glow.get_rect(), border_radius=14)
+            screen.blit(glow, (br.x - 10, br.y - 10))
+            pygame.draw.rect(screen, (255, 210, 80), br, 2, border_radius=10)
             key = f'D{active_val}'
             if key in self.__IMAGES:
-                screen.blit(pygame.transform.smoothscale(self.__IMAGES[key], (big,big)), br.topleft)
+                screen.blit(pygame.transform.smoothscale(self.__IMAGES[key], (big, big)), br.topleft)
             else:
                 # Fallback texte si le sprite n'est pas disponible
-                pygame.draw.rect(screen, (180,140,60), br, border_radius=10)
-                screen.blit(self.__font_big.render(str(active_val), True, (255,255,255)), self.__font_big.render(str(active_val), True, (255,255,255)).get_rect(center=br.center))
-            screen.blit(self.__font_phase.render(f"VALUE  {active_val}", True, (255,210,80)), self.__font_phase.render(f"VALUE  {active_val}", True, (255,210,80)).get_rect(centerx=x+w//2, top=br.bottom+6))
+                pygame.draw.rect(screen, (180, 140, 60), br, border_radius=10)
+                screen.blit(self.__font_big.render(str(active_val), True, (255, 255, 255)),
+                            self.__font_big.render(str(active_val), True, (255, 255, 255)).get_rect(center=br.center))
+            screen.blit(self.__font_phase.render(f"VALUE  {active_val}", True, (255, 210, 80)),
+                        self.__font_phase.render(f"VALUE  {active_val}", True, (255, 210, 80)).get_rect(
+                            centerx=rect.x + rect.width // 2, top=br.bottom + 6))
         else:
             # Grille de disques (3 par ligne)
-            disk_size = min(70, (w-40)//3-10)
+            disk_size = min(70, (rect.width - 40) // 3 - 10)
             padding = 10
             per_row = 3
-            total_row_w = per_row*disk_size + (per_row-1)*padding
-            sx = x + (w-total_row_w)//2
-            sy = y + 38
+            total_row_w = per_row * disk_size + (per_row - 1) * padding
+            sx = rect.x + (rect.width - total_row_w) // 2
+            sy = rect.y + 38
 
             for i, disk in enumerate(disks):
                 col, row = i % per_row, i // per_row
@@ -558,63 +571,81 @@ class GameScene(BaseScene):
                 self.__disk_rects.append((rect, i))
 
                 hovered = rect.collidepoint(mouse_pos) and phase == "WAIT_DISK"
-                alpha   = 255 if disk.is_hidden() else 80  # Disques utilisés plus transparents
+                alpha = 255 if disk.is_hidden() else 80  # Disques utilisés plus transparents
 
                 if hovered:
                     # Surbrillance au survol (uniquement en phase de sélection de disque)
-                    glow = pygame.Surface((disk_size+10, disk_size+10), pygame.SRCALPHA)
+                    glow = pygame.Surface((disk_size + 10, disk_size + 10), pygame.SRCALPHA)
                     glow.fill((255,255,255,40))
                     screen.blit(glow, (dx-5, dy-5))
-                    pygame.draw.rect(screen, (255,255,255),pygame.Rect(dx-3, dy-3, disk_size+6, disk_size+6), 2, border_radius=8)
+                    pygame.draw.rect(screen, (255,255,255),pygame.Rect(dx - 3, dy - 3, disk_size + 6, disk_size + 6), 2, border_radius=8)
                 key = 'D_return' if disk.is_hidden() else f'D{disk.get_value()}'
                 if key in self.__IMAGES:
-                    img = pygame.transform.smoothscale(self.__IMAGES[key], (disk_size,disk_size)).copy()
+                    img = pygame.transform.smoothscale(self.__IMAGES[key], (disk_size, disk_size)).copy()
                     img.set_alpha(alpha)
                     screen.blit(img, (dx, dy))
                 else:
                     # Fallback cercle coloré
-                    color = (80,80,120) if disk.is_hidden() else (100,80,40)
-                    surf = pygame.Surface((disk_size,disk_size), pygame.SRCALPHA)
+                    color = (80, 80, 120) if disk.is_hidden() else (100,80,40)
+                    surf = pygame.Surface((disk_size, disk_size), pygame.SRCALPHA)
                     pygame.draw.circle(surf, (*color, alpha), (disk_size//2, disk_size//2), disk_size//2)
                     screen.blit(surf, (dx, dy))
 
-    def draw_board_panel(self, screen, x, y, w, h):
-        """
-        Affiche l'indicateur de progression entre les plateaux sous forme
-        d'une barre de progression avec points marqueurs à chaque étape.
-        """
-        box = pygame.Rect(x, y, w, h)
-        pygame.draw.rect(screen, (22,22,42), box, border_radius=8)
-        pygame.draw.rect(screen, (55,55,80), box, 1, border_radius=8)
+    # Footer cartes joueur + PASS TURN
+    def draw_footer(self, screen, rect):
+        surf = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
+        surf.fill((15, 15, 28, 215))
+        screen.blit(surf, rect.topleft)
+        pygame.draw.line(screen, (40, 40, 65), rect.topleft, rect.topright, 1)
 
-        level, max_l = self.__gameManager.get_current_level(), self.__n_boards
-        screen.blit(self.__font_ui.render(f"BOARD  {level}/{max_l}", True, (180,180,220)), (x+12, y+10))
+        cfg = self._ui_config
+        players = self.__gameManager.get_players()
+        n = len(players)
 
-        # Barre de progression
-        bx, by, bw2, bh = x+12, y+42, w-24, 14
+        pass_btn_w = 160
+        usable_w = rect.width - pass_btn_w - 24  # largeur pour les cartes joueurs
+        card_w = (usable_w - (n - 1) * 8) // n  # largeur de chaque carte (8px de gap)
+        card_h = rect.height - 16
+        pad_y = rect.y + 8
 
-        pygame.draw.rect(screen, (40,40,65), pygame.Rect(bx,by,bw2,bh), border_radius=6)
-        pygame.draw.rect(screen, (100,180,255), pygame.Rect(bx,by,int(bw2*(level/max_l)),bh), border_radius=6)
+        for i, player in enumerate(players):
+            active = (i == self.__gameManager.get_current_player().get_id())
+            p_color = cfg.dead_color if player.is_eliminated() else cfg.player_colors[i]
+            cx = rect.x + 8 + i * (card_w + 8)
+            box = pygame.Rect(cx, pad_y, card_w, card_h)
 
-        # Points repères à chaque plateau
-        for i in range(1, max_l+1):
-            dx = bx + int(bw2*(i/max_l))
-            pygame.draw.circle(screen, (100,180,255) if i<=level else (60,60,90), (dx, by+bh//2), 5)
+            pygame.draw.rect(screen, (45, 32, 65) if active else (25, 25, 45), box, border_radius=8)
+            pygame.draw.rect(screen, p_color, box, 2, border_radius=8)
 
-    def draw_pass_turn(self, screen, x, y, w, h):
-        """
-        Affiche le bouton PASS TURN permettant de passer la main au joueur suivant
-        sans effectuer d'action. Met aussi à jour __pass_turn_rect pour la détection de clic.
-        """
-        box = pygame.Rect(x, y, w, h)
-        pygame.draw.rect(screen, (22,22,42), box, border_radius=8)
-        pygame.draw.rect(screen, (55,55,80), box, 1, border_radius=8)
-        screen.blit(self.__font_ui.render("Switch Player", True, (180,180,220)), (x+12, y+8))
+            # Pastille couleur + nom joueur
+            pygame.draw.circle(screen, p_color, (cx + 14, pad_y + 16), 6)
+            nm = self.__font_ui.render(self.__player_names[i], True, p_color)
+            screen.blit(nm, (cx + 26, pad_y + 8))
 
-        self.__pass_turn_rect = pygame.Rect(x+12, y+38, w-24, 26)
-        pygame.draw.rect(screen, (100,180,255), self.__pass_turn_rect, border_radius=6)
+            # Sous-ligne : "Your turn" / "Eliminated" / disques
+            if active and not player.is_eliminated():
+                yt = self.__font_ui.render("Your turn", True, cfg.your_turn_color)
+                screen.blit(yt, (cx + 26, pad_y + 30))
+            elif player.is_eliminated():
+                el = self.__font_ui.render("Eliminated", True, cfg.eliminated_color)
+                screen.blit(el, (cx + 26, pad_y + 30))
+            else:
+                # Petits sprites de pions dans la carte
+                pawn_key = {0: 'Red', 1: 'Blue', 2: 'Green', 3: 'Yellow'}.get(i, 'Red')
+                if pawn_key in self.__IMAGES:
+                    icon_size = 22
+                    small = pygame.transform.smoothscale(self.__IMAGES[pawn_key], (icon_size, icon_size))
+                    pawns = player.get_pawns() if hasattr(player, 'get_pawns') else []
+                    for pi, _ in enumerate(pawns[:8]):
+                        screen.blit(small, (cx + 6 + pi * (icon_size + 2), pad_y + card_h - icon_size - 6))
 
-        screen.blit(self.__font_ui.render("PASS TURN", True, (255,255,255)),self.__font_ui.render("PASS TURN", True, (255,255,255)).get_rect(center=self.__pass_turn_rect.center))
+        # Bouton PASS TURN
+        bx = rect.right - pass_btn_w - 8
+        btn = pygame.Rect(bx, pad_y, pass_btn_w, card_h)
+        pygame.draw.rect(screen, (100, 180, 255), btn, border_radius=8)
+        lbl = self.__font_ui.render("PASS TURN", True, (255, 255, 255))
+        screen.blit(lbl, lbl.get_rect(center=btn.center))
+        self.__pass_turn_rect = btn
 
     def draw_quit_popup(self, screen):
         """
@@ -646,12 +677,13 @@ class GameScene(BaseScene):
         self.__confirm_yes_rect.center = (w//2-85, box.top+135)
 
         pygame.draw.rect(screen, (180,50,50), self.__confirm_yes_rect, border_radius=8)
-
-        screen.blit(self.__font_ui.render("YES", True, (255,255,255)), self.__font_ui.render("YES", True, (255,255,255)).get_rect(center=self.__confirm_yes_rect.center))
+        yes = self.__font_ui.render("YES", True, (255, 255, 255))
+        screen.blit(yes, yes.get_rect(center=self.__confirm_yes_rect.center))
 
         # Bouton NO (vert)
         self.__confirm_no_rect = pygame.Rect(0,0,bw3,bh3)
         self.__confirm_no_rect.center = (w//2+85, box.top+135)
 
         pygame.draw.rect(screen, (50,130,50), self.__confirm_no_rect, border_radius=8)
-        screen.blit(self.__font_ui.render("NO", True, (255,255,255)), self.__font_ui.render("NO", True, (255,255,255)).get_rect(center=self.__confirm_no_rect.center))
+        no = self.__font_ui.render("NO", True, (255, 255, 255))
+        screen.blit(no, no.get_rect(center=self.__confirm_no_rect.center))
