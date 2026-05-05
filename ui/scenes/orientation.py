@@ -28,7 +28,7 @@ class OrientationScene(BaseScene):
     def load_board_images(self):
         images = []
         for i in range(1, self.__n_boards + 1):
-            path = self._utils.get_path(f"assets/plateau/board{i}.png")
+            path = self._director.ui_config.asset_files[f'B{i}']
             if os.path.isfile(path):
                 images.append(pygame.image.load(path).convert_alpha())
             else:

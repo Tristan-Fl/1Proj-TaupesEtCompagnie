@@ -17,6 +17,11 @@ class GameScene(BaseScene):
         super().__init__(director)
         self._ZOOM_TARGET = self._ui_config.game_zoom
 
+        # Image de fond sous le plateau
+        bg_path = self._utils.get_path(self._ui_config.asset_files['BG_game'])
+        self.__background = pygame.image.load(bg_path).convert() if os.path.isfile(bg_path) else None
+
+
         # Titre centré dans le header
         self.__font_title = pygame.font.Font(None, 36)
         # Labels UI (joueurs, boutons)
@@ -76,7 +81,7 @@ class GameScene(BaseScene):
             try:
                 img = pygame.image.load(path).convert_alpha()
                 d_in = math.sqrt(3) * size # Diamètre interne de l'hexagone
-                factor = 0.98 if key == 'hole' else 1.20 # Les trous sont légèrement plus petits
+                factor = 0.98 if key.startswith('H') else 1.20 # Les trous sont légèrement plus petits
                 side = int(d_in / math.sqrt(2) * factor)
                 self.__IMAGES[key] = self._utils.scale_contain(img, side, side)
             except pygame.error:
@@ -118,7 +123,8 @@ class GameScene(BaseScene):
 
         # Chargement, rotation et mise à l'échelle de l'image de fond
         self.__bg_hex_pos = (int(left), int(top))
-        bg_path = self._utils.get_path(self.__gameManager.get_path_plateau())
+        board_key = f'B{self.__gameManager.get_current_level()}'
+        bg_path = self._utils.get_path(self._ui_config.asset_files.get(board_key, ''))
         if os.path.isfile(bg_path):
             orig = pygame.image.load(bg_path).convert_alpha()
             scale = 1.15 # Marge grille
@@ -361,15 +367,20 @@ class GameScene(BaseScene):
         panel_rect = pygame.Rect(grid_w, header_h, panel_w, h - header_h)
         mouse = pygame.mouse.get_pos()
 
-        # Fond global
-        screen.blit(self._utils.load_background(screen), (0, 0))
+        # Image de fond global
+        if self.__background:
+            screen.blit(pygame.transform.smoothscale(self.__background, (w, h)), (0, 0))
+        else:
+            screen.fill((20, 20, 35))
 
         # Recalcul du layout uniquement si la zone grille a changé (resize ou premier frame)
         if self.__last_grid_rect != grid_rect:
             self.compute_grid_layout(grid_rect)
 
         # Header
-        pygame.draw.rect(screen, dark, header_rect)
+        header_surf = pygame.Surface((w, header_h), pygame.SRCALPHA)
+        header_surf.fill((20, 20, 35, 200))
+        screen.blit(header_surf, (0, 0))
         col = (255,255,255) if self.__back_rect.collidepoint(mouse) else (140,140,160)
         pygame.draw.rect(screen, mid,  self.__back_rect, border_radius=6)
         pygame.draw.rect(screen, col,  self.__back_rect, 2, border_radius=6)
@@ -380,7 +391,9 @@ class GameScene(BaseScene):
                     .get_rect(center=(w // 2, header_h // 2)))
 
         # Zone grille
-        pygame.draw.rect(screen, dark, grid_rect)
+        grid_surf = pygame.Surface((grid_w, h - header_h), pygame.SRCALPHA)
+        grid_surf.fill((20, 20, 35, 160))
+        screen.blit(grid_surf, (0, header_h))
         screen.set_clip(grid_rect) # Clippe pour ne pas déborder dans le panneau
 
         if self.__bg_hex_image:
@@ -411,17 +424,19 @@ class GameScene(BaseScene):
 
         # Dessin des trous
         for tile in self.__all_tiles:
-            if tile.get_hole() and 'hole' in self.__IMAGES:
-                q, r, _ = tile.get_qrs()
-                img = self.__IMAGES['hole']
-                screen.blit(img, img.get_rect(center=self.px(q, r)))
+            if tile.get_hole():
+                hole_key = f'H{tile.get_hole()}'
+                if hole_key in self.__IMAGES:
+                    q, r, _ = tile.get_qrs()
+                    img = self.__IMAGES[hole_key]
+                    screen.blit(img, img.get_rect(center=self.px(q, r)))
 
         # Dessin des pions (sprite sélectionné selon le joueur propriétaire)
-        pawn_keys = {0:'pawn_red', 1:'pawn_blue', 2:'pawn_green', 3:'pawn_yellow'}
+        pawn_keys = {0:'Red', 1:'Blue', 2:'Green', 3:'Yellow'}
         for tile in self.__all_tiles:
             if tile.is_occupied():
                 q, r, _ = tile.get_qrs()
-                key = pawn_keys.get(tile.get_pawn().get_player(), 'pawn_red')
+                key = pawn_keys.get(tile.get_pawn().get_player(), 'Red')
                 if key in self.__IMAGES:
                     img = self.__IMAGES[key]
                     screen.blit(img, img.get_rect(center=self.px(q, r)))
@@ -437,7 +452,9 @@ class GameScene(BaseScene):
         screen.set_clip(None)    # Libère le clipping pour le panneau latéral
 
         # Panneau latéral
-        pygame.draw.rect(screen, (15,15,28), panel_rect)
+        panel_surf = pygame.Surface((panel_w, h - header_h), pygame.SRCALPHA)
+        panel_surf.fill((15, 15, 28, 220))
+        screen.blit(panel_surf, (grid_w, header_h))
         pygame.draw.rect(screen, (40,40,65), panel_rect, 1)
         px, py, bw = grid_w + 12, header_h + 16, panel_w - 24
 
@@ -516,7 +533,7 @@ class GameScene(BaseScene):
             pygame.draw.rect(glow, (255,210,80,60), glow.get_rect(), border_radius=14)
             screen.blit(glow, (br.x-10, br.y-10))
             pygame.draw.rect(screen, (255,210,80), br, 2, border_radius=10)
-            key = f'disk_{active_val}'
+            key = f'D{active_val}'
             if key in self.__IMAGES:
                 screen.blit(pygame.transform.smoothscale(self.__IMAGES[key], (big,big)), br.topleft)
             else:
@@ -549,7 +566,7 @@ class GameScene(BaseScene):
                     glow.fill((255,255,255,40))
                     screen.blit(glow, (dx-5, dy-5))
                     pygame.draw.rect(screen, (255,255,255),pygame.Rect(dx-3, dy-3, disk_size+6, disk_size+6), 2, border_radius=8)
-                key = 'disk_return' if disk.is_hidden() else f'disk_{disk.get_value()}'
+                key = 'D_return' if disk.is_hidden() else f'D{disk.get_value()}'
                 if key in self.__IMAGES:
                     img = pygame.transform.smoothscale(self.__IMAGES[key], (disk_size,disk_size)).copy()
                     img.set_alpha(alpha)

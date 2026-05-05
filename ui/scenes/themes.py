@@ -7,7 +7,7 @@ class ThemeScene(BaseScene):
         super().__init__(director)
         self._ZOOM_TARGET = self._ui_config.theme_zoom
 
-        self.__theme_names = ["CLASSIC", "SPY"]
+        self.__theme_names = ["DEFAULT", "AGENTS", "SPY", ]
         self.__btn_offsets = [0.0] * len(self.__theme_names)
         self.__btn_rects = []
 
@@ -16,7 +16,9 @@ class ThemeScene(BaseScene):
             for name, rect in zip(self.__theme_names, self.__btn_rects):
                 if rect.collidepoint(event.pos):
                     self._director.game_config["theme"] = name
-                    self._utils.update_background()
+                    # Reconstruire les paths + recharger les sprites
+                    self._ui_config.asset_files = self._ui_config.get_asset_files(name)
+                    self._utils.reload_assets()
             if self._back_rect.collidepoint(event.pos):
                 self._director.change_scene("main")
 

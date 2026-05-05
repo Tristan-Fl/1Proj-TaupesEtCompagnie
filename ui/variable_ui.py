@@ -41,26 +41,8 @@ class UIConfig:
         self.w = 0
         self.h = 0
 
-        # Assets du jeu
-        self.asset_files = {
-            'pawn_red': 'assets/pawn/pion_rouge.png',
-            'pawn_yellow': 'assets/pawn/pion_jaune.png',
-            'pawn_blue': 'assets/pawn/pion_bleu.png',
-            'pawn_green': 'assets/pawn/pion_vert.png',
-            'hole': 'assets/trap/trappe1.png',
-            'disk_return': 'assets/disk/disk_return.png',
-            'disk_0': 'assets/disk/disk0.png',
-            'disk_1': 'assets/disk/disk1.png',
-            'disk_2': 'assets/disk/disk2.png',
-            'disk_3': 'assets/disk/disk3.png',
-            'disk_4': 'assets/disk/disk4.png',
-            'disk_5': 'assets/disk/disk5.png',
-        }
+        self.asset_files = self.get_asset_files("DEFAULT")
 
-        self.THEMES = {
-            'classic' : "ui/assets/bg/classic_bg.jpg",
-            'spy' : "ui/assets/bg/spy_bg.jpg",
-        }
         # Couleurs des cases hexagonales
         self.COLORS = {
             'normal': (30, 30, 30),
@@ -85,3 +67,34 @@ class UIConfig:
         elif tile.is_occupied():
             return self.COLORS['occupied']
         return self.COLORS['normal']
+
+    def get_asset_files(self, theme: str) -> dict:
+        THEME_FOLDERS = {
+            "DEFAULT": "taupes",
+            "AGENTS": "agents",
+            "SPY": "cute",
+        }
+        base = f"ui/assets/{THEME_FOLDERS[theme]}"
+        return {
+            'Red': f'{base}/pawns/red.png',
+            'Yellow': f'{base}/pawns/yellow.png',
+            'Blue': f'{base}/pawns/blue.png',
+            'Green': f'{base}/pawns/green.png',
+            'H1': f'{base}/holes/H1.png',
+            'H2': f'{base}/holes/H2.png',
+            'H3': f'{base}/holes/H3.png',
+            'D_return': f'{base}/disks/disk_return.png',
+            'D0': f'{base}/disks/disk0.png',
+            'D1': f'{base}/disks/disk1.png',
+            'D2': f'{base}/disks/disk2.png',
+            'D3': f'{base}/disks/disk3.png',
+            'D4': f'{base}/disks/disk4.png',
+            'D5': f'{base}/disks/disk5.png',
+            'BG_menu': f'{base}/backgrounds/menu.png',
+            'BG_game': f'{base}/backgrounds/game.png',
+            'B1': f'{base}/boards/B1.png',
+            'B2': f'{base}/boards/B2.png',
+            'B3': f'{base}/boards/B3.png',
+            'B4': f'{base}/boards/B4.png',
+            'custom': f'{base}/boards/custom.png',
+        }

@@ -7,9 +7,12 @@ class Utils:
     def __init__(self, director):
         self.__director = director
         self.__bg_original = None
-        self.__BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+        self.__BASE_DIR = os.path.dirname(os.path.abspath(__file__))  # /ui
+        self.__PROJECT_DIR = os.path.dirname(self.__BASE_DIR) #/1Proj-TaupesEtCompagnie
         self.__is_fullscreen = getattr(self.__director, 'fullscreen', False)
 
+    def get_path(self, filename):
+        return os.path.join(self.__PROJECT_DIR, filename)
 
     def display_title(self, screen, text, color=None):
         cfg = self.__director.ui_config
@@ -21,12 +24,12 @@ class Utils:
 
     def load_background(self, screen):
         if self.__bg_original is None:
-            theme = self.__director.game_config.get("theme", "classic").lower()
-            path = self.__director.ui_config.THEMES.get(theme)
+            raw_path = self.__director.ui_config.asset_files['BG_menu']
+            path = os.path.join(self.__PROJECT_DIR, raw_path)
             self.__bg_original = pygame.image.load(path).convert()
         return pygame.transform.smoothscale(self.__bg_original, screen.get_size())
 
-    def update_background(self):
+    def reload_assets(self):
         self.__bg_original = None
 
     def draw_background_zoomed(self, screen, bg_image, zoom):
@@ -41,9 +44,6 @@ class Utils:
             self.__bg_original = self.load_background(screen)
         self.draw_background_zoomed(screen, self.__bg_original,
                                     self.__director.get_zoom())
-
-    def get_path(self, filename):
-        return os.path.join(self.__BASE_DIR, filename)
 
     def scale_contain(self, surface, max_w, max_h):
         w, h = surface.get_size()
