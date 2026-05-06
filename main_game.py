@@ -13,6 +13,7 @@ from ui.scenes.custom import CustomBoardsScene
 from ui.scenes.settings import SettingsScene
 from ui.scenes.game import GameScene
 from ui.scenes.themes import ThemeScene
+from ui.scenes.network import NetworkScene
 from ui.variable_ui import UIConfig
 from ui.utils import Utils
 
@@ -30,7 +31,8 @@ class Director:
         "custom": CustomBoardsScene,
         "settings": SettingsScene,
         "game": GameScene,
-        "themes": ThemeScene
+        "themes": ThemeScene,
+        "network": NetworkScene
     }
 
     def __init__(self):

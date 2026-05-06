@@ -16,6 +16,9 @@ class VersionsScene(BaseScene):
             for label, rect in zip(self.__btn_labels, self.__btn_rects):
                 if rect.collidepoint(event.pos):
                     self._director.game_config["version"] = label.lower()
+                    if label == "NETWORK":
+                        self._director.change_scene("network_menu")
+                        return
                     if self._director.game_config.get("mode") == "classic":
                         self._director.change_scene("orientation")
                     else:

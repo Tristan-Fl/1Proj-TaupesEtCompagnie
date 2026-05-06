@@ -32,10 +32,12 @@ class UIConfig:
         self.custom_zoom = 1.75
         self.players_zoom = 2.0
         self.version_zoom = 2.2
-        self.orientation_zoom = 2.5
+        self.network_zoom = 2.5
+        self.orientation_zoom = 2.8
         self.loading_zoom = 4.0
         self.game_zoom = 1.0
         self.victory_zoom = 1.45
+
 
         # Couleurs joueurs
         self.player_colors = [(220, 70, 70), (70, 120, 220), (70, 200, 70), (220, 190, 60)]
