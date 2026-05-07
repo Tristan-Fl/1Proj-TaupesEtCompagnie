@@ -91,6 +91,7 @@ class UIConfig:
             'H1': f'{base}/holes/H1.png',
             'H2': f'{base}/holes/H2.png',
             'H3': f'{base}/holes/H3.png',
+            'H4': f'{base}/holes/H4.png',
             'D_return': f'{base}/disks/disk_return.png',
             'D0': f'{base}/disks/disk0.png',
             'D1': f'{base}/disks/disk1.png',
