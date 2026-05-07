@@ -26,4 +26,4 @@ class WelcomeScene(BaseScene):
 
         msg_surf = self.__text_font.render("Press a key to enter...", True, (240, 255, 255))
         msg_surf.set_alpha(int(self.__alpha))
-        screen.blit(msg_surf, msg_surf.get_rect(center=(w // 2, int(h * 0.72))))
+        screen.blit(msg_surf, msg_surf.get_rect(center=(w // 2, int(h * 0.93))))

@@ -57,8 +57,9 @@ class GameScene(BaseScene):
         self.__bg_hex_pos = (0, 0)
 
         # Assets graphiques
+        self.__IMAGES_ORIG = {}
         self.__IMAGES = {}
-        self.load_assets(35) # Charge et met à l'échelle
+        self.load_assets(35)
 
         # État UI
         self.__disk_rects = [] # Liste de (Rect, index) pour la détection de clic sur les disques
@@ -80,8 +81,12 @@ class GameScene(BaseScene):
                 continue
             try:
                 img = pygame.image.load(path).convert_alpha()
-                d_in = math.sqrt(3) * size # Diamètre interne de l'hexagone
-                factor = 0.98 if key.startswith('H') else 1.20 # Les trous sont légèrement plus petits
+                # Stocke l'original haute résolution
+                if key not in self.__IMAGES_ORIG:
+                    self.__IMAGES_ORIG[key] = img
+
+                d_in = math.sqrt(3) * size
+                factor = 0.98 if key.startswith('H') else 1.20
                 side = int(d_in / math.sqrt(2) * factor)
                 self.__IMAGES[key] = self._utils.scale_contain(img, side, side)
             except pygame.error:
@@ -569,7 +574,7 @@ class GameScene(BaseScene):
         ctr = pygame.font.Font(None, 24).render(f"{level}  /  {max_l}", True, (100, 180, 255))
         screen.blit(ctr, ctr.get_rect(center=(cx, counter_y)))
 
-    # Panneau disque empilés
+    # Panneau disque
     def draw_right_panel(self, screen, rect):
         surf = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
         screen.blit(surf, rect.topleft)
@@ -587,27 +592,19 @@ class GameScene(BaseScene):
         if active_val is not None and phase in ("SELECT_PAWN", "MOVE", "END_TURN"):
             big = min(rect.width - 40, 100)
             br = pygame.Rect(rect.x + (rect.width - big) // 2, rect.y + 35, big, big)
-            # Halo doré autour du disque actif
-            glow = pygame.Surface((big + 20, big + 20), pygame.SRCALPHA)
-            pygame.draw.rect(glow, (255, 210, 80, 60), glow.get_rect(), border_radius=14)
-            screen.blit(glow, (br.x - 10, br.y - 10))
-            pygame.draw.rect(screen, (255, 210, 80), br, 2, border_radius=10)
             key = f'D{active_val}'
             if key in self.__IMAGES:
                 screen.blit(pygame.transform.smoothscale(self.__IMAGES[key], (big, big)), br.topleft)
             else:
                 # Fallback texte si le sprite n'est pas disponible
-                pygame.draw.rect(screen, (180, 140, 60), br, border_radius=10)
-                screen.blit(self.__font_big.render(str(active_val), True, (255, 255, 255)),
-                            self.__font_big.render(str(active_val), True, (255, 255, 255)).get_rect(center=br.center))
-            screen.blit(self.__font_phase.render(f"VALUE  {active_val}", True, (255, 210, 80)),
+                screen.blit(self.__font_phase.render(f"VALUE  {active_val}", True, (255, 210, 80)),
                         self.__font_phase.render(f"VALUE  {active_val}", True, (255, 210, 80)).get_rect(
                             centerx=rect.x + rect.width // 2, top=br.bottom + 6))
         else:
-            # Grille de disques (3 par ligne)
-            disk_size = min(70, (rect.width - 40) // 3 - 10)
+            # Grille de disques (1 par ligne)
+            disk_size = min(75, rect.width - 20)
             padding = 10
-            per_row = 3
+            per_row = 1
             total_row_w = per_row * disk_size + (per_row - 1) * padding
             sx = rect.x + (rect.width - total_row_w) // 2
             sy = rect.y + 38
@@ -619,25 +616,26 @@ class GameScene(BaseScene):
                 rect = pygame.Rect(dx, dy, disk_size, disk_size)
                 self.__disk_rects.append((rect, i))
 
-                hovered = rect.collidepoint(mouse_pos) and phase == "WAIT_DISK"
-                alpha = 255 if disk.is_hidden() else 80  # Disques utilisés plus transparents
+                hovered = rect.collidepoint(mouse_pos)
+                clickable = phase == "WAIT_DISK" and disk.is_hidden()
 
                 if hovered:
                     # Surbrillance au survol (uniquement en phase de sélection de disque)
                     glow = pygame.Surface((disk_size + 10, disk_size + 10), pygame.SRCALPHA)
-                    glow.fill((255,255,255,40))
-                    screen.blit(glow, (dx-5, dy-5))
-                    pygame.draw.rect(screen, (255,255,255),pygame.Rect(dx - 3, dy - 3, disk_size + 6, disk_size + 6), 2, border_radius=8)
+                    screen.blit(glow, (dx - 5, dy - 5))
+                    pygame.Rect(dx - 3, dy - 3, disk_size + 6, disk_size + 6)
                 key = 'D_return' if disk.is_hidden() else f'D{disk.get_value()}'
                 if key in self.__IMAGES:
-                    img = pygame.transform.smoothscale(self.__IMAGES[key], (disk_size, disk_size)).copy()
-                    img.set_alpha(alpha)
-                    screen.blit(img, (dx, dy))
+                    if hovered and clickable:
+                        # Zoom au survol
+                        zoom = disk_size + 12
+                        img = pygame.transform.smoothscale(self.__IMAGES[key], (zoom, zoom))
+                        screen.blit(img, (dx - 6, dy - 6))
+                    else:
+                        img = pygame.transform.smoothscale(self.__IMAGES[key], (disk_size, disk_size))
+                        screen.blit(img, (dx, dy))
                 else:
-                    # Fallback cercle coloré
-                    color = (80, 80, 120) if disk.is_hidden() else (100,80,40)
                     surf = pygame.Surface((disk_size, disk_size), pygame.SRCALPHA)
-                    pygame.draw.circle(surf, (*color, alpha), (disk_size//2, disk_size//2), disk_size//2)
                     screen.blit(surf, (dx, dy))
 
     # Footer cartes joueur + PASS TURN
