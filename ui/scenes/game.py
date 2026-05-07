@@ -637,7 +637,9 @@ class GameScene(BaseScene):
                     icon_size // 2 - 2
                 )
 
-            numb = self.__font_ui.render("1 x ", True, (100, 100, 130))
+            pawn_count = len(self.__gameManager.get_current_player().get_pawn_list())
+
+            numb = self.__font_ui.render(str(pawn_count) + " x ",True,(100, 100, 130))
             numb_x = cx + card_w - icon_size - 28
             numb_y = (icon_y + icon_size) - numb.get_height()
 
