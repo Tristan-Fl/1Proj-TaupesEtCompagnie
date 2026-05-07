@@ -429,7 +429,8 @@ class GameScene(BaseScene):
         # Dessin des trous
         for tile in self.__all_tiles:
             if tile.get_hole():
-                hole_key = f'H{tile.get_hole()}'
+                hole_val = tile.get_hole()
+                hole_key = f'H{int(hole_val)}'
                 if hole_key in self.__IMAGES:
                     q, r, _ = tile.get_qrs()
                     img = self.__IMAGES[hole_key]
