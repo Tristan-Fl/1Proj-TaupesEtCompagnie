@@ -26,38 +26,19 @@ class HexGrid:
         if self.__game_mode == "classic":
             if self.__levelMap == 1:
                 self.__map = "board/map/map1.txt"
-                self.__pathPlateau = "assets/plateau/board1.png"
                 return True
             elif self.__levelMap == 2:
                 self.__map = "board/map/map2.txt"
-                self.__pathPlateau = "assets/plateau/board2.png"
                 return True
             elif self.__levelMap == 3:
                 self.__map = "board/map/map3.txt"
-                self.__pathPlateau = "assets/plateau/board3.png"
                 return True
             elif self.__levelMap == 4:
                 self.__map = "board/map/map4.txt"
-                self.__pathPlateau = "assets/plateau/board4.png"
                 return True
             else:
                 print("Problème initialisation de map")
                 return False
-        else :
-            self.__map = "board/map/map_custom.txt"
-            if self.__levelMap == 1:
-                self.__pathPlateau = "assets/plateau/board1.png"
-            elif self.__levelMap == 2:
-                self.__pathPlateau = "assets/plateau/map_custom.png"
-            elif self.__levelMap == 3:
-                self.__pathPlateau = "assets/plateau/map_custom.png"
-            elif self.__levelMap == 4:
-                self.__pathPlateau = "assets/plateau/map_custom.png"
-            elif self.__levelMap == 5:
-                self.__pathPlateau = "assets/plateau/map_custom.png"
-            elif self.__levelMap == 6:
-                self.__pathPlateau = "assets/plateau/map_custom.png"
-            return True
 
     # Obtention de la grille contenue dans map
     def get_grid_by_files(self):

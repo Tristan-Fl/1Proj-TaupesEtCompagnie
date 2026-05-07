@@ -113,12 +113,12 @@ class GameScene(BaseScene):
 
         # Calcul de la bounding box pixel de toutes les tuiles
         positions = [self.px(*t.get_qrs()[:2]) for t in self.__all_tiles]
-        hw = (math.sqrt(3) / 2) * self.__hex_size # Demi-largeur d'un hexagone
-        hh = self.__hex_size # Demi-hauteur d'un hexagone
+        hw = (math.sqrt(3) / 2) * self.__hex_size  # Demi-largeur d'un hexagone
+        hh = self.__hex_size  # Demi-hauteur d'un hexagone
         xs = [p[0] for p in positions]
         ys = [p[1] for p in positions]
         left, right = min(xs) - hw, max(xs) + hw
-        top,  bot   = min(ys) - hh, max(ys) + hh
+        top, bot = min(ys) - hh, max(ys) + hh
         gw, gh = int(right - left), int(bot - top)
 
         # Chargement, rotation et mise à l'échelle de l'image de fond
@@ -127,25 +127,19 @@ class GameScene(BaseScene):
         bg_path = self._utils.get_path(self._ui_config.asset_files.get(board_key, ''))
         if os.path.isfile(bg_path):
             orig = pygame.image.load(bg_path).convert_alpha()
-            scale = 1.15 # Marge grille
-
-            ang_offset = 0.035
-            angle_deg  = self.__rotations[self.__current_board] * 60 + ang_offset
+            scale = 1.15  # Marge grille
+            angle_deg = self.__rotations[self.__current_board] * 60
 
             # La rotation agrandit le contenu avec rot_scale compense pour éviter le crop
             rot_scale = abs(math.cos(math.radians(angle_deg))) + abs(math.sin(math.radians(angle_deg)))
 
-            if angle_deg == 180 + ang_offset:
-                # Cas 180° ajustement manuel
-                bw, bh = int(gw * scale * rot_scale - 20), int(gh * scale * rot_scale + 25)
-                orig = pygame.transform.rotate(orig, -angle_deg)
-            elif angle_deg != 0 + ang_offset:
-                # Autres angles 60° 120° 240° 300°
-                bw, bh = int(gw * scale * rot_scale - 50), int(gh * scale * rot_scale + 60)
+            if angle_deg != 0:
+                # Autres angles 60° 120° 180° 240° 300°
+                bw, bh = int(gw * scale * rot_scale - 25), int(gh * scale * rot_scale + 25)
                 orig = pygame.transform.rotate(orig, -angle_deg)
             else:
                 # Angle 0 pas de rotation mise à l'échelle
-                bw, bh = int(gw * scale), int(gh * scale)
+                bw, bh = int(gw * scale - 15), int(gh * scale + 15)
 
             self.__bg_hex_image = pygame.transform.smoothscale(orig, (bw, bh))
             # Recentrage l'image agrandie reste centrée sur la grille
@@ -387,10 +381,10 @@ class GameScene(BaseScene):
             self.compute_grid_layout(grid_rect)
 
         # Header
-        self._draw_left_panel(screen, left_rect)
+        self.draw_header(screen, header_rect, mouse)
 
         # Barre de progression
-        self._draw_left_panel(screen, left_rect)
+        self.draw_left_panel(screen, left_rect)
 
         # Zone grille
         screen.set_clip(grid_rect)
@@ -423,8 +417,7 @@ class GameScene(BaseScene):
         if hovered and hovered != sel:
             q, r, _ = hovered.get_qrs()
             col = (255,255,255) if (sel and sel.is_restricted()) else (200,200,255)
-            HexRenderer.draw_hexagon(screen, col, self.px(q, r), self.__hex_size,
-                                     opacity=60 if col != (255,255,255) else 100)
+            HexRenderer.draw_hexagon(screen, col, self.px(q, r), self.__hex_size, opacity=60 if col != (255,255,255) else 100)
 
         # Dessin des trous
         for tile in self.__all_tiles:
@@ -467,14 +460,11 @@ class GameScene(BaseScene):
 
     # Header avec QUIT + SET + PLACEMENT
     def draw_header(self, screen, rect, mouse):
-        mid = (35, 35, 55)
-        pygame.draw.rect(screen, mid, rect)
-        pygame.draw.line(screen, (50, 50, 75), rect.bottomleft, rect.bottomright, 1)
 
         # Boutons QUIT / SET
         for btn_rect, label in ((self.__quit_rect, "QUIT"), (self.__set_rect, "SET")):
             col = (255, 255, 255) if btn_rect.collidepoint(mouse) else (140, 140, 160)
-            pygame.draw.rect(screen, mid, btn_rect, border_radius=6)
+            pygame.draw.rect(screen, (20, 20, 35), btn_rect, border_radius=6)
             pygame.draw.rect(screen, col, btn_rect, 2, border_radius=6)
             txt = self.__font_ui.render(label, True, col)
             screen.blit(txt, txt.get_rect(center=btn_rect.center))
@@ -482,48 +472,107 @@ class GameScene(BaseScene):
         # Bannière de phase centrée
         phase = self.__gameManager.get_phase()
         label, color = self._ui_config.PHASE_LABELS.get(phase, (phase, (200, 200, 200)))
-        bw, bh = 220, 36
+        bw, bh = 440, 36
         box = pygame.Rect(0, 0, bw, bh)
         box.center = (screen.get_width() // 2, rect.centery)
         surf = pygame.Surface((bw, bh), pygame.SRCALPHA)
-        surf.fill((*color, 30))
-        screen.blit(surf, box.topleft)
+        pygame.draw.rect(screen, (20, 20, 38), box, border_radius=8)
         pygame.draw.rect(screen, color, box, 2, border_radius=8)
+        screen.blit(surf, box.topleft)
         lbl = self.__font_phase.render(label, True, color)
         screen.blit(lbl, lbl.get_rect(center=box.center))
 
-    # Panneau step board
-    def _draw_left_panel(self, screen, rect):
-        surf = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
-        surf.fill((15, 15, 28, 210))
-        screen.blit(surf, rect.topleft)
-        pygame.draw.rect(screen, (40, 40, 65), rect, 1)
+    def draw_hex_step(self, surface, cx, cy, r, number, state, font):
+        pts = []
+        for i in range(6):
+            a = math.radians(90 + 60 * i)
+            pts.append((int(cx + r * math.cos(a)), int(cy + r * math.sin(a))))
 
-        x, y = rect.x + 12, rect.y + 16
-        w = rect.width - 24
+        if state == "done":
+            pygame.draw.polygon(surface, (100, 180, 255), pts)
+            lbl = font.render(str(number), True, (13, 26, 48))
+        elif state == "current":
+            pygame.draw.polygon(surface, (25, 35, 65), pts)
+            pygame.draw.polygon(surface, (100, 180, 255), pts, 2)
+            lbl = font.render(str(number), True, (100, 180, 255))
+        else:
+            pygame.draw.polygon(surface, (18, 18, 30), pts)
+            pygame.draw.polygon(surface, (42, 42, 68), pts, 1)
+            lbl = font.render(str(number), True, (58, 58, 88))
 
+        surface.blit(lbl, lbl.get_rect(center=(int(cx), int(cy))))
+
+    def draw_left_panel(self, screen, rect):
+        # Valeurs
         level, max_l = self.__gameManager.get_current_level(), self.__n_boards
-        lbl = self.__font_ui.render(f"BOARD  {level}/{max_l}", True, (180, 180, 220))
-        screen.blit(lbl, (x, y))
-        y += 36
 
-        # Barre de progression
-        bx, by, bw2, bh = x + 12, y + 42, w - 24, 14
+        # Geométrie
+        hex_r = min(18, (rect.width - 16) // 2)
+        connector_h = 22
+        step_h = int(hex_r * 2.1) + connector_h
+        total_h = step_h * max_l - connector_h
 
-        pygame.draw.rect(screen, (40, 40, 65), pygame.Rect(bx, by, bw2, bh), border_radius=6)
-        pygame.draw.rect(screen, (100, 180, 255), pygame.Rect(bx, by, int(bw2 * (level / max_l)), bh), border_radius=6)
+        # Centrage vertical
+        label_h = 28
+        counter_h = 22
+        used_h = label_h + total_h + counter_h + 24
 
-        # Points repères à chaque plateau
-        for i in range(1, max_l + 1):
-            dx = bx + int(bw2 * (i / max_l))
-            pygame.draw.circle(screen, (100, 180, 255) if i <= level else (60, 60, 90), (dx, by + bh // 2), 5)
+        y_start = rect.y + max(16, (rect.height - used_h) // 2)
+
+        hex_top = y_start + label_h + hex_r + 4
+        counter_y = hex_top + (max_l - 1) * step_h + hex_r + 12
+
+        # Box calée sur le contenu + padding vertical
+        pad = 5
+        panel_w = rect.width - 80
+        panel_x = rect.x - panel_w + 125
+        panel_y = y_start - pad
+        panel_h = (counter_y + 10) - panel_y + pad
+
+        # cx centré sur le fond noir
+        cx = panel_x + panel_w // 2
+
+        # Fond
+        panel_surf = pygame.Surface((panel_w, panel_h), pygame.SRCALPHA)
+        pygame.draw.rect(panel_surf, (12, 12, 28, 200), pygame.Rect(0, 0, panel_w, panel_h), border_radius=12)
+        pygame.draw.rect(panel_surf, (60, 60, 100, 180), pygame.Rect(0, 0, panel_w, panel_h), 1, border_radius=12)
+        screen.blit(panel_surf, (panel_x, panel_y))
+
+        # Board
+        lbl = pygame.font.Font(None, 20).render("BOARD", True, ( 80,  80, 110))
+        screen.blit(lbl, lbl.get_rect(center=(cx, y_start + 8)))
+
+        for i in range(max_l):
+            board_num = i + 1
+            cy_hex = hex_top + i * step_h
+
+            # Connecteur AVANT l'hexagone (sauf le premier)
+            if i > 0:
+                cy_prev = cy_hex - step_h
+                line_y1 = int(cy_prev + hex_r + 2)
+                line_y2 = int(cy_hex - hex_r - 2)
+                color = (100, 180, 255) if board_num <= level else (35, 35, 58)
+                pygame.draw.line(screen, color,(cx, line_y1), (cx, line_y2), 2)
+
+            # État de l'hexagone
+            if board_num < level:
+                state = "done"
+            elif board_num == level:
+                state = "current"
+            else:
+                state = "todo"
+
+            self.draw_hex_step(screen, cx, cy_hex, hex_r, board_num, state, pygame.font.Font(None, 26))
+
+        # Compteur X & Y
+        counter_y = hex_top + (max_l - 1) * step_h + hex_r + 12
+        ctr = pygame.font.Font(None, 24).render(f"{level}  /  {max_l}", True, (100, 180, 255))
+        screen.blit(ctr, ctr.get_rect(center=(cx, counter_y)))
 
     # Panneau disque empilés
     def draw_right_panel(self, screen, rect):
         surf = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
-        surf.fill((15, 15, 28, 210))
         screen.blit(surf, rect.topleft)
-        pygame.draw.rect(screen, (40, 40, 65), rect, 1)
 
         player = self.__gameManager.get_current_player()
         disks = player.get_disk_list()
@@ -595,7 +644,6 @@ class GameScene(BaseScene):
     def draw_footer(self, screen, rect):
         surf = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
         screen.blit(surf, rect.topleft)
-        pygame.draw.line(screen, (40, 40, 65), rect.topleft, rect.topright, 1)
 
         cfg = self._ui_config
         players = self.__gameManager.get_players()
@@ -638,7 +686,7 @@ class GameScene(BaseScene):
                     icon_size // 2 - 2
                 )
 
-            pawn_count = len(player.get_pawn_list())
+            pawn_count = len(self.__gameManager.get_current_player().get_pawn_list())
 
             numb = self.__font_ui.render(str(pawn_count) + " x ",True,(100, 100, 130))
             numb_x = cx + card_w - icon_size - 28
