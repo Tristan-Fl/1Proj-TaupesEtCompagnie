@@ -396,7 +396,6 @@ class GameScene(BaseScene):
         screen.set_clip(grid_rect)
 
         grid_surf = pygame.Surface((grid_rect.width, grid_rect.height), pygame.SRCALPHA)
-        grid_surf.fill((20, 20, 35, 160))
         screen.blit(grid_surf, grid_rect.topleft)
 
         screen.set_clip(grid_rect)
@@ -594,7 +593,6 @@ class GameScene(BaseScene):
     # Footer cartes joueur + PASS TURN
     def draw_footer(self, screen, rect):
         surf = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
-        surf.fill((15, 15, 28, 215))
         screen.blit(surf, rect.topleft)
         pygame.draw.line(screen, (40, 40, 65), rect.topleft, rect.topright, 1)
 
@@ -603,10 +601,12 @@ class GameScene(BaseScene):
         n = len(players)
 
         pass_btn_w = 160
-        usable_w = rect.width - pass_btn_w - 24  # largeur pour les cartes joueurs
-        card_w = (usable_w - (n - 1) * 8) // n  # largeur de chaque carte (8px de gap)
+        usable_w = rect.width - pass_btn_w - 24
+        card_w = (usable_w - (n - 1) * 8) // n
         card_h = rect.height - 16
         pad_y = rect.y + 8
+
+        pawn_keys = {0: 'Red', 1: 'Blue', 2: 'Green', 3: 'Yellow'}
 
         for i, player in enumerate(players):
             active = (i == self.__gameManager.get_current_player().get_id())
@@ -617,27 +617,57 @@ class GameScene(BaseScene):
             pygame.draw.rect(screen, (45, 32, 65) if active else (25, 25, 45), box, border_radius=8)
             pygame.draw.rect(screen, p_color, box, 2, border_radius=8)
 
-            # Pastille couleur + nom joueur
-            pygame.draw.circle(screen, p_color, (cx + 14, pad_y + 16), 6)
-            nm = self.__font_ui.render(self.__player_names[i], True, p_color)
-            screen.blit(nm, (cx + 26, pad_y + 8))
+            # Image du playeur côté droit
+            icon_size = card_h - 12
+            pawn_key = pawn_keys.get(i, 'Red')
+            icon_x = cx + card_w - icon_size - 6
+            icon_y = pad_y + 6
 
-            # Sous-ligne : "Your turn" / "Eliminated" / disques
-            if active and not player.is_eliminated():
-                yt = self.__font_ui.render("Your turn", True, cfg.your_turn_color)
-                screen.blit(yt, (cx + 26, pad_y + 30))
-            elif player.is_eliminated():
-                el = self.__font_ui.render("Eliminated", True, cfg.eliminated_color)
-                screen.blit(el, (cx + 26, pad_y + 30))
+            if pawn_key in self.__IMAGES:
+                icon = pygame.transform.smoothscale(self.__IMAGES[pawn_key], (icon_size, icon_size))
+                # Gris s'il est éliminé
+                if player.is_eliminated():
+                    icon.set_alpha(80)
+                screen.blit(icon, (icon_x, icon_y))
             else:
-                # Petits sprites de pions dans la carte
-                pawn_key = {0: 'Red', 1: 'Blue', 2: 'Green', 3: 'Yellow'}.get(i, 'Red')
-                if pawn_key in self.__IMAGES:
-                    icon_size = 22
-                    small = pygame.transform.smoothscale(self.__IMAGES[pawn_key], (icon_size, icon_size))
-                    pawns = player.get_pawns() if hasattr(player, 'get_pawns') else []
-                    for pi, _ in enumerate(pawns[:8]):
-                        screen.blit(small, (cx + 6 + pi * (icon_size + 2), pad_y + card_h - icon_size - 6))
+                # Fallback cercle de la couleur du joueur
+                pygame.draw.circle(
+                    screen, p_color,
+                    (icon_x + icon_size // 2, icon_y + icon_size // 2),
+                    icon_size // 2 - 2
+                )
+
+            numb = self.__font_ui.render("1 x ", True, (100, 100, 130))
+            numb_x = cx + card_w - icon_size - 28
+            numb_y = (icon_y + icon_size) - numb.get_height()
+
+            screen.blit(numb, (numb_x, numb_y))
+
+            # Texte côté gauche
+            text_max_x = icon_x - 6
+
+            # Pastille couleur + nom
+            dot_x, dot_y = cx + 14, pad_y + 16
+            pygame.draw.circle(screen, p_color, (dot_x, dot_y), 6)
+
+            nm = self.__font_ui.render(self.__player_names[i], True, p_color)
+            # Clip si le nom déborde
+            nm_rect = nm.get_rect(left=cx + 26, centery=dot_y)
+            if nm_rect.right > text_max_x:
+                clip = pygame.Rect(nm_rect.left, nm_rect.top, text_max_x - nm_rect.left, nm_rect.height)
+                screen.set_clip(clip)
+            screen.blit(nm, nm_rect)
+            screen.set_clip(None)
+
+            status_y = pad_y + 30
+            if player.is_eliminated():
+                lbl = self.__font_ui.render("Eliminated", True, cfg.eliminated_color)
+            elif active:
+                lbl = self.__font_ui.render("Your turn", True, cfg.your_turn_color)
+            else:
+                lbl = self.__font_ui.render("Waiting...", True, (100, 100, 130))
+
+            screen.blit(lbl, (cx + 26, status_y))
 
         # Bouton PASS TURN
         bx = rect.right - pass_btn_w - 8
