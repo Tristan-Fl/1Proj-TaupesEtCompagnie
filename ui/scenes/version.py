@@ -6,7 +6,7 @@ class VersionsScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
 
-        self.__btn_labels  = ["LOCAL", "NETWORK", "VS AI"]
+        self.__btn_labels  = ["LOCAL", "NETWORK", "AI"]
         self.__btn_rects   = []
         self.__btn_offsets = [0.0] * len(self.__btn_labels)
 
@@ -15,15 +15,17 @@ class VersionsScene(BaseScene):
             for label, rect in zip(self.__btn_labels, self.__btn_rects):
                 if rect.collidepoint(event.pos):
                     self._director.game_config["version"] = label.lower()
-                    if label == "NETWORK":
+                    if label == "LOCAL":
+                        self._director.change_scene("mode")
+                        return
+                    elif label == "NETWORK":
                         self._director.change_scene("network")
                         return
-                    if self._director.game_config.get("mode") == "classic":
-                        self._director.change_scene("orientation")
-                    else:
-                        self._director.change_scene("loading")
+                    elif label == "AI":
+                        pass
             if self._back_rect.collidepoint(event.pos):
-                self._director.change_scene("players")
+                self._director.set_host(False)
+                self._director.change_scene("main")
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen)

@@ -14,6 +14,7 @@ from ui.scenes.settings import SettingsScene
 from ui.scenes.game import GameScene
 from ui.scenes.themes import ThemeScene
 from ui.scenes.network import NetworkScene
+from ui.scenes.lobby import LobbyScene
 from ui.variable_ui import UIConfig
 from ui.utils import Utils
 
@@ -32,7 +33,8 @@ class Director:
         "settings": SettingsScene,
         "game": GameScene,
         "themes": ThemeScene,
-        "network": NetworkScene
+        "network": NetworkScene,
+        "lobby": LobbyScene
     }
 
     def __init__(self):
@@ -52,11 +54,27 @@ class Director:
         self.fullscreen = False
         self.__current_zoom = self.ui_config.menu_zoom
 
+        # Network
+        self.__host = False
+        self.__code = 12345
+
     def get_screen(self):
         return self.__screen
 
     def get_zoom(self):
         return self.__current_zoom
+
+    def get_host(self):
+        return self.__host
+
+    def set_host(self, host):
+        self.__host = host
+
+    def get_code(self):
+        return self.__code
+
+    def set_code(self, code):
+        self.__code = code
 
     def set_running_f(self):
         self.__running = False

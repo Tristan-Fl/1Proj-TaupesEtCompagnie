@@ -16,10 +16,9 @@ class MainMenuScene(BaseScene):
             for i, rect in enumerate(self.__btn_rects):
                 if rect.collidepoint(mouse_pos):
                     if i == 0:
-                        self._director.change_scene("mode")
+                        self._director.change_scene("version")
                     elif i == 1:
                         self._director.change_scene("themes")
-
                     elif i == 2:
                         self._director.change_scene("settings")
                     elif i == 3:

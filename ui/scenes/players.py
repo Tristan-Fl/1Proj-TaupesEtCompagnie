@@ -16,7 +16,7 @@ class PlayersScene(BaseScene):
             for i, (label, rect) in enumerate(zip(self.__btn_labels, self.__btn_rects)):
                 if rect.collidepoint(event.pos):
                     self._director.game_config["players"] = self.__player_choices[i]
-                    self._director.change_scene("version")
+                    self._director.change_scene("orientation")
             if self._back_rect.collidepoint(event.pos):
                 if self._director.game_config.get("mode") == "classic":
                     self._director.change_scene("mode")

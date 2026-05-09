@@ -20,7 +20,11 @@ class ModeMenuScene(BaseScene):
                     elif label == "CUSTOM":
                         self._director.change_scene("custom")
             if self._back_rect.collidepoint(event.pos):
-                self._director.change_scene("main")
+                if not self._director.get_host():
+                    self._director.change_scene("version")
+                else:
+                    self._director.set_host(False)
+                    self._director.change_scene("network")
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen)

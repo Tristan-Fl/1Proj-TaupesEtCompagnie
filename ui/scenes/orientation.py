@@ -52,7 +52,7 @@ class OrientationScene(BaseScene):
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if self._back_rect.collidepoint(event.pos):
-                self._director.change_scene("version")
+                self._director.change_scene("players")
                 return
             for i, rect in enumerate(self.__btn_left_rects):
                 if rect.collidepoint(event.pos):
@@ -64,7 +64,10 @@ class OrientationScene(BaseScene):
                 self.__rotations = [random.randint(0, 5) for _ in range(self.__n_boards)]
             if self.__play_rect.collidepoint(event.pos):
                 self._director.game_config["rotations"] = self.__rotations.copy()
-                self._director.change_scene("loading")
+                if not self._director.get_host:
+                    self._director.change_scene("loading")
+                else:
+                    self._director.change_scene("lobby")
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen)
