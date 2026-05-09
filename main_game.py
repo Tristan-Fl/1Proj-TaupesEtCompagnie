@@ -50,8 +50,7 @@ class Director:
         self.__running = True
         self.game_config = {}
         self.fullscreen = False
-        self.__current_zoom = self.ui_config.current_zoom
-        self.__target_zoom = self.ui_config.target_zoom
+        self.__current_zoom = self.ui_config.menu_zoom
 
     def get_screen(self):
         return self.__screen
@@ -66,7 +65,8 @@ class Director:
         scene_class = self.SCENES[scene_name]
         self.__current_scene_name = scene_name
         self.__scene = scene_class(self)
-        self.__target_zoom = self.__scene.get_zoom_target()
+        zoom_attr = f"{scene_name}_zoom"
+        self.__target_zoom = getattr(self.ui_config, zoom_attr, 1.0)
 
     def loop(self):
         while self.__running:

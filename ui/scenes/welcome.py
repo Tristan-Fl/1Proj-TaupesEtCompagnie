@@ -5,7 +5,6 @@ from ui.scenes.base_scene import BaseScene
 class WelcomeScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
-        self._ZOOM_TARGET = self._ui_config.welcome_zoom
         self.__text_font = pygame.font.Font(None, 32)
         self.__alpha = 0.0
 

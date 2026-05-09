@@ -5,7 +5,6 @@ from ui.scenes.base_scene import BaseScene
 class NetworkScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
-        self._ZOOM_TARGET = self._ui_config.network_zoom
 
         self.__btn_labels = ["HOST", "JOIN"]
         self.__btn_rects = []
@@ -30,10 +29,7 @@ class NetworkScene(BaseScene):
         self._utils.display_title(screen, "NETWORK")
 
         _, self.__btn_rects = self._utils.display_btn(
-            screen, self.__btn_labels, self.__btn_offsets, self._font_btn
+            screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn
         )
 
-        back_surf = self._font_btn.render("BACK", True, (240, 255, 255))
-        self._back_rect, _ = self._utils.display_btn_back(
-            screen, self._back_offset, back_surf
-        )
+        self.draw_back_btn(screen)
