@@ -38,7 +38,6 @@ class UIConfig:
         self.game_zoom = 1.0
         self.victory_zoom = 1.45
 
-
         # Couleurs joueurs
         self.player_colors = [(220, 70, 70), (70, 120, 220), (70, 200, 70), (220, 190, 60)]
         self.dead_color = (128, 128, 128)
@@ -92,13 +91,13 @@ class UIConfig:
             'H2': f'{base}/holes/H2.png',
             'H3': f'{base}/holes/H3.png',
             'H4': f'{base}/holes/H4.png',
-            'D_return': f'{base}/disks/disk_return.png',
-            'D0': f'{base}/disks/disk0.png',
-            'D1': f'{base}/disks/disk1.png',
-            'D2': f'{base}/disks/disk2.png',
-            'D3': f'{base}/disks/disk3.png',
-            'D4': f'{base}/disks/disk4.png',
-            'D5': f'{base}/disks/disk5.png',
+            'D_return': f'{base}/disks/D_return.png',
+            'D0': f'{base}/disks/D0.png',
+            'D1': f'{base}/disks/D1.png',
+            'D2': f'{base}/disks/D2.png',
+            'D3': f'{base}/disks/D3.png',
+            'D4': f'{base}/disks/D4.png',
+            'D5': f'{base}/disks/D5.png',
             'BG_menu': f'{base}/backgrounds/menu.png',
             'BG_game': f'{base}/backgrounds/game.png',
             'B1': f'{base}/boards/B1.png',

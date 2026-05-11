@@ -1,3 +1,5 @@
+import random
+
 import pygame
 from ui.scenes.base_scene import BaseScene
 
@@ -35,7 +37,7 @@ class LoadingScene(BaseScene):
             if self.__dot_timer >= 15:
                 self.__dot_timer = 0
                 self.__dot_count = (self.__dot_count + 1) % 4
-            if self.__timer >= 60:
+            if self.__timer >= random.randint(30, 60):
                 self.__phase = "launch"
 
         elif self.__phase == "launch":
