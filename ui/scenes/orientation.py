@@ -64,7 +64,7 @@ class OrientationScene(BaseScene):
                 self.__rotations = [random.randint(0, 5) for _ in range(self.__n_boards)]
             if self.__play_rect.collidepoint(event.pos):
                 self._director.game_config["rotations"] = self.__rotations.copy()
-                if not self._director.get_host:
+                if self._director.get_host:
                     self._director.change_scene("loading")
                 else:
                     self._director.change_scene("lobby")
