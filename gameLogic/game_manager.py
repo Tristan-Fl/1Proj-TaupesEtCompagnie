@@ -248,6 +248,8 @@ class GameManager:
         self.__special_case = False
 
         self.__current_player_index = (self.__current_player_index + 1) % len(self.__players)
+        if self.get_current_player().is_eliminated():
+            self.__current_player_index = (self.__current_player_index + 1) % len(self.__players)
         if not self.get_current_player().is_eliminated():
             self.check_and_reset(self.get_current_player())
             return

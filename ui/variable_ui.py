@@ -1,6 +1,5 @@
 import pygame
 
-
 class UIConfig:
     def __init__(self):
         # Layout
@@ -9,9 +8,17 @@ class UIConfig:
         self.left_w = 160
         self.right_w = 150
 
-        # Espace titre / boutons
+        # Espace titre
         self.spaceTilte = 0.22
         self.font_title = pygame.font.Font(None, 90)
+
+        self.font_btn = pygame.font.Font(None, 42)
+        self.font_ui = pygame.font.Font(None, 28)
+        self.font_phase = pygame.font.Font(None, 30)
+        self.font_board = pygame.font.Font(None, 20)
+        self.font_step = pygame.font.Font(None, 26)
+        self.font_counter = pygame.font.Font(None, 24)
+        self.font_popup = pygame.font.Font(None, 38)
 
         # Boutons
         self.btn_w, self.btn_h = 320, 60
@@ -21,9 +28,6 @@ class UIConfig:
         self.anim_speed = 0.18
 
         # Zoom par scène
-        self.current_zoom = 1.0
-        self.target_zoom  = 1.0
-
         self.welcome_zoom = 1.0
         self.menu_zoom = 1.15
         self.settings_zoom = 1.35
@@ -32,7 +36,8 @@ class UIConfig:
         self.custom_zoom = 1.75
         self.players_zoom = 2.0
         self.version_zoom = 2.2
-        self.orientation_zoom = 2.5
+        self.network_zoom = 2.5
+        self.orientation_zoom = 2.8
         self.loading_zoom = 4.0
         self.game_zoom = 1.0
         self.victory_zoom = 1.45
@@ -40,14 +45,29 @@ class UIConfig:
         # Couleurs joueurs
         self.player_colors = [(220, 70, 70), (70, 120, 220), (70, 200, 70), (220, 190, 60)]
         self.dead_color = (128, 128, 128)
-        self.your_turn_color = (255, 210, 50)
+        self.your_turn_color_on = (255, 210, 50)
+        self.your_turn_color_off = (0, 0, 0)
         self.eliminated_color = (170, 170, 170)
 
-        # Dimensions écran (mis à jour dans draw)
-        self.w = 0
-        self.h = 0
-
-        self.asset_files = self.get_asset_files("DEFAULT")
+        # Couleurs game
+        self.game_bg = (20, 20, 35)
+        self.game_panel_bg = (12, 12, 28, 200)
+        self.game_panel_border = (60, 60, 100, 180)
+        self.game_panel_label = (80, 80, 110)
+        self.game_progress_on = (100, 180, 255)
+        self.game_progress_off = (35, 35, 58)
+        self.game_btn_hover = (255, 255, 255)
+        self.game_btn_normal = (140, 140, 160)
+        self.game_phase_bg = (20, 20, 38)
+        self.game_card_player = (45, 32, 65)
+        self.game_card_idle = (25, 25, 45)
+        self.game_waiting = (100, 100, 130)
+        self.game_popup_bg = (20, 20, 38)
+        self.game_popup_border = (80, 80, 140)
+        self.game_confirm_yes = (180, 50, 50)
+        self.game_confirm_no = (50, 130, 50)
+        self.game_disk_active = (255, 210, 80)
+        self.game_edge_color = (255, 0, 0)
 
         # Couleurs des cases hexagonales
         self.COLORS = {
@@ -64,6 +84,8 @@ class UIConfig:
             'SELECT_PAWN': ("SELECT PAWN", (180, 120, 255)),
             'MOVE': ("MOVE PAWN", (100, 255, 150)),
         }
+
+        self.asset_files = self.get_asset_files("DEFAULT")
 
     def get_tile_color(self, tile):
         if tile.get_hole():
@@ -89,13 +111,14 @@ class UIConfig:
             'H1': f'{base}/holes/H1.png',
             'H2': f'{base}/holes/H2.png',
             'H3': f'{base}/holes/H3.png',
-            'D_return': f'{base}/disks/disk_return.png',
-            'D0': f'{base}/disks/disk0.png',
-            'D1': f'{base}/disks/disk1.png',
-            'D2': f'{base}/disks/disk2.png',
-            'D3': f'{base}/disks/disk3.png',
-            'D4': f'{base}/disks/disk4.png',
-            'D5': f'{base}/disks/disk5.png',
+            'H4': f'{base}/holes/H4.png',
+            'D_return': f'{base}/disks/D_return.png',
+            'D0': f'{base}/disks/D0.png',
+            'D1': f'{base}/disks/D1.png',
+            'D2': f'{base}/disks/D2.png',
+            'D3': f'{base}/disks/D3.png',
+            'D4': f'{base}/disks/D4.png',
+            'D5': f'{base}/disks/D5.png',
             'BG_menu': f'{base}/backgrounds/menu.png',
             'BG_game': f'{base}/backgrounds/game.png',
             'B1': f'{base}/boards/B1.png',
@@ -104,3 +127,19 @@ class UIConfig:
             'B4': f'{base}/boards/B4.png',
             'custom': f'{base}/boards/custom.png',
         }
+
+    def apply_theme(self, theme: str):
+        self.asset_files = self.get_asset_files(theme)
+        if theme == "AGENTS":
+            self.game_bg = (10, 15, 25)
+            self.game_progress_on = (80, 220, 140)
+            self.game_edge_color = (80, 220, 140)
+        elif theme == "SPY":
+            self.game_bg = (25, 15, 10)
+            self.game_progress_on = (220, 160, 40)
+
+        # DEFAULT
+        else:
+            self.game_bg = (20, 20, 35)
+            self.game_progress_on = (100, 180, 255)
+            self.game_edge_color = (255, 0, 0)

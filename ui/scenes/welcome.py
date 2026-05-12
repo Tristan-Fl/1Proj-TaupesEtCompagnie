@@ -5,7 +5,6 @@ from ui.scenes.base_scene import BaseScene
 class WelcomeScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
-        self._ZOOM_TARGET = self._ui_config.welcome_zoom
         self.__text_font = pygame.font.Font(None, 32)
         self.__alpha = 0.0
 
@@ -26,4 +25,4 @@ class WelcomeScene(BaseScene):
 
         msg_surf = self.__text_font.render("Press a key to enter...", True, (240, 255, 255))
         msg_surf.set_alpha(int(self.__alpha))
-        screen.blit(msg_surf, msg_surf.get_rect(center=(w // 2, int(h * 0.72))))
+        screen.blit(msg_surf, msg_surf.get_rect(center=(w // 2, int(h * 0.93))))

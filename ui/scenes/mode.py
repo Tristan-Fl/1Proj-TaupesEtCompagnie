@@ -5,7 +5,6 @@ from ui.scenes.base_scene import BaseScene
 class ModeMenuScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
-        self._ZOOM_TARGET = self._ui_config.mode_zoom
 
         self.__btn_labels = ["CLASSIC", "CUSTOM"]
         self.__btn_rects = []
@@ -21,15 +20,17 @@ class ModeMenuScene(BaseScene):
                     elif label == "CUSTOM":
                         self._director.change_scene("custom")
             if self._back_rect.collidepoint(event.pos):
-                self._director.change_scene("main")
+                if not self._director.get_host():
+                    self._director.change_scene("version")
+                else:
+                    self._director.set_host(False)
+                    self._director.change_scene("network")
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen)
         self._utils.display_title(screen, "GAMEMODE")
 
         _, self.__btn_rects = self._utils.display_btn(
-            screen, self.__btn_labels, self.__btn_offsets, self._font_btn)
+            screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn)
 
-        back_surf = self._font_btn.render("BACK", True, (240, 255, 255))
-        self._back_rect, _ = self._utils.display_btn_back(
-            screen, self._back_offset, back_surf)
+        self.draw_back_btn(screen)

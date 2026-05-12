@@ -13,6 +13,8 @@ from ui.scenes.custom import CustomBoardsScene
 from ui.scenes.settings import SettingsScene
 from ui.scenes.game import GameScene
 from ui.scenes.themes import ThemeScene
+from ui.scenes.network import NetworkScene
+from ui.scenes.lobby import LobbyScene
 from ui.variable_ui import UIConfig
 from ui.utils import Utils
 
@@ -30,7 +32,9 @@ class Director:
         "custom": CustomBoardsScene,
         "settings": SettingsScene,
         "game": GameScene,
-        "themes": ThemeScene
+        "themes": ThemeScene,
+        "network": NetworkScene,
+        "lobby": LobbyScene
     }
 
     def __init__(self):
@@ -48,14 +52,29 @@ class Director:
         self.__running = True
         self.game_config = {}
         self.fullscreen = False
-        self.__current_zoom = self.ui_config.current_zoom
-        self.__target_zoom = self.ui_config.target_zoom
+        self.__current_zoom = self.ui_config.menu_zoom
+
+        # Network
+        self.__host = False
+        self.__code = 12345
 
     def get_screen(self):
         return self.__screen
 
     def get_zoom(self):
         return self.__current_zoom
+
+    def get_host(self):
+        return self.__host
+
+    def set_host(self, host):
+        self.__host = host
+
+    def get_code(self):
+        return self.__code
+
+    def set_code(self, code):
+        self.__code = code
 
     def set_running_f(self):
         self.__running = False
@@ -64,7 +83,8 @@ class Director:
         scene_class = self.SCENES[scene_name]
         self.__current_scene_name = scene_name
         self.__scene = scene_class(self)
-        self.__target_zoom = self.__scene.get_zoom_target()
+        zoom_attr = f"{scene_name}_zoom"
+        self.__target_zoom = getattr(self.ui_config, zoom_attr, 1.0)
 
     def loop(self):
         while self.__running:
