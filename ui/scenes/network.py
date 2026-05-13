@@ -40,7 +40,7 @@ class NetworkScene(BaseScene):
 
             elif event.key == pygame.K_BACKSPACE:
                 self.__input_code = self.__input_code[:-1]
-            elif event.unicode.isdigit() and len(self.__input_code) < 7:
+            elif event.unicode.isdigit() and len(self.__input_code) < 10:
                 self.__input_code += event.unicode
 
             if not self.__error_timer:
