@@ -26,45 +26,61 @@ class LobbyServer:
         self.__lock = threading.Lock()
 
     def start(self):
-        self.__server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-        self.__server.bind((self.__host, self.__port))
-        self.__server.listen()
+        try:
+            self.__server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            self.__server.bind((self.__host, self.__port))
+            self.__server.listen()
+            self.__running = True
+            threading.Thread(target=self.accept_loop, daemon=True).start()
+        except OSError as e:
+            raise
 
-        self.__running = True
-
-        threading.Thread(target=self.accept_loop, daemon=True).start()
+    def stop(self):
+        self.__running = False
+        try:
+            self.__server.close()
+        except:
+            pass
 
     def accept_loop(self):
         while self.__running:
-            conn, addr = self.__server.accept()
-            threading.Thread(target=self.handle_client, args=(conn,), daemon=True).start()
+            try:
+                conn, addr = self.__server.accept()
+                threading.Thread(target=self.handle_client, args=(conn,), daemon=True).start()
+            except OSError:
+                break
+            except Exception:
+                continue
 
     def handle_client(self, conn):
         buffer = ""
-
         try:
-            while True:
-                data = conn.recv(65535)
+            while self.__running:
+                try:
+                    data = conn.recv(65535)
+                except ConnectionResetError:
+                    break
                 if not data:
                     break
 
-                buffer += data.decode()
-
+                buffer += data.decode("utf-8", errors="ignore")
                 messages = buffer.split("\n")
                 buffer = messages[-1]
 
                 for line in messages[:-1]:
                     if not line.strip():
                         continue
-
                     try:
                         msg = json.loads(line)
-                    except json.JSONDecodeError as e:
+                        self.handle_message(conn, msg)
+                    except json.JSONDecodeError:
+                        continue
+                    except Exception:
                         continue
 
-                    self.handle_message(conn, msg)
-
-        except Exception as e:
+        except OSError:
+            pass
+        except Exception:
             pass
 
         finally:
@@ -76,35 +92,33 @@ class LobbyServer:
         if t == "join":
             with self.__lock:
                 if len(self.__players) >= self.__max_players:
-                    conn.close()
+                    try:
+                        conn.close()
+                    except OSError:
+                        pass
                     return
 
                 player_index = len(self.__players)
-
                 self.__clients.append(conn)
-                self.__players.append({
-                    "name": msg["name"],
-                    "conn": conn
-                })
+                self.__players.append({"name": msg.get("name", "?"), "conn": conn})
 
-            self.send(conn, {
-                "type": "player_assignment",
-                "player_index": player_index
-            })
-
+            self.send(conn, {"type": "player_assignment", "player_index": player_index})
             self.broadcast_lobby()
 
         elif t == "start_game":
             if self.__game_started:
                 return
-
             self.__game_started = True
 
             config = msg.get("config", {})
             game_mode = config.get("mode", "classic")
             n_boards = config.get("boards", 4)
 
-            self.__game_manager = GameManager(game_mode, len(self.__players), n_boards)
+            try:
+                self.__game_manager = GameManager(game_mode, len(self.__players), n_boards)
+            except Exception:
+                self.__game_started = False
+                return
 
             self.__start_payload = {
                 "players": [p["name"] for p in self.__players],
@@ -117,11 +131,13 @@ class LobbyServer:
             self.broadcast_game_state()
 
         elif t == "game_action":
-            if not self.__game_started:
+            if not self.__game_started or not self.__game_manager:
                 return
-
-            self.handle_game_action(msg)
-            self.broadcast_game_state()
+            try:
+                self.handle_game_action(msg)
+                self.broadcast_game_state()
+            except Exception:
+                pass
 
     def handle_game_action(self, msg):
         action = msg.get("action")
@@ -160,69 +176,69 @@ class LobbyServer:
 
     def serialize_tiles(self):
         result = []
-
-        for tile in self.__game_manager.get_all_tiles_flat():
-            q, r, s = tile.get_qrs()
-
-            pawn = None
-            if tile.is_occupied():
-                pawn = tile.get_pawn().get_player()
-
-            result.append({
-                "q": q,
-                "r": r,
-                "s": s,
-                "pawn": pawn,
-                "hole": tile.get_hole(),
-                "special": tile.get_special()
-            })
-
+        try:
+            for tile in self.__game_manager.get_all_tiles_flat():
+                q, r, s = tile.get_qrs()
+                pawn = tile.get_pawn().get_player() if tile.is_occupied() else None
+                result.append({
+                    "q": q, "r": r, "s": s,
+                    "pawn": pawn,
+                    "hole": tile.get_hole(),
+                    "special": tile.get_special()
+                })
+        except Exception:
+            pass
         return result
 
     def broadcast_game_state(self):
         if not self.__game_manager:
             return
+        try:
+            gm = self.__game_manager
 
-        gm = self.__game_manager
+            players_disks = []
+            for player in gm.get_players():
+                disks = []
+                for disk in player.get_disk_list():
+                    disks.append({
+                        "value": disk.get_value(),
+                        "hidden": disk.is_hidden()
+                    })
+                players_disks.append(disks)
 
-        players_disks = []
-        for player in gm.get_players():
-            disks = []
-            for disk in player.get_disk_list():
-                disks.append({
-                    "value": disk.get_value(),
-                    "hidden": disk.is_hidden()
-                })
-            players_disks.append(disks)
+            selected = None
+            if gm.get_selected_pawn() is not None:
+                pawn = gm.get_selected_pawn()
+                q, r, s = pawn.get_tile().get_qrs()
+                selected = {"q": q, "r": r, "s": s}
 
-        selected = None
-        if gm.get_selected_pawn() is not None:
-            pawn = gm.get_selected_pawn()
-            q, r, s = pawn.get_tile().get_qrs()
-            selected = {"q": q, "r": r, "s": s}
-
-        self.broadcast({
-            "type": "game_state",
-            "tiles": self.serialize_tiles(),
-            "phase": gm.get_phase(),
-            "current_player": gm.get_current_player().get_id(),
-            "disk_value": gm.get_disk_value(),
-            "players_disks": players_disks,
-            "selected_pawn": selected,
-            "level": gm.get_current_level(),
-            "players_pawns": [len(p.get_pawn_list()) for p in gm.get_players()],
-            "players_eliminated": [p.is_eliminated() for p in gm.get_players()]
-        })
+            self.broadcast({
+                "type": "game_state",
+                "tiles": self.serialize_tiles(),
+                "phase": gm.get_phase(),
+                "current_player": gm.get_current_player().get_id(),
+                "disk_value": gm.get_disk_value(),
+                "players_disks": players_disks,
+                "selected_pawn": selected,
+                "level": gm.get_current_level(),
+                "players_pawns": [len(p.get_pawn_list()) for p in gm.get_players()],
+                "players_eliminated": [p.is_eliminated() for p in gm.get_players()]
+            })
+        except Exception:
+            pass
 
     def broadcast_lobby(self):
-        self.broadcast({
-            "type": "lobby",
-            "players": [p["name"] for p in self.__players],
-            "max_players": self.__max_players,
-            "can_play": len(self.__players) >= self.__max_players,
-            "game_started": self.__game_started,
-            "start_payload": self.__start_payload
-        })
+        try:
+            self.broadcast({
+                "type": "lobby",
+                "players": [p["name"] for p in self.__players],
+                "max_players": self.__max_players,
+                "can_play": len(self.__players) >= self.__max_players,
+                "game_started": self.__game_started,
+                "start_payload": self.__start_payload
+            })
+        except Exception:
+            pass
 
     def send(self, conn, data):
         try:
@@ -231,12 +247,17 @@ class LobbyServer:
             pass
 
     def broadcast(self, data):
-        encoded = (json.dumps(data) + "\n").encode()
-        for c in self.__clients:
+        encoded = (json.dumps(data) + "\n").encode("utf-8")
+        dead = []
+        with self.__lock:
+            clients = list(self.__clients)
+        for c in clients:
             try:
                 c.send(encoded)
-            except Exception as e:
-                pass
+            except Exception:
+                dead.append(c)
+        for c in dead:
+            self.remove(c)
 
     def remove(self, conn):
         with self.__lock:
@@ -244,21 +265,20 @@ class LobbyServer:
                 if p["conn"] == conn:
                     self.__players.remove(p)
                     break
-
             if conn in self.__clients:
                 self.__clients.remove(conn)
-
         try:
             conn.close()
         except OSError:
             pass
-
-        self.broadcast_lobby()
+        try:
+            self.broadcast_lobby()
+        except Exception:
+            pass
 
     def get_local_ip(self):
-        import socket
-        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
             s.connect(("8.8.8.8", 80))
             return s.getsockname()[0]
         except Exception:

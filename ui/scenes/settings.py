@@ -21,7 +21,10 @@ class SettingsScene(BaseScene):
                     elif i == 2:
                         pass  # TODO
             if self._back_rect.collidepoint(event.pos):
-                self._director.change_scene("main")
+                if self._director.get_start():
+                    self._director.change_scene("game")
+                else:
+                    self._director.change_scene("main")
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen)

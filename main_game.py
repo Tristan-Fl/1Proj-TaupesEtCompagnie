@@ -51,11 +51,25 @@ class Director:
         self.game_config = {}
         self.fullscreen = False
         self.__current_zoom = self.ui_config.menu_zoom
+        self.__game_start = False
 
         # Network
         self.__host = False
         self.__code = None
         self.__network_client = None
+        self.__player_name = None
+
+    def set_start(self, start):
+        self.__game_start = start
+
+    def get_start(self):
+        return self.__game_start
+
+    def get_player_name(self):
+        return self.__player_name
+
+    def set_player_name(self, player_name):
+        self.__player_name = player_name
 
     def get_screen(self):
         return self.__screen

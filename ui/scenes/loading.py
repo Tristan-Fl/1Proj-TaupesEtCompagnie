@@ -40,6 +40,7 @@ class LoadingScene(BaseScene):
                 self.__phase = "launch"
 
         elif self.__phase == "launch":
+            self._director.set_start(True)
             self._director.change_scene("game")
 
     def draw(self, screen):

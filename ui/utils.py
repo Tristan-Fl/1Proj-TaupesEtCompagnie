@@ -78,9 +78,13 @@ class Utils:
                 display_label = label
                 text_color = (240, 255, 255)
 
+            text_surf = font_btn.render(display_label, True, text_color)
+            btn_w = max(cfg.btn_w, text_surf.get_width() + 40)
+
             # animation survol
-            hover_rect = pygame.Rect(base_x + btn_offsets[i], y, cfg.btn_w, cfg.btn_h)
+            hover_rect = pygame.Rect(base_x, y, btn_w, cfg.btn_h)
             hovered = hover_rect.collidepoint(mouse_pos)
+
             if hovered:
                 btn_offsets[i] += (cfg.target_offset - btn_offsets[i]) * cfg.anim_speed
             else:
