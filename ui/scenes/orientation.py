@@ -69,7 +69,7 @@ class OrientationScene(BaseScene):
                 if not self._director.get_host():
                     self._director.change_scene("loading")
                 else:
-                    self._director.change_scene("lobby")
+                    self._director.change_scene("network")
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen)

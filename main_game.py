@@ -14,7 +14,6 @@ from ui.scenes.settings import SettingsScene
 from ui.scenes.game import GameScene
 from ui.scenes.themes import ThemeScene
 from ui.scenes.network import NetworkScene
-from ui.scenes.lobby import LobbyScene
 from ui.variable_ui import UIConfig
 from ui.utils import Utils
 
@@ -33,8 +32,7 @@ class Director:
         "settings": SettingsScene,
         "game": GameScene,
         "themes": ThemeScene,
-        "network": NetworkScene,
-        "lobby": LobbyScene
+        "network": NetworkScene
     }
 
     def __init__(self):
