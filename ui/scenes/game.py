@@ -27,7 +27,11 @@ class GameScene(BaseScene):
         self.__n_boards = cfg.get("boards") or 4
         self.__rotations = cfg.get("rotations", [0, 0, 0, 0])
 
-        self.__player_names = [f"PLAYER {i + 1}" for i in range(self.__n_players)]
+        self.__network = self._director.game_config.get("network", False)
+
+        self.__client = self._director.game_config.get("client")
+
+        self.__player_names = cfg.get("player_list", [f"PLAYER {i + 1}" for i in range(self.__n_players)])
         # Zone cliquable du bouton QUIT
         self.__quit_rect = pygame.Rect(10, 8, 80, 34)
         self.__set_rect = pygame.Rect(104, 8, 60, 34)
@@ -224,47 +228,111 @@ class GameScene(BaseScene):
         Chaque phase a sa propre logique d'interaction avec la grille ou les disques.
         (Penser à faire le lien avec les placement pour que la doc soit plus sympa)
         """
-        tile = self.get_click_tile(mouse_pos)
-        gm = self.__gameManager
+        if self.__network and self.__client:
 
-        if gm.get_phase() == "PLACEMENT":
-            # Tente de poser un pion sélectionne la tuile visuel
-            if tile:
-                if not gm.place_pawn(tile):
-                    gm.set_selected_tile(tile)
-                else:
-                    gm.set_selected_tile(None)
+            if self.__client.get_player_index() != self.__gameManager.get_current_player().get_id():
+                return
 
-        elif gm.get_phase() == "WAIT_DISK":
-            # Le joueur doit choisir un disque face cachée dans son stock
-            disk = self.handle_disk_click(mouse_pos)
-            if disk and disk.is_hidden():
-                disks = gm.get_current_player().get_disk_list()
-                index = next((i for i, d in enumerate(disks) if d == disk), None)
-                gm.pick_disk(index)
+            tile = self.get_click_tile(mouse_pos)
+            gm = self.__gameManager
 
-        elif gm.get_phase() == "SELECT_PAWN":
-            # Le joueur clique sur une de ses tuiles occupées pour choisir le pion à bouger
-            if tile and tile.is_occupied():
-                selected = gm.select_pawn(tile.get_pawn())
-                gm.set_selected_tile(tile if selected else None)
+            if gm.get_phase() == "PLACEMENT":
+                if tile:
+                    self.__client.send_action("place", {
+                        "q": tile.get_qrs()[0],
+                        "r": tile.get_qrs()[1],
+                        "s": tile.get_qrs()[2]
+                    })
 
-        elif gm.get_phase() == "MOVE":
-            if tile and tile.is_occupied():
-                pawn = tile.get_pawn()
-                # Clic sur un pion du joueur courant : reselection (annule le choix précédent)
-                if pawn.get_player() == gm.get_current_player().get_id():
-                    gm.reset_to_select()
-                    gm.set_selected_tile(None)
-                    if gm.select_pawn(pawn):
-                        gm.set_selected_tile(tile)
+            elif gm.get_phase() == "WAIT_DISK":
+                disk = self.handle_disk_click(mouse_pos)
+                if disk and disk.is_hidden():
+                    disks = gm.get_current_player().get_disk_list()
+                    index = next((i for i, d in enumerate(disks) if d == disk), None)
+                    if index is not None:
+                        self.__client.send_action("disk", {"index": index})
+
+            elif gm.get_phase() == "SELECT_PAWN":
+                if tile and tile.is_occupied():
+                    self.__client.send_action("select_pawn", {
+                        "q": tile.get_qrs()[0],
+                        "r": tile.get_qrs()[1],
+                        "s": tile.get_qrs()[2]
+                    })
+
+            elif gm.get_phase() == "MOVE":
+                if tile and tile.is_occupied():
+                    pawn = tile.get_pawn()
+
+                    if pawn.get_player() == gm.get_current_player().get_id():
+                        self.__client.send_action("select_pawn", {
+                            "q": tile.get_qrs()[0],
+                            "r": tile.get_qrs()[1],
+                            "s": tile.get_qrs()[2]
+                        })
                     return
-            # Clic sur une case de destination
-            if tile:
-                if gm.move_pawn(tile):
-                    if not gm.check_special_case(tile):
+                if tile:
+                    self.__client.send_action("move", {
+                        "q": tile.get_qrs()[0],
+                        "r": tile.get_qrs()[1],
+                        "s": tile.get_qrs()[2]
+                    })
+
+        else:
+
+            tile = self.get_click_tile(mouse_pos)
+            gm = self.__gameManager
+
+            if gm.get_phase() == "PLACEMENT":
+
+                if tile:
+                    if not gm.place_pawn(tile):
+                        gm.set_selected_tile(tile)
+                    else:
                         gm.set_selected_tile(None)
-                        gm.end_turn()
+
+            elif gm.get_phase() == "WAIT_DISK":
+
+                disk = self.handle_disk_click(mouse_pos)
+
+                if disk and disk.is_hidden():
+                    disks = gm.get_current_player().get_disk_list()
+
+                    index = next((i for i, d in enumerate(disks) if d == disk), None)
+
+                    gm.pick_disk(index)
+
+            elif gm.get_phase() == "SELECT_PAWN":
+
+                if tile and tile.is_occupied():
+                    selected = gm.select_pawn(tile.get_pawn())
+
+                    gm.set_selected_tile(tile if selected else None)
+
+            elif gm.get_phase() == "MOVE":
+
+                if tile and tile.is_occupied():
+
+                    pawn = tile.get_pawn()
+
+                    if pawn.get_player() == gm.get_current_player().get_id():
+
+                        gm.reset_to_select()
+                        gm.set_selected_tile(None)
+
+                        if gm.select_pawn(pawn):
+                            gm.set_selected_tile(tile)
+
+                        return
+
+                if tile:
+
+                    if gm.move_pawn(tile):
+
+                        if not gm.check_special_case(tile):
+                            gm.set_selected_tile(None)
+
+                            gm.end_turn()
 
     def handle_disk_click(self, mouse_pos):
         """
@@ -312,7 +380,10 @@ class GameScene(BaseScene):
                 self._director.change_scene("settings")
                 return
             if self.__pass_turn_rect.collidepoint(event.pos):
-                self.__gameManager.pass_turn()
+                if self.__network and self.__client:
+                    self.__client.send_action("pass_turn")
+                else:
+                    self.__gameManager.pass_turn()
                 return
 
             self.process_phase(event.pos)
@@ -336,6 +407,13 @@ class GameScene(BaseScene):
             self.__blink_visible = not self.__blink_visible
 
         gm = self.__gameManager
+
+        if self.__network and self.__client:
+            state = self.__client.get_game_state()
+            if state:
+                self._apply_game_state(state)
+                self.__client.set_game_state(None)
+
         if gm.get_phase() == "GAME_OVER":
             # Stocke les données finales dans la config du director pour la scène de victoire
             cfg = self._director.game_config
@@ -353,6 +431,103 @@ class GameScene(BaseScene):
                 self.__last_grid_rect = None # Force le recalcul du layout au prochain draw
                 if gm.get_phase() != "GAME_OVER":
                     gm.set_phase("WAIT_DISK") # Le joueur doit piocher un disque sur le nouveau plateau
+
+    def _apply_game_state(self, state):
+        gm = self.__gameManager
+
+        self.__all_tiles = gm.get_all_tiles_flat()
+        self.__last_grid_rect = None
+
+        gm.set_phase(state["phase"])
+        gm.set_current_player_index(state["current_player"])
+        gm.set_disk_value(state.get("disk_value"))
+
+        server_level = state.get("level")
+        max_level = self.__gameManager.get_n_boards() + 1
+
+        if server_level and server_level != gm.get_current_level() and server_level < max_level:
+            gm.reload_grid_for_level(server_level)
+            self.__all_tiles = gm.get_all_tiles_flat()
+            self.__last_grid_rect = None
+
+        for tile_data in state["tiles"]:
+            tile = gm.find_tile_by_coords(tile_data["q"], tile_data["r"], tile_data["s"])
+            if tile is None:
+                continue
+
+            tile.remove_pawn()
+
+            if tile_data["hole"]:
+                tile.set_hole()
+            else:
+                tile.remove_hole()
+
+            if tile_data["special"]:
+                tile.set_special()
+            else:
+                tile.remove_special()
+
+            if tile_data["pawn"] is not None:
+                from gameLogic.pawn import Pawn
+                pawn = Pawn(tile_data["pawn"], tile)
+                tile.set_pawn(pawn)
+                player = gm.get_players()[tile_data["pawn"]]
+                if pawn not in player.get_pawn_list():
+                    player.set_pawn(pawn)
+
+
+        players_disks = state.get("players_disks", [])
+
+        for i, player in enumerate(gm.get_players()):
+            if i >= len(players_disks):
+                continue
+
+            disk_list = player.get_disk_list()
+            server_disks = players_disks[i]
+
+            if not disk_list:
+                from gameLogic.disk import Disk
+                for disk_data in server_disks:
+                    disk = Disk(disk_data["value"])
+                    if not disk_data["hidden"]:
+                        disk.reveal()
+                    player.set_disk(disk)
+            else:
+                for j, disk_data in enumerate(server_disks):
+                    if j >= len(disk_list):
+                        continue
+                    disk = disk_list[j]
+                    if disk_data["hidden"]:
+                        disk.hide()
+                    else:
+                        disk.reveal()
+
+        selected = state.get("selected_pawn")
+        if selected:
+            tile = gm.find_tile_by_coords(selected["q"], selected["r"], selected["s"])
+            if tile and tile.is_occupied():
+                gm.set_selected_pawn(tile.get_pawn())
+                gm.set_selected_tile(tile)
+        else:
+            gm.set_selected_pawn(None)
+            gm.set_selected_tile(None)
+
+        players_pawns = state.get("players_pawns", [])
+        players_eliminated = state.get("players_eliminated", [])
+
+        for i, player in enumerate(gm.get_players()):
+            if i < len(players_eliminated) and players_eliminated[i]:
+                player._Player__dead = True
+
+            player._Player__pawn_list = []
+
+        for tile in self.__all_tiles:
+            if tile.is_occupied():
+                pawn = tile.get_pawn()
+                player = gm.get_players()[pawn.get_player()]
+                if pawn not in player.get_pawn_list():
+                    player._Player__pawn_list.append(pawn)
+
 
     # Dessin principal
     def draw(self, screen):
@@ -451,11 +626,12 @@ class GameScene(BaseScene):
 
         # Indicateurs de déplacement possible (cercle jaune = case spéciale, gris = normal)
         if self.__gameManager.get_phase() == "MOVE":
-            for tile in self.__gameManager.get_list_possible_move():
-                q, r, _ = tile.get_qrs()
-                color = "yellow" if tile.get_special() else "grey"
-                pos = self.px(q, r)
-                pygame.draw.circle(screen, color,(int(pos[0]), int(pos[1])), self.__hex_size // 3)
+            if self.__gameManager.get_selected_pawn() is not None:
+                for tile in self.__gameManager.get_list_possible_move():
+                    q, r, _ = tile.get_qrs()
+                    color = "yellow" if tile.get_special() else "grey"
+                    pos = self.px(q, r)
+                    pygame.draw.circle(screen, color,(int(pos[0]), int(pos[1])), self.__hex_size // 3)
 
         screen.set_clip(None)
 
@@ -593,7 +769,7 @@ class GameScene(BaseScene):
         mouse_pos = pygame.mouse.get_pos()
         self.__disk_rects = []
 
-        if not disks:
+        if disks is None:
             return
 
         if active_val is not None and phase in ("SELECT_PAWN", "MOVE", "END_TURN"):
@@ -620,10 +796,10 @@ class GameScene(BaseScene):
                 col, row = i % per_row, i // per_row
                 dx = sx + col*(disk_size+padding)
                 dy = sy + row*(disk_size+padding)
-                rect = pygame.Rect(dx, dy, disk_size, disk_size)
-                self.__disk_rects.append((rect, i))
+                disk_rect = pygame.Rect(dx, dy, disk_size, disk_size)
+                self.__disk_rects.append((disk_rect, i))
 
-                hovered = rect.collidepoint(mouse_pos)
+                hovered = disk_rect.collidepoint(mouse_pos)
                 clickable = phase == "WAIT_DISK" and disk.is_hidden()
 
                 if hovered:

@@ -172,6 +172,18 @@ class GameManager:
             self.__winner = alive_players[0]
             self.__game_over = True
 
+    def reload_grid_for_level(self, level):
+        if level is None:
+            return
+        max_level = self.__n_boards + 1
+        if level >= max_level:
+            return
+        self.__hexGrid.set_level(level)
+        self.__hexGrid.initialisationComplete()
+        self.__board = self.__hexGrid.get_board()
+        self.__rules = ActionRules(self.__board, self.__n_players)
+
+
 #---------------------------------------------------util function-------------------------------------------------------#
 
     def rotate_coords(self, q, r, steps):
@@ -292,6 +304,9 @@ class GameManager:
     def get_board(self):
         return self.__board
 
+    def get_n_boards(self):
+        return self.__n_boards
+
     def get_phase(self):
         return self.__phase
 
@@ -304,6 +319,9 @@ class GameManager:
     def get_disk_value(self):
         return self.__disk_value
 
+    def set_disk_value(self, value):
+        self.__disk_value = value
+
     def get_selected_pawn(self):
         return self.__selected_pawn
 
@@ -312,6 +330,9 @@ class GameManager:
 
     def get_players(self):
         return self.__players
+
+    def set_current_player_index(self, index):
+        self.__current_player_index = index
 
     def is_game_over(self):
         return self.__game_over

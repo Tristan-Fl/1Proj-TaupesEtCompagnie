@@ -56,7 +56,8 @@ class Director:
 
         # Network
         self.__host = False
-        self.__code = 12345
+        self.__code = None
+        self.__network_client = None
 
     def get_screen(self):
         return self.__screen
@@ -75,6 +76,12 @@ class Director:
 
     def set_code(self, code):
         self.__code = code
+
+    def get_network_client(self):
+        return self.__network_client
+
+    def set_network_client(self, network_client):
+        self.__network_client = network_client
 
     def set_running_f(self):
         self.__running = False

@@ -1,7 +1,6 @@
 import pygame
 from ui.scenes.base_scene import BaseScene
 
-
 class VersionsScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)

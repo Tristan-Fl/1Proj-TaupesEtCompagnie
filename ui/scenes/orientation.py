@@ -2,11 +2,13 @@ import random
 import os
 import pygame
 from ui.scenes.base_scene import BaseScene
-
+from ui.scenes.network import NetworkScene
 
 class OrientationScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
+
+        self.__network = NetworkScene(director)
 
         self.__font_val = pygame.font.Font(None, 36)
         self.__font_label = pygame.font.Font(None, 30)
@@ -64,7 +66,7 @@ class OrientationScene(BaseScene):
                 self.__rotations = [random.randint(0, 5) for _ in range(self.__n_boards)]
             if self.__play_rect.collidepoint(event.pos):
                 self._director.game_config["rotations"] = self.__rotations.copy()
-                if self._director.get_host:
+                if not self._director.get_host():
                     self._director.change_scene("loading")
                 else:
                     self._director.change_scene("lobby")
