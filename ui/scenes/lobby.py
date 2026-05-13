@@ -62,7 +62,10 @@ class LobbyScene(BaseScene):
             last_octet = code[:-5]
             port = int(code[-5:])
 
-            local_ip = socket.gethostbyname(socket.gethostname())
+            s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            s.connect(("8.8.8.8", 80))
+            local_ip = s.getsockname()[0]
+            s.close()
             base = ".".join(local_ip.split(".")[:3])
             ip = f"{base}.{last_octet}"
 
