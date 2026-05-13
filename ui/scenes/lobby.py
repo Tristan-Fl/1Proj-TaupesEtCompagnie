@@ -66,15 +66,19 @@ class LobbyScene(BaseScene):
             s.connect(("8.8.8.8", 80))
             local_ip = s.getsockname()[0]
             s.close()
+
             base = ".".join(local_ip.split(".")[:3])
             ip = f"{base}.{last_octet}"
+
+            print(f"[JOIN] IP reconstituée : {ip}:{port}")  # ← regarder ça
 
             client = LobbyClient(ip, port, "PLAYER")
             client.connect()
             self._director.set_network_client(client)
 
         except Exception as e:
-            pass
+            self.__error_msg = f"Erreur : {e}"
+            print(f"[JOIN ERROR] {e}")
 
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN:
