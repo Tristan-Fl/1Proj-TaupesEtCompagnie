@@ -54,17 +54,22 @@ class OrientationScene(BaseScene):
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if self._back_rect.collidepoint(event.pos):
+                self._director.audio.play_sfx("click")
                 self._director.change_scene("players")
                 return
             for i, rect in enumerate(self.__btn_left_rects):
                 if rect.collidepoint(event.pos):
+                    self._director.audio.play_sfx("click")
                     self.__rotations[i] = (self.__rotations[i] - 1) % 6
             for i, rect in enumerate(self.__btn_right_rects):
                 if rect.collidepoint(event.pos):
+                    self._director.audio.play_sfx("click")
                     self.__rotations[i] = (self.__rotations[i] + 1) % 6
             if self.__random_rect.collidepoint(event.pos):
+                self._director.audio.play_sfx("click")
                 self.__rotations = [random.randint(0, 5) for _ in range(self.__n_boards)]
             if self.__play_rect.collidepoint(event.pos):
+                self._director.audio.play_sfx("click")
                 self._director.game_config["rotations"] = self.__rotations.copy()
                 if not self._director.get_host():
                     self._director.change_scene("loading")
@@ -128,5 +133,5 @@ class OrientationScene(BaseScene):
 
             if right_rect.collidepoint(mouse):
                 pygame.draw.rect(screen, (255, 255, 255), right_rect, 2, border_radius=6)
-            arrow = self._ui_config.font_btn.render("<", True, (240, 255, 255))
-            screen.blit(arrow, arrow.get_rect(center=left_rect.center))
+            arrow = self._ui_config.font_btn.render(">", True, (240, 255, 255))
+            screen.blit(arrow, arrow.get_rect(center=right_rect.center))

@@ -13,6 +13,7 @@ class VersionsScene(BaseScene):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             for label, rect in zip(self.__btn_labels, self.__btn_rects):
                 if rect.collidepoint(event.pos):
+                    self._director.audio.play_sfx("click")
                     self._director.game_config["version"] = label.lower()
                     if label == "LOCAL":
                         self._director.change_scene("mode")
@@ -23,6 +24,7 @@ class VersionsScene(BaseScene):
                     elif label == "AI":
                         pass
             if self._back_rect.collidepoint(event.pos):
+                self._director.audio.play_sfx("click")
                 self._director.set_host(False)
                 self._director.change_scene("main")
 

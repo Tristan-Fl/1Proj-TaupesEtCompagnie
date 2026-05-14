@@ -1,6 +1,7 @@
 import sys
 import pygame
 
+from ui.audio_manager import AudioManager
 from ui.scenes.welcome import WelcomeScene
 from ui.scenes.main_menu import MainMenuScene
 from ui.scenes.mode import ModeMenuScene
@@ -36,13 +37,16 @@ class Director:
     }
 
     def __init__(self):
+        pygame.mixer.pre_init(44100, -16, 2, 512)
         pygame.init()
+
         self.__screen = pygame.display.set_mode((1200, 700))
         pygame.display.set_caption("Taupes et Compagnies")
 
         # ---- instances partagées (une seule fois pour tout le programme)
         self.ui_config = UIConfig()
         self.utils = Utils(self)
+        self.audio = AudioManager(self)
 
         self.__clock = pygame.time.Clock()
         self.__scene = None
@@ -104,6 +108,13 @@ class Director:
         self.__scene = scene_class(self)
         zoom_attr = f"{scene_name}_zoom"
         self.__target_zoom = getattr(self.ui_config, zoom_attr, 1.0)
+
+        if scene_name == "victory":
+            self.audio.play_music("ui/assets/audio/music/victory.mp3", loops=0)
+        else:
+            current_theme = self.ui_config.current_theme
+            music_path = self.ui_config.get_theme_music(current_theme)
+            self.audio.play_music(music_path)
 
     def loop(self):
         while self.__running:

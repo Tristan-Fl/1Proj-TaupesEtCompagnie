@@ -10,6 +10,7 @@ class WelcomeScene(BaseScene):
 
     def handle_event(self, event):
         if event.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
+            self._director.audio.play_sfx("click")
             self._director.change_scene("main")
 
     def update(self):

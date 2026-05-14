@@ -15,9 +15,11 @@ class PlayersScene(BaseScene):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             for i, (label, rect) in enumerate(zip(self.__btn_labels, self.__btn_rects)):
                 if rect.collidepoint(event.pos):
+                    self._director.audio.play_sfx("click")
                     self._director.game_config["players"] = self.__player_choices[i]
                     self._director.change_scene("orientation")
             if self._back_rect.collidepoint(event.pos):
+                self._director.audio.play_sfx("click")
                 if self._director.game_config.get("mode") == "classic":
                     self._director.change_scene("mode")
                 else:

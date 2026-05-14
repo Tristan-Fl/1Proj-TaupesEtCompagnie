@@ -368,18 +368,23 @@ class GameScene(BaseScene):
             # Si le popup de confirmation est ouverte, on intercepte tous les clics
             if self.__show_quit_confirm:
                 if self.__confirm_yes_rect.collidepoint(event.pos):
+                    self._director.audio.play_sfx("click")
                     self._director.change_scene("main")
                 elif self.__confirm_no_rect.collidepoint(event.pos):
+                    self._director.audio.play_sfx("click")
                     self.__show_quit_confirm = False
                 return
 
             if self._back_rect.collidepoint(event.pos):
+                self._director.audio.play_sfx("click")
                 self.__show_quit_confirm = True
                 return
             if self.__set_rect.collidepoint(event.pos):
+                self._director.audio.play_sfx("click")
                 self._director.change_scene("settings")
                 return
             if self.__pass_turn_rect.collidepoint(event.pos):
+                self._director.audio.play_sfx("click")
                 if self.__network and self.__client:
                     self.__client.send_action("pass_turn")
                 else:

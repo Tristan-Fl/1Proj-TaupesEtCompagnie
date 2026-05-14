@@ -14,11 +14,18 @@ class ThemeScene(BaseScene):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             for name, rect in zip(self.__theme_names, self.__btn_rects):
                 if rect.collidepoint(event.pos):
+                    self._director.audio.play_sfx("click")
                     self._director.game_config["theme"] = name
                     # Reconstruire les paths + recharger les sprites
                     self._ui_config.apply_theme(name)
                     self._utils.reload_assets()
+
+                    #joue la musique liée au theme
+                    self._director.audio.play_music(
+                        self._ui_config.get_theme_music(name)
+                    )
             if self._back_rect.collidepoint(event.pos):
+                self._director.audio.play_sfx("click")
                 self._director.change_scene("main")
 
     def draw(self, screen):

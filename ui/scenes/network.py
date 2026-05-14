@@ -36,9 +36,11 @@ class NetworkScene(BaseScene):
 
             if self.__mode == "menu":
                 if self.__name_rect.collidepoint(event.pos):
+                    self._director.audio.play_sfx("click")
                     self.__input_active = "name"
 
                 if self.__btn_host_rect.collidepoint(event.pos):
+                    self._director.audio.play_sfx("click")
                     name = self.__input_name.strip()
                     if not name:
                         self.__error_msg = "Enter a username first"
@@ -50,6 +52,7 @@ class NetworkScene(BaseScene):
                     self._director.change_scene("mode")
 
                 if self.__btn_join_rect.collidepoint(event.pos):
+                    self._director.audio.play_sfx("click")
                     if self.__input_name.strip():
                         self.__input_active = "code"
                         self.__error_msg = None
@@ -58,6 +61,7 @@ class NetworkScene(BaseScene):
 
             elif self.__mode == "lobby":
                 if self.__play_rect.collidepoint(event.pos):
+                    self._director.audio.play_sfx("click")
                     if self.__client and self.__client.can_play():
                         cfg = self._director.game_config
                         self.__client.start_game({
@@ -69,6 +73,7 @@ class NetworkScene(BaseScene):
                         self.__error_msg = "not enough players"
 
             if self._back_rect.collidepoint(event.pos):
+                self._director.audio.play_sfx("click")
                 if self.__mode == "lobby":
                     if self.__server:
                         self.__server.stop()

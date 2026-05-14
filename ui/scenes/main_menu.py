@@ -16,14 +16,19 @@ class MainMenuScene(BaseScene):
             for i, rect in enumerate(self.__btn_rects):
                 if rect.collidepoint(mouse_pos):
                     if i == 0:
+                        self._director.audio.play_sfx("click")
                         self._director.change_scene("version")
                     elif i == 1:
+                        self._director.audio.play_sfx("click")
                         self._director.change_scene("themes")
                     elif i == 2:
+                        self._director.audio.play_sfx("click")
                         self._director.change_scene("settings")
                     elif i == 3:
+                        self._director.audio.play_sfx("click")
                         print("credits")  # TODO
             if self._back_rect.collidepoint(mouse_pos):
+                self._director.audio.play_sfx("click")
                 self._director.set_running_f()
 
     def draw(self, screen):

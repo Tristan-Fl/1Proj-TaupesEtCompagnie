@@ -69,6 +69,9 @@ class UIConfig:
         self.game_disk_active = (255, 210, 80)
         self.game_edge_color = (255, 0, 0)
 
+        self.current_theme = "DEFAULT"
+        self.asset_files = self.get_asset_files(self.current_theme)
+
         # Couleurs des cases hexagonales
         self.COLORS = {
             'normal': (30, 30, 30),
@@ -128,7 +131,15 @@ class UIConfig:
             'custom': f'{base}/boards/custom.png',
         }
 
+    def get_theme_music(self, theme: str) -> str:
+        music_files = {
+            "DEFAULT": "ui/assets/audio/music/classic.mp3",
+            "AGENTS": "ui/assets/audio/music/agents.mp3",
+        }
+        return music_files.get(theme, "ui/assets/audio/music/classic.mp3")
+
     def apply_theme(self, theme: str):
+        self.current_theme = theme
         self.asset_files = self.get_asset_files(theme)
         if theme == "AGENTS":
             self.game_bg = (10, 15, 25)

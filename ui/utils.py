@@ -11,6 +11,10 @@ class Utils:
         self.__PROJECT_DIR = os.path.dirname(self.__BASE_DIR) #/1Proj-TaupesEtCompagnie
         self.__is_fullscreen = getattr(self.__director, 'fullscreen', False)
 
+        # états séparés pour le hover
+        self.__hovered_menu_buttons = set()
+        self.__back_hovered = False
+
     def get_path(self, filename):
         return os.path.join(self.__PROJECT_DIR, filename)
 
@@ -65,11 +69,12 @@ class Utils:
         btn_rects = []
         mouse_pos = pygame.mouse.get_pos()
 
+        current_hovered = set()
+
         for i, label in enumerate(btn_labels):
             base_x = cfg.margin_left
             y = start_y + i * (cfg.btn_h + cfg.spacing)
 
-            # label et couleur réels (FULLSCREEN ON/OFF)
             if label == "FULLSCREEN":
                 fs_state = "ON" if self.__is_fullscreen else "OFF"
                 display_label = f"FULLSCREEN : {fs_state}"
@@ -81,27 +86,29 @@ class Utils:
             text_surf = font_btn.render(display_label, True, text_color)
             btn_w = max(cfg.btn_w, text_surf.get_width() + 40)
 
-            # animation survol
             hover_rect = pygame.Rect(base_x, y, btn_w, cfg.btn_h)
             hovered = hover_rect.collidepoint(mouse_pos)
 
+            hover_key = ("btn", i, label)
             if hovered:
+                current_hovered.add(hover_key)
+                if hover_key not in self.__hovered_menu_buttons:
+                    self.__director.audio.play_sfx("hover")
                 btn_offsets[i] += (cfg.target_offset - btn_offsets[i]) * cfg.anim_speed
             else:
                 btn_offsets[i] += (0 - btn_offsets[i]) * cfg.anim_speed
 
             x = base_x + btn_offsets[i]
             rect = pygame.Rect(x, y, cfg.btn_w, cfg.btn_h)
-            # rect de collision fixe (sans offset)
             btn_rects.append(pygame.Rect(base_x, y, cfg.btn_w, cfg.btn_h))
 
-            # dessin texte avec le bon label / couleur
             text_surf = font_btn.render(display_label, True, text_color)
             screen.blit(text_surf, text_surf.get_rect(midleft=(x + 20, rect.centery)))
 
             if hovered:
                 pygame.draw.rect(screen, (255, 255, 255), rect, 2, border_radius=10)
 
+        self.__hovered_menu_buttons = current_hovered
         return mouse_pos, btn_rects
 
     def display_btn_back(self, screen, exit_offset, exit_surf):
@@ -112,6 +119,12 @@ class Utils:
 
         hovered = pygame.Rect(cfg.margin_left + exit_offset, exit_y,
                               cfg.btn_w, cfg.btn_h).collidepoint(mouse_pos)
+
+        if hovered and not self.__back_hovered:
+            self.__director.audio.play_sfx("hover")
+
+        self.__back_hovered = hovered
+
         if hovered:
             exit_offset += (cfg.target_offset - exit_offset) * cfg.anim_speed
         else:

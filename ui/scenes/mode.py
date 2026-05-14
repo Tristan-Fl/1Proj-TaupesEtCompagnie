@@ -16,10 +16,13 @@ class ModeMenuScene(BaseScene):
                 if rect.collidepoint(event.pos):
                     if label == "CLASSIC":
                         self._director.game_config = {"mode": "classic"}
+                        self._director.audio.play_sfx("click")
                         self._director.change_scene("players")
                     elif label == "CUSTOM":
+                        self._director.audio.play_sfx("click")
                         self._director.change_scene("custom")
             if self._back_rect.collidepoint(event.pos):
+                self._director.audio.play_sfx("click")
                 if not self._director.get_host():
                     self._director.change_scene("version")
                 else:
