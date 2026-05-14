@@ -42,12 +42,18 @@ class Tile:
     def get_hole(self):
         return self.__hole
 
+    def remove_hole(self):
+        self.__hole = False
+
     # special
     def set_special(self):
         self.__special = True
 
     def get_special(self):
         return self.__special
+
+    def remove_special(self):
+        self.__special = False
 
     # restricted case
     def set_restricted(self):

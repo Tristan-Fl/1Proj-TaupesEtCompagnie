@@ -2,12 +2,14 @@ import random
 import os
 import pygame
 from ui.scenes.base_scene import BaseScene
-
+from ui.scenes.network import NetworkScene
 
 class OrientationScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
-        self._ZOOM_TARGET = self._ui_config.orientation_zoom
+
+        self.__network = NetworkScene(director)
+
         self.__font_val = pygame.font.Font(None, 36)
         self.__font_label = pygame.font.Font(None, 30)
 
@@ -52,7 +54,7 @@ class OrientationScene(BaseScene):
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if self._back_rect.collidepoint(event.pos):
-                self._director.change_scene("version")
+                self._director.change_scene("players")
                 return
             for i, rect in enumerate(self.__btn_left_rects):
                 if rect.collidepoint(event.pos):
@@ -64,19 +66,22 @@ class OrientationScene(BaseScene):
                 self.__rotations = [random.randint(0, 5) for _ in range(self.__n_boards)]
             if self.__play_rect.collidepoint(event.pos):
                 self._director.game_config["rotations"] = self.__rotations.copy()
-                self._director.change_scene("loading")
+                if not self._director.get_host():
+                    self._director.change_scene("loading")
+                else:
+                    self._director.change_scene("network")
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen)
         cfg = self._ui_config
-        cfg.w, cfg.h = screen.get_size()
+        w, h = screen.get_size()
         mouse = pygame.mouse.get_pos()
         arrow_w = 44
 
         self._utils.display_title(screen, "ORIENTATION")
 
         # Boutons PLAY et RANDOMIZE
-        _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._font_btn)
+        _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn)
 
         # Récupère les rects PLAY et RANDOMIZE depuis btn_rects
         if len(self.__btn_rects) >= 2:
@@ -84,15 +89,14 @@ class OrientationScene(BaseScene):
             self.__random_rect = self.__btn_rects[1]
 
         # Bouton BACK
-        back_surf = self._font_btn.render("BACK", True, (240, 255, 255))
-        self._back_rect, _ = self._utils.display_btn_back(screen, self._back_offset, back_surf)
+        self.draw_back_btn(screen)
 
         # Zone des plateaux : commence sous les boutons
-        start_y = int(cfg.h * cfg.spaceTilte)
+        start_y = int(h * cfg.spaceTilte)
         buttons_h = len(self.__btn_labels) * (cfg.btn_h + cfg.spacing)
         boards_top = start_y + buttons_h + cfg.spacing * 2
-        back_y = cfg.h - cfg.btn_h - 30
-        available_w = cfg.w - cfg.margin_left - 20
+        back_y = h - cfg.btn_h - 30
+        available_w = w - cfg.margin_left - 20
         cell_w = available_w // self.__n_boards
         available_h = back_y - boards_top - cfg.spacing
         hex_size = max(min(cell_w // 2 - arrow_w - 16, available_h // 2 - 40), 10)
@@ -119,8 +123,10 @@ class OrientationScene(BaseScene):
 
             if left_rect.collidepoint(mouse):
                 pygame.draw.rect(screen, (255, 255, 255), left_rect, 2, border_radius=6)
-            screen.blit(self._font_btn.render("<", True, (240, 255, 255)), self._font_btn.render("<", True, (240, 255, 255)).get_rect(center=left_rect.center))
+            arrow = self._ui_config.font_btn.render("<", True, (240, 255, 255))
+            screen.blit(arrow, arrow.get_rect(center=left_rect.center))
 
             if right_rect.collidepoint(mouse):
                 pygame.draw.rect(screen, (255, 255, 255), right_rect, 2, border_radius=6)
-            screen.blit(self._font_btn.render(">", True, (240, 255, 255)), self._font_btn.render(">", True, (240, 255, 255)).get_rect(center=right_rect.center))
+            arrow = self._ui_config.font_btn.render("<", True, (240, 255, 255))
+            screen.blit(arrow, arrow.get_rect(center=left_rect.center))

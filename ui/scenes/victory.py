@@ -6,7 +6,6 @@ from ui.hex_render import HexRenderer
 class VictoryScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
-        self._ZOOM_TARGET = self._ui_config.victory_zoom
         self.__font_sub = pygame.font.Font(None, 52)
 
         # Données du gagnant
@@ -64,9 +63,8 @@ class VictoryScene(BaseScene):
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen)
-        w, h = screen.get_size()
         cfg = self._ui_config
-        cfg.w, cfg.h = w, h
+        w, h = screen.get_size()
 
         # Titre coloré avec la couleur du gagnant
         self._utils.display_title(screen, "VICTORY", color=self.__winner_color)
@@ -83,5 +81,4 @@ class VictoryScene(BaseScene):
         self.draw_final_board(screen, board_rect)
 
         # Bouton MAIN MENU
-        menu_surf = self._font_btn.render("MAIN MENU", True, (240, 255, 255))
-        self._back_rect, _ = self._utils.display_btn_back(screen, self._back_offset, menu_surf)
+        self.draw_back_btn(screen, "MAIN MENU")

@@ -7,7 +7,6 @@ from ui.scenes.base_scene import BaseScene
 class LoadingScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
-        self._ZOOM_TARGET = self._ui_config.loading_zoom
         self.__font = pygame.font.Font(None, 42)
 
         self.__timer = 0
@@ -41,6 +40,7 @@ class LoadingScene(BaseScene):
                 self.__phase = "launch"
 
         elif self.__phase == "launch":
+            self._director.set_start(True)
             self._director.change_scene("game")
 
     def draw(self, screen):

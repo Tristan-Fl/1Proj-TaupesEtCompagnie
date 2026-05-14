@@ -5,16 +5,15 @@ class BaseScene:
     def __init__(self, director):
         self._director  = director
         self._ui_config = director.ui_config
-        self._utils     = director.utils
-        self._font_btn  = pygame.font.Font(None, 42)
-        self._ZOOM_TARGET = 1.0
+        self._utils = director.utils
 
         # Bouton BACK/EXIT
         self._back_offset = 0.0
         self._back_rect   = pygame.Rect(0, 0, 0, 0)
 
-    def get_zoom_target(self):
-        return self._ZOOM_TARGET
+    def draw_back_btn(self, screen, label="BACK"):
+        surf = self._ui_config.font_btn.render(label, True, (240, 255, 255))
+        self._back_rect, _, self._back_offset = self._utils.display_btn_back(screen, self._back_offset, surf)
 
     def handle_event(self, event):
         pass

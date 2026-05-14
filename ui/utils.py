@@ -16,11 +16,11 @@ class Utils:
 
     def display_title(self, screen, text, color=None):
         cfg = self.__director.ui_config
-        cfg.w, cfg.h = screen.get_size()
+        w, h = screen.get_size()
         if color is None:
             color = (240, 255, 255)
         title_surf = cfg.font_title.render(text, True, color)
-        screen.blit(title_surf, (cfg.margin_left, int(cfg.h * 0.08)))
+        screen.blit(title_surf, (cfg.margin_left, int(h * 0.08)))
 
     def load_background(self, screen):
         if self.__bg_original is None:
@@ -60,8 +60,8 @@ class Utils:
 
     def display_btn(self, screen, btn_labels, btn_offsets, font_btn):
         cfg = self.__director.ui_config
-        cfg.w, cfg.h = screen.get_size()
-        start_y = int(cfg.h * cfg.spaceTilte)
+        w, h = screen.get_size()
+        start_y = int(h * cfg.spaceTilte)
         btn_rects = []
         mouse_pos = pygame.mouse.get_pos()
 
@@ -78,9 +78,13 @@ class Utils:
                 display_label = label
                 text_color = (240, 255, 255)
 
+            text_surf = font_btn.render(display_label, True, text_color)
+            btn_w = max(cfg.btn_w, text_surf.get_width() + 40)
+
             # animation survol
-            hover_rect = pygame.Rect(base_x + btn_offsets[i], y, cfg.btn_w, cfg.btn_h)
+            hover_rect = pygame.Rect(base_x, y, btn_w, cfg.btn_h)
             hovered = hover_rect.collidepoint(mouse_pos)
+
             if hovered:
                 btn_offsets[i] += (cfg.target_offset - btn_offsets[i]) * cfg.anim_speed
             else:
@@ -102,8 +106,8 @@ class Utils:
 
     def display_btn_back(self, screen, exit_offset, exit_surf):
         cfg = self.__director.ui_config
-        cfg.w, cfg.h = screen.get_size()
-        exit_y = cfg.h - cfg.btn_h - 30
+        w, h = screen.get_size()
+        exit_y = h - cfg.btn_h - 30
         mouse_pos = pygame.mouse.get_pos()
 
         hovered = pygame.Rect(cfg.margin_left + exit_offset, exit_y,
@@ -124,7 +128,7 @@ class Utils:
                              pygame.Rect(exit_x, exit_y, cfg.btn_w, cfg.btn_h),
                              2, border_radius=10)
 
-        return exit_rect, mouse_pos
+        return exit_rect, mouse_pos, exit_offset
 
     def toggle_fullscreen(self):
         self.__is_fullscreen = not self.__is_fullscreen
