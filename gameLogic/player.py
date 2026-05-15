@@ -1,6 +1,6 @@
 class Player:
-    def __init__(self, id):
-        self.__id = id
+    def __init__(self, idPlayer):
+        self.__id = idPlayer
         self.__pawn_list = []
         self.__disk_list = []
         self.__dead = False

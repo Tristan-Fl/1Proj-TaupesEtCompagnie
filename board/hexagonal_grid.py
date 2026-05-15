@@ -13,6 +13,7 @@ class HexGrid:
         self.__used_holes = []
         self.__game_mode = game_mode
 
+
     def initialisationComplete(self):
         self.load_level_config()
         self.get_grid_by_files()

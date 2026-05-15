@@ -11,7 +11,7 @@ class DiskManager:
         if self.__game_mode == "classic":
             values = [1, 2, 2, 3, 3, 4]
         elif self.__game_mode == "custom" :
-            values = [random.randint(0, 5) for i in range(6)]
+            values = [random.randint(0, 5) for _ in range(6)]
         random.shuffle(values)
         for value in values:
             player.set_disk(Disk(value))
