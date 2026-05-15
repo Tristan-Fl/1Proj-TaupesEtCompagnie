@@ -375,10 +375,11 @@ class GameScene(BaseScene):
                     self.__show_quit_confirm = False
                 return
 
-            if self._back_rect.collidepoint(event.pos):
+            if self.__quit_rect.collidepoint(event.pos):
                 self._director.audio.play_sfx("click")
                 self.__show_quit_confirm = True
                 return
+
             if self.__set_rect.collidepoint(event.pos):
                 self._director.audio.play_sfx("click")
                 self._director.change_scene("settings")
@@ -945,8 +946,8 @@ class GameScene(BaseScene):
         bw3, bh3 = 140, 48
 
         # Bouton YES (rouge)
-        pygame.draw.rect(screen, cfg.game_confirm_yes, self.__confirm_yes_rect, border_radius=8)
-        pygame.draw.rect(screen, cfg.game_confirm_no, self.__confirm_no_rect, border_radius=8)
+        self.__confirm_yes_rect = pygame.Rect(0, 0, bw3, bh3)
+        self.__confirm_yes_rect.center = (w // 2 - 85, box.top + 135)
 
         pygame.draw.rect(screen, (180,50,50), self.__confirm_yes_rect, border_radius=8)
         yes = self._ui_config.font_ui.render("YES", True, (255, 255, 255))

@@ -32,7 +32,7 @@ class LobbyServer:
             self.__server.listen()
             self.__running = True
             threading.Thread(target=self.accept_loop, daemon=True).start()
-        except OSError as e:
+        except OSError:
             raise
 
     def stop(self):
@@ -243,7 +243,7 @@ class LobbyServer:
     def send(self, conn, data):
         try:
             conn.send((json.dumps(data) + "\n").encode())
-        except Exception as e:
+        except Exception:
             pass
 
     def broadcast(self, data):

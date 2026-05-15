@@ -22,7 +22,7 @@ class NetworkScene(BaseScene):
         self.__client = None
         self.__code = None
 
-        self.__btn_labels = ["NAME :", "HOST", "CODE : "]
+        self.__btn_labels = ["NAME :", "CODE :", "HOST"]
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * 3
 
@@ -107,7 +107,7 @@ class NetworkScene(BaseScene):
                     self.start_join()
                 elif event.unicode.isdigit() and len(self.__input_code) < 10:
                     self.__input_code += event.unicode
-                self.__btn_labels[2] = f"CODE : {self.__input_code}"
+                self.__btn_labels[1] = f"CODE : {self.__input_code}"
 
     def update(self):
         if self._director.get_host() and self.__mode == "menu" and self.__client is None:
@@ -211,17 +211,69 @@ class NetworkScene(BaseScene):
         elif self.__mode == "lobby" and self.__client:
             players = self.__client.get_players()
             max_p = self.__client.get_max_players()
+            w, h = screen.get_size()
 
-            count = self._ui_config.font_ui.render(f"{len(players)} / {max_p}", True, (150, 150, 180))
-            screen.blit(count, count.get_rect(centerx=screen.get_width() // 2, top=240))
+            card_w = 280
+            card_h = 60
+            gap = 12
+            player_colors = [(220, 80, 80), (80, 130, 220), (80, 200, 120), (220, 200, 80)]
+
+            margin_x = 40
+            start_y = 200
+
+            count = self._ui_config.font_ui.render(f"Players  {len(players)} / {max_p}", True, (150, 150, 180))
+            screen.blit(count, (margin_x, start_y - 30))
 
             for i, name in enumerate(players):
-                lbl = self._ui_config.font_ui.render(f"- {name}", True, (200, 200, 255))
-                screen.blit(lbl, lbl.get_rect(centerx=screen.get_width() // 2, top=280 + i * 30))
+                cy = start_y + i * (card_h + gap)
+                box = pygame.Rect(margin_x, cy, card_w, card_h)
+                p_color = player_colors[i % len(player_colors)]
 
+                pygame.draw.rect(screen, (30, 30, 50), box, border_radius=8)
+                pygame.draw.rect(screen, p_color, box, 2, border_radius=8)
+                pygame.draw.circle(screen, p_color, (margin_x + 20, cy + card_h // 2), 7)
+
+                nm = self._ui_config.font_ui.render(name, True, p_color)
+                screen.blit(nm, nm.get_rect(left=margin_x + 36, centery=cy + card_h // 2))
+
+            cfg = self._director.game_config
+            mode = cfg.get("mode", "classic").upper()
+            boards = cfg.get("boards", 4)
+            rotations = cfg.get("rotations", [0, 0, 0, 0])
+
+            right_x = w - 320
+            info_y = start_y - 30
+
+            title = self._ui_config.font_ui.render("Game settings", True, (150, 150, 180))
+            screen.blit(title, (right_x, info_y))
+
+            # Mode
+            panel = pygame.Rect(right_x, info_y + 30, 260, 50)
+            pygame.draw.rect(screen, (30, 30, 50), panel, border_radius=8)
+            pygame.draw.rect(screen, (100, 100, 140), panel, 2, border_radius=8)
+            lbl = self._ui_config.font_ui.render(f"Mode :  {mode}", True, (200, 200, 255))
+            screen.blit(lbl, lbl.get_rect(left=right_x + 16, centery=panel.centery))
+
+            # Nombre de boards
+            panel2 = pygame.Rect(right_x, info_y + 96, 260, 50)
+            pygame.draw.rect(screen, (30, 30, 50), panel2, border_radius=8)
+            pygame.draw.rect(screen, (100, 100, 140), panel2, 2, border_radius=8)
+            lbl2 = self._ui_config.font_ui.render(f"Boards :  {boards}", True, (200, 200, 255))
+            screen.blit(lbl2, lbl2.get_rect(left=right_x + 16, centery=panel2.centery))
+
+            # Rotations par board
+            for b in range(boards):
+                rot = rotations[b] if b < len(rotations) else 0
+                panel_r = pygame.Rect(right_x, info_y + 162 + b * 62, 260, 50)
+                pygame.draw.rect(screen, (30, 30, 50), panel_r, border_radius=8)
+                pygame.draw.rect(screen, (80, 80, 120), panel_r, 1, border_radius=8)
+                lbl_r = self._ui_config.font_ui.render(f"Board {b + 1}  rot. {rot * 60}°", True, (160, 160, 210))
+                screen.blit(lbl_r, lbl_r.get_rect(left=right_x + 16, centery=panel_r.centery))
+
+            # Bouton PLAY
             if self._director.get_host() and self.__client.can_play():
                 self.__play_rect = pygame.Rect(0, 0, 200, 55)
-                self.__play_rect.center = (screen.get_width() // 2, 500)
+                self.__play_rect.center = (w // 2, h - 80)
                 pygame.draw.rect(screen, (0, 200, 0), self.__play_rect, border_radius=8)
                 lbl = self._ui_config.font_btn.render("PLAY", True, (0, 0, 0))
                 screen.blit(lbl, lbl.get_rect(center=self.__play_rect.center))

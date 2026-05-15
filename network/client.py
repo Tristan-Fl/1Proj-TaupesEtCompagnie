@@ -48,7 +48,7 @@ class LobbyClient:
             self.__error = "Connection refused - the host is not ready"
             self.__connected = False
 
-        except OSError as e:
+        except OSError:
             self.__error = f"Network error: wrong code"
             self.__connected = False
 
