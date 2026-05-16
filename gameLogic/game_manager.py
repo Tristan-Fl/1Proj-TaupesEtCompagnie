@@ -3,9 +3,11 @@ from gameLogic.core.disk_manager import DiskManager
 from gameLogic.player import Player
 from gameLogic.core.action_rules import ActionRules
 from gameLogic.pawn import Pawn
+from gameLogic.ai.base_ai import BaseAI
+import time
 
 class GameManager:
-    def __init__(self, game_mode, n_players, n_boards):
+    def __init__(self, game_mode, n_players, n_boards, version):
         self.__hexGrid = HexGrid(game_mode,n_boards)
         self.__board = None
         self.__n_players = n_players
@@ -13,6 +15,8 @@ class GameManager:
         self.__current_player_index = 0
         self.__game_mode = game_mode
         self.__n_boards = n_boards
+        self.__version = version
+        self.__ai = BaseAI()
 
         self.__disk_manager = DiskManager(game_mode)
         self.__disk_see = 1
@@ -39,11 +43,19 @@ class GameManager:
         self.__board = self.__hexGrid.initialisationComplete()
 
     def init_players(self):
+        print(self.__version)
         for i in range(self.__n_players):
-            player = Player(i)
+            if self.__version == "ai":
+                if i == 0:
+                    player = Player(i)
+                else:
+                    player = Player(i)
+                    player.set_is_ai()
+            else:
+                player = Player(i)
             self.__disk_manager.create_disk(player)
             self.__players.append(player)
-        self.__rules = ActionRules(self.__board,self.__n_players)
+        self.__rules = ActionRules(self.__board, self.__n_players)
 
 #----------------------------------------------------process phase------------------------------------------------------#
 
@@ -183,7 +195,33 @@ class GameManager:
         self.__board = self.__hexGrid.get_board()
         self.__rules = ActionRules(self.__board, self.__n_players)
 
-
+# ---------------------------------------------------------Ai-----------------------------------------------------------#
+    def play_ai_turn(self):
+        time.sleep(0.3)
+        if not self.get_current_player().get_is_ai():
+            return
+        self.__ai.init(self.__board, self.get_current_player(), self.__rules, self.__disk_value)
+        if self.__phase == "PLACEMENT":
+            tile = self.__ai.choose_placement_tile()
+            if tile:
+                self.place_pawn(tile)
+        elif self.__phase == "WAIT_DISK":
+            index = self.__ai.choose_disk()
+            if index is not None:
+                self.pick_disk(index)
+        elif self.__phase == "SELECT_PAWN":
+            pawn = self.__ai.choose_pawn()
+            if pawn:
+                self.select_pawn(pawn)
+        elif self.__phase == "MOVE":
+            pawn = self.get_selected_pawn()
+            if pawn:
+                tile = self.__ai.choose_move_tile(pawn)
+                if tile:
+                    if self.move_pawn(tile):
+                        if not self.check_special_case(tile):
+                            self.set_selected_tile(None)
+                            self.end_turn()
 #---------------------------------------------------util function-------------------------------------------------------#
 
     def rotate_coords(self, q, r, steps):

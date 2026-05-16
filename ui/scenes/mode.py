@@ -15,7 +15,7 @@ class ModeMenuScene(BaseScene):
             for label, rect in zip(self.__btn_labels, self.__btn_rects):
                 if rect.collidepoint(event.pos):
                     if label == "CLASSIC":
-                        self._director.game_config = {"mode": "classic"}
+                        self._director.game_config["mode"] = "classic"
                         self._director.audio.play_sfx("click")
                         self._director.change_scene("players")
                     elif label == "CUSTOM":
