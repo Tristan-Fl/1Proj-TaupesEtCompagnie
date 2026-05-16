@@ -198,6 +198,8 @@ class GameManager:
 # ---------------------------------------------------------Ai-----------------------------------------------------------#
     def play_ai_turn(self):
         time.sleep(0.3)
+        pawn = None
+        tile = None
         if not self.get_current_player().get_is_ai():
             return
         self.__ai.init(self.__board, self.get_current_player(), self.__rules, self.__disk_value)
@@ -210,15 +212,15 @@ class GameManager:
             if index is not None:
                 self.pick_disk(index)
         elif self.__phase == "SELECT_PAWN":
-            pawn = self.__ai.choose_pawn()
+            pawn, tile = self.__ai.choose_best_pawn_by_move()
             if pawn:
                 self.__selected_pawn = pawn
                 self.select_pawn(pawn)
         elif self.__phase == "MOVE":
-            pawn = self.get_selected_pawn()
-            if pawn:
-                tile = self.__ai.choose_move_tile(pawn)
-                if tile:
+            pawn, tile = self.__ai.choose_best_pawn_by_move()
+            print(pawn,tile)
+            if pawn and tile:
+                if self.__selected_pawn:
                     if self.move_pawn(tile):
                         if not self.check_special_case(tile):
                             self.set_selected_tile(None)
@@ -322,6 +324,7 @@ class GameManager:
                 return True
 
         elif self.__phase == "SELECT_PAWN":
+            print(self.__disk_value, player)
             can_pass = self.__rules.must_pass_turn(player, self.__disk_value) or self.__rules.all_in_holes(player)
             if can_pass:
                 self.__selected_tile = None

@@ -40,43 +40,6 @@ class BaseAI:
             return None
         return random.choice(valid_indexes)
 
-    def choose_pawn(self):
-        normal_pawns = []
-        hole_pawns = []
-        for pawn in self.__player.get_pawn_list():
-            moves = self.__rules.possible_moves(pawn.get_tile(),self.__disk_value)
-            if pawn.get_tile().get_hole():
-                hole_pawns.append(pawn)
-            else:
-                normal_pawns.append(pawn)
-        if normal_pawns:
-            return random.choice(normal_pawns)
-        else:
-            return random.choice(hole_pawns)
-
-    def choose_move_tile(self, pawn):
-        possible_tiles = self.__rules.possible_moves(pawn.get_tile(),self.__disk_value)
-        if not possible_tiles:
-            return None
-        for tile in possible_tiles:
-            if tile.get_hole():
-                return tile
-        if self.__level in ("medium", "hard"):
-            for tile in possible_tiles:
-                if tile.get_special():
-                    return tile
-            if self.__rules.must_pass_turn(self.__player, self.__disk_value):
-                self.__gameManager.pass_turn()
-                return None
-        if self.__level == "hard":
-            duplicates = self.get_duplicate_tiles(
-                self.get_tiles_close_to_hole()
-            )
-            good_tiles = [tile for tile in possible_tiles if tile in duplicates]
-            if good_tiles:
-                return random.choice(good_tiles)
-        return random.choice(possible_tiles)
-
     def get_tiles_close_to_hole(self):
         close_tiles = set()
         for row in self.__board:
@@ -112,3 +75,34 @@ class BaseAI:
                 seen.add(tile)
 
         return list(duplicates)
+
+    def evaluate_move(self, pawn, tile):
+        score = 0
+        if tile.get_hole():
+            score += 10
+        if tile.get_special() and self.__level in ("medium", "hard"):
+            score += 5
+        if tile in self.get_tiles_close_to_hole() and self.__level == "hard":
+            score += 2
+        if pawn.get_tile().get_hole():
+            score -= 10
+
+        return score
+
+    def choose_best_pawn_by_move(self):
+        best_score = -99999999999999
+        best_pawn = None
+        best_tile = None
+
+        for pawn in self.__player.get_pawn_list():
+            moves = self.__rules.possible_moves(pawn.get_tile(), self.__disk_value)
+
+            for tile in moves:
+                score = self.evaluate_move(pawn, tile)
+
+                if score > best_score:
+                    best_score = score
+                    best_pawn = pawn
+                    best_tile = tile
+
+        return best_pawn, best_tile
