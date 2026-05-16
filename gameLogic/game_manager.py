@@ -16,7 +16,7 @@ class GameManager:
         self.__game_mode = game_mode
         self.__n_boards = n_boards
         self.__version = version
-        self.__ai = BaseAI()
+        self.__ai = BaseAI( "hard", self)
 
         self.__disk_manager = DiskManager(game_mode)
         self.__disk_see = 1
@@ -212,6 +212,7 @@ class GameManager:
         elif self.__phase == "SELECT_PAWN":
             pawn = self.__ai.choose_pawn()
             if pawn:
+                self.__selected_pawn = pawn
                 self.select_pawn(pawn)
         elif self.__phase == "MOVE":
             pawn = self.get_selected_pawn()
