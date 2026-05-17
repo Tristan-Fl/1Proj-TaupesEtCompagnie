@@ -69,6 +69,9 @@ class UIConfig:
         self.game_disk_active = (255, 210, 80)
         self.game_edge_color = (255, 0, 0)
 
+        # Bouton color
+        self.error = (255, 80, 80)
+
         self.current_theme = "DEFAULT"
         self.asset_files = self.get_asset_files(self.current_theme)
 

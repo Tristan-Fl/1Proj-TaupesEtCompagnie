@@ -62,7 +62,7 @@ class Utils:
         dy = a[1] - b[1]
         return dx * dx + dy * dy
 
-    def display_btn(self, screen, btn_labels, btn_offsets, font_btn):
+    def display_btn(self, screen, btn_labels, btn_offsets, font_btn, colors=None):
         cfg = self.__director.ui_config
         w, h = screen.get_size()
         start_y = int(h * cfg.spaceTilte)
@@ -81,7 +81,7 @@ class Utils:
                 text_color = (100, 255, 100) if self.__is_fullscreen else (255, 100, 100)
             else:
                 display_label = label
-                text_color = (240, 255, 255)
+                text_color = colors[i] if (colors and i < len(colors)) else (240, 255, 255)
 
             text_surf = font_btn.render(display_label, True, text_color)
             btn_w = max(cfg.btn_w, text_surf.get_width() + 40)
