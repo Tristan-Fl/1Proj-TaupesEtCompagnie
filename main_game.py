@@ -15,6 +15,7 @@ from ui.scenes.settings import SettingsScene
 from ui.scenes.game import GameScene
 from ui.scenes.themes import ThemeScene
 from ui.scenes.network import NetworkScene
+from ui.scenes.settings_ia import LevelAI
 from ui.variable_ui import UIConfig
 from ui.utils import Utils
 
@@ -33,7 +34,8 @@ class Director:
         "settings": SettingsScene,
         "game": GameScene,
         "themes": ThemeScene,
-        "network": NetworkScene
+        "network": NetworkScene,
+        "ai": LevelAI,
     }
 
     def __init__(self):
@@ -62,6 +64,9 @@ class Director:
         self.__code = None
         self.__network_client = None
         self.__player_name = None
+
+        # AI
+        self.__ai_level = "easy"
 
     def set_start(self, start):
         self.__game_start = start
@@ -101,6 +106,12 @@ class Director:
 
     def set_running_f(self):
         self.__running = False
+
+    def set_ai_level(self, level):
+        self.__ai_level = level
+
+    def get_ai_level(self):
+        return self.__ai_level
 
     def change_scene(self, scene_name):
         scene_class = self.SCENES[scene_name]

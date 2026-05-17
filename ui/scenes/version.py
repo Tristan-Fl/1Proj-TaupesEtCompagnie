@@ -22,7 +22,7 @@ class VersionsScene(BaseScene):
                         self._director.change_scene("network")
                         return
                     elif label == "AI":
-                        self._director.change_scene("mode")
+                        self._director.change_scene("ai")
                         return
             if self._back_rect.collidepoint(event.pos):
                 self._director.audio.play_sfx("click")
