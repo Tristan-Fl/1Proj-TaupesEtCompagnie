@@ -197,9 +197,6 @@ class GameManager:
 
 # ---------------------------------------------------------Ai-----------------------------------------------------------#
     def play_ai_turn(self):
-        time.sleep(0.3)
-        pawn = None
-        tile = None
         if not self.get_current_player().get_is_ai():
             return
         self.__ai.init(self.__board, self.get_current_player(), self.__rules, self.__disk_value)
@@ -218,7 +215,6 @@ class GameManager:
                 self.select_pawn(pawn)
         elif self.__phase == "MOVE":
             pawn, tile = self.__ai.choose_best_pawn_by_move()
-            print(pawn,tile)
             if pawn and tile:
                 if self.__selected_pawn:
                     if self.move_pawn(tile):
