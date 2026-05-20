@@ -21,6 +21,7 @@ class LobbyClient:
         self.__game_started = False
         self.__start_payload = None
         self.__game_state = None
+        self.__last_known_state = None
 
         self.__connected = False
         self.__error = None
@@ -115,6 +116,7 @@ class LobbyClient:
             elif t == "game_state":
                 with self.__lock:
                     self.__game_state = msg
+                    self.__last_known_state = msg
 
         except Exception:
             pass
@@ -188,3 +190,6 @@ class LobbyClient:
 
     def set_game_state(self, state):
         self.__game_state = state
+
+    def get_last_known_state(self):
+        return self.__last_known_state

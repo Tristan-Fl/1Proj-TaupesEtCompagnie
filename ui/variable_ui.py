@@ -20,7 +20,13 @@ class UIConfig:
         self.font_counter = pygame.font.Font(None, 24)
         self.font_popup = pygame.font.Font(None, 38)
 
+        self.H1 = pygame.font.Font(None, 42)
+        self.H2 = pygame.font.Font(None, 38)
+        self.H3 = pygame.font.Font(None, 30)
+        self.H3 = pygame.font.Font(None, 28)
+
         # Boutons
+        self.btn_texts_color = (255, 255, 255)
         self.btn_w, self.btn_h = 320, 60
         self.spacing = 18
         self.margin_left = 60
@@ -29,16 +35,16 @@ class UIConfig:
 
         # Zoom par scène
         self.welcome_zoom = 1.0
-        self.menu_zoom = 1.15
-        self.settings_zoom = 1.35
-        self.theme_zoom = 1.35
-        self.mode_zoom = 1.45
-        self.custom_zoom = 1.75
-        self.players_zoom = 2.0
-        self.version_zoom = 2.2
-        self.network_zoom = 2.5
-        self.orientation_zoom = 2.8
-        self.loading_zoom = 4.0
+        self.menu_zoom = 1.10
+        self.settings_zoom = 1.20
+        self.theme_zoom = 1.20
+        self.version_zoom = 1.20
+        self.network_zoom = 1.30
+        self.mode_zoom = 1.40
+        self.custom_zoom = 1.50
+        self.players_zoom = 1.60
+        self.orientation_zoom = 1.70
+        self.loading_zoom = 1.80
         self.game_zoom = 1.0
         self.victory_zoom = 1.45
 
@@ -72,6 +78,9 @@ class UIConfig:
         # Bouton color
         self.error = (255, 80, 80)
 
+        # Settings
+        self.slider_knob_radius = 8
+
         self.current_theme = "DEFAULT"
         self.asset_files = self.get_asset_files(self.current_theme)
 
@@ -102,7 +111,8 @@ class UIConfig:
             return self.COLORS['occupied']
         return self.COLORS['normal']
 
-    def get_asset_files(self, theme: str) -> dict:
+    @staticmethod
+    def get_asset_files(theme: str) -> dict:
         THEME_FOLDERS = {
             "DEFAULT": "taupes",
             "AGENTS": "agents",
@@ -126,6 +136,7 @@ class UIConfig:
             'D4': f'{base}/disks/D4.png',
             'D5': f'{base}/disks/D5.png',
             'BG_menu': f'{base}/backgrounds/menu.png',
+            'BG_cover': f'{base}/backgrounds/cover.png',
             'BG_game': f'{base}/backgrounds/game.png',
             'B1': f'{base}/boards/B1.png',
             'B2': f'{base}/boards/B2.png',
@@ -134,7 +145,8 @@ class UIConfig:
             'custom': f'{base}/boards/custom.png',
         }
 
-    def get_theme_music(self, theme: str) -> str:
+    @staticmethod
+    def get_theme_music(theme: str) -> str:
         music_files = {
             "DEFAULT": "ui/assets/audio/music/classic.mp3",
             "AGENTS": "ui/assets/audio/music/agents.mp3",

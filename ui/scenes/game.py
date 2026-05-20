@@ -157,7 +157,8 @@ class GameScene(BaseScene):
         self.__last_grid_rect = grid_rect.copy()
 
     # Dessin utilitaire
-    def draw_dashed_line(self, surface, a, b):
+    @staticmethod
+    def draw_dashed_line(surface, a, b):
         """
         Trace une ligne pointillée rouge entre les points a et b.
         Utilisée pour matérialiser la ligne restreinte en mode 2 joueurs.
@@ -229,7 +230,6 @@ class GameScene(BaseScene):
         (Penser à faire le lien avec les placement pour que la doc soit plus sympa)
         """
         if self.__network and self.__client:
-
             if self.__client.get_player_index() != self.__gameManager.get_current_player().get_id():
                 return
 
@@ -279,12 +279,10 @@ class GameScene(BaseScene):
                     })
 
         else:
-
             tile = self.get_click_tile(mouse_pos)
             gm = self.__gameManager
 
             if gm.get_phase() == "PLACEMENT":
-
                 if tile:
                     if not gm.place_pawn(tile):
                         gm.set_selected_tile(tile)
@@ -292,47 +290,42 @@ class GameScene(BaseScene):
                         gm.set_selected_tile(None)
 
             elif gm.get_phase() == "WAIT_DISK":
-
                 disk = self.handle_disk_click(mouse_pos)
 
                 if disk and disk.is_hidden():
                     disks = gm.get_current_player().get_disk_list()
-
                     index = next((i for i, d in enumerate(disks) if d == disk), None)
-
                     gm.pick_disk(index)
 
             elif gm.get_phase() == "SELECT_PAWN":
-
                 if tile and tile.is_occupied():
                     selected = gm.select_pawn(tile.get_pawn())
-
                     gm.set_selected_tile(tile if selected else None)
 
             elif gm.get_phase() == "MOVE":
-
                 if tile and tile.is_occupied():
-
                     pawn = tile.get_pawn()
 
                     if pawn.get_player() == gm.get_current_player().get_id():
-
                         gm.reset_to_select()
                         gm.set_selected_tile(None)
 
                         if gm.select_pawn(pawn):
                             gm.set_selected_tile(tile)
-
                         return
 
                 if tile:
-
                     if gm.move_pawn(tile):
-
                         if not gm.check_special_case(tile):
                             gm.set_selected_tile(None)
-
                             gm.end_turn()
+
+    def on_resume(self):
+        if self.__network and self.__client:
+            self.__last_grid_rect = None
+            state = self.__client.get_last_known_state()
+            if state:
+                self._apply_game_state(state)
 
     def handle_disk_click(self, mouse_pos):
         """
@@ -378,6 +371,7 @@ class GameScene(BaseScene):
             if self.__quit_rect.collidepoint(event.pos):
                 self._director.audio.play_sfx("click")
                 self.__show_quit_confirm = True
+                self._director.set_start(False)
                 return
 
             if self.__set_rect.collidepoint(event.pos):
@@ -518,21 +512,20 @@ class GameScene(BaseScene):
             gm.set_selected_pawn(None)
             gm.set_selected_tile(None)
 
-        players_pawns = state.get("players_pawns", [])
         players_eliminated = state.get("players_eliminated", [])
 
         for i, player in enumerate(gm.get_players()):
             if i < len(players_eliminated) and players_eliminated[i]:
-                player._Player__dead = True
+                player.eliminate()
 
-            player._Player__pawn_list = []
+            player.clear_pawns()
 
         for tile in self.__all_tiles:
             if tile.is_occupied():
                 pawn = tile.get_pawn()
                 player = gm.get_players()[pawn.get_player()]
                 if pawn not in player.get_pawn_list():
-                    player._Player__pawn_list.append(pawn)
+                    player.set_pawn(pawn)
 
 
     # Dessin principal
@@ -558,7 +551,6 @@ class GameScene(BaseScene):
         header_rect = pygame.Rect(0, 0, w, HEADER_H)
         footer_rect = pygame.Rect(0, h - FOOTER_H, w, FOOTER_H)
 
-        dark, mid = (20, 20, 35), (35, 35, 55)
         mouse = pygame.mouse.get_pos()
 
         # Image de fond global
@@ -594,7 +586,7 @@ class GameScene(BaseScene):
         cfg = self._ui_config
         for tile in self.__all_tiles:
             q, r, _ = tile.get_qrs()
-            HexRenderer.draw_hexagon(screen, cfg.get_tile_color(tile),self.px(q, r), self.__hex_size,opacity=0, border_width=0)
+            HexRenderer.draw_hexagon(screen, cfg.get_tile_color(tile),self.px(q, r), self.__hex_size,opacity=0, border_color=None, border_width=0)
 
         # Surbrillance de la tuile sélectionnée (couleur du joueur courant)
         sel = self.__gameManager.get_selected_tile()
@@ -674,7 +666,8 @@ class GameScene(BaseScene):
         lbl = self._ui_config.font_phase.render(label, True, color)
         screen.blit(lbl, lbl.get_rect(center=box.center))
 
-    def draw_hex_step(self, surface, cx, cy, r, number, state, font):
+    @staticmethod
+    def draw_hex_step(surface, cx, cy, r, number, state, font):
         pts = []
         for i in range(6):
             a = math.radians(90 + 60 * i)
@@ -933,30 +926,95 @@ class GameScene(BaseScene):
         screen.blit(overlay, (0, 0))
 
         # Boîte de dialogue centrée
-        bw2, bh2 = 420, 200
-        box = pygame.Rect(0,0,bw2,bh2)
+        bw2, bh2 = 520, 260
+        box = pygame.Rect(0, 0, bw2, bh2)
 
-        box.center = (w//2, h//2)
-        pygame.draw.rect(screen, cfg.game_popup_bg, box, border_radius=14)
+        box.center = (w // 2, h // 2)
+
+        # Fond menu dans la popup
+        raw_path = self._ui_config.asset_files['BG_menu']
+        bg_path = self._utils.get_path(raw_path)
+
+        if os.path.isfile(bg_path):
+            popup_bg = pygame.image.load(bg_path).convert()
+
+            # Scale "cover" pour remplir tout le rectangle sans bandes noires
+            iw, ih = popup_bg.get_size()
+            ratio = max(bw2 / iw, bh2 / ih)
+
+            nw, nh = int(iw * ratio), int(ih * ratio)
+            popup_bg = pygame.transform.smoothscale(popup_bg, (nw, nh))
+
+            # Crop centré
+            crop_x = (nw - bw2) // 2
+            crop_y = (nh - bh2) // 2
+
+            popup_bg = popup_bg.subsurface((crop_x, crop_y, bw2, bh2))
+
+            # Surface arrondie
+            bg_surf = pygame.Surface((bw2, bh2), pygame.SRCALPHA)
+
+            # Fond arrondi
+            pygame.draw.rect(
+                bg_surf,
+                (255, 255, 255),
+                (0, 0, bw2, bh2),
+                border_radius=14
+            )
+
+            # Blit image
+            bg_surf.blit(popup_bg, (0, 0))
+
+            # Masque arrondi propre
+            mask = pygame.Surface((bw2, bh2), pygame.SRCALPHA)
+            pygame.draw.rect(
+                mask,
+                (255, 255, 255),
+                (0, 0, bw2, bh2),
+                border_radius=14
+            )
+
+            bg_surf.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+
+            screen.blit(bg_surf, box.topleft)
+
+        else:
+            pygame.draw.rect(screen, cfg.game_popup_bg, box, border_radius=14)
+
         pygame.draw.rect(screen, cfg.game_popup_border, box, 2, border_radius=14)
 
-        msg = cfg.font_popup.render("You want to quit ?", True, (240, 255, 255))
-        screen.blit(msg, msg.get_rect(center=(w//2, box.top+55)))
+        msg = cfg.font_popup.render("ARE YOU SURE ?", True, (240, 255, 255))
+        msg_rect = msg.get_rect(center=(w // 2, box.top + 70))
+
+        shadow = cfg.font_popup.render("ARE YOU SURE ?", True, (0, 0, 0))
+        screen.blit(shadow, (msg_rect.x + 2, msg_rect.y + 2))
+        screen.blit(msg, msg_rect)
 
         bw3, bh3 = 140, 48
 
-        # Bouton YES (rouge)
+        # Bouton YES
         self.__confirm_yes_rect = pygame.Rect(0, 0, bw3, bh3)
-        self.__confirm_yes_rect.center = (w // 2 - 85, box.top + 135)
+        self.__confirm_yes_rect.center = (w // 2 - 95, box.top + 185)
 
-        pygame.draw.rect(screen, (180,50,50), self.__confirm_yes_rect, border_radius=8)
-        yes = self._ui_config.font_ui.render("YES", True, (255, 255, 255))
-        screen.blit(yes, yes.get_rect(center=self.__confirm_yes_rect.center))
+        # Bouton NO
+        self.__confirm_no_rect = pygame.Rect(0, 0, bw3, bh3)
+        self.__confirm_no_rect.center = (w // 2 + 95, box.top + 185)
 
-        # Bouton NO (vert)
-        self.__confirm_no_rect = pygame.Rect(0,0,bw3,bh3)
-        self.__confirm_no_rect.center = (w//2+85, box.top+135)
+        mouse = pygame.mouse.get_pos()
 
-        pygame.draw.rect(screen, (50,130,50), self.__confirm_no_rect, border_radius=8)
-        no = self._ui_config.font_ui.render("NO", True, (255, 255, 255))
-        screen.blit(no, no.get_rect(center=self.__confirm_no_rect.center))
+        for rect, label in ((self.__confirm_yes_rect, "YES"), (self.__confirm_no_rect, "NO")):
+
+            hovered = rect.collidepoint(mouse)
+
+            # Fond style menu
+            btn_surf = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
+
+            pygame.draw.rect(btn_surf,(20, 20, 35, 180), (0, 0, rect.width, rect.height), border_radius=10)
+            pygame.draw.rect(btn_surf, (140, 140, 160),(0, 0, rect.width, rect.height),2, border_radius=10)
+            if hovered:
+                pygame.draw.rect(btn_surf, (255, 255, 255),(0, 0, rect.width, rect.height), 2, border_radius=10)
+
+            screen.blit(btn_surf, rect.topleft)
+
+            txt = self._ui_config.font_ui.render(label, True, (255, 255, 255))
+            screen.blit(txt, txt.get_rect(center=rect.center))

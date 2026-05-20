@@ -45,13 +45,8 @@ class LoadingScene(BaseScene):
 
     def draw(self, screen):
         w, h = screen.get_size()
-        self._utils.zoom_in_background(screen)
+        self._utils.zoom_in_background(screen, "BG_cover")
 
-        if self.__black_alpha > 0:
-            black = pygame.Surface((w, h))
-            black.fill((0, 0, 0))
-            black.set_alpha(self.__black_alpha)
-            screen.blit(black, (0, 0))
 
         if self.__phase == "wait":
             text_surf = self.__font.render(f"Loading{'.' * self.__dot_count}", True, (180, 180, 200))

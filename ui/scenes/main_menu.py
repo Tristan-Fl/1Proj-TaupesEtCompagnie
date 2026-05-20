@@ -26,13 +26,13 @@ class MainMenuScene(BaseScene):
                         self._director.change_scene("settings")
                     elif i == 3:
                         self._director.audio.play_sfx("click")
-                        print("credits")  # TODO
+                        self._director.change_scene("credits")
             if self._back_rect.collidepoint(mouse_pos):
                 self._director.audio.play_sfx("click")
                 self._director.set_running_f()
 
     def draw(self, screen):
-        self._utils.zoom_in_background(screen)
+        self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, "MENU")
 
         _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_texts, self.__btn_offsets, self._ui_config.font_btn)

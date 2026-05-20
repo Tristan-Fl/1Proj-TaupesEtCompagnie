@@ -186,6 +186,7 @@ class GameManager:
 
 #---------------------------------------------------util function-------------------------------------------------------#
 
+    @staticmethod
     def rotate_coords(self, q, r, steps):
         for _ in range(steps%6):
             q, r =-r, q+r
@@ -356,6 +357,3 @@ class GameManager:
 
     def get_all_tiles_flat(self):
         return self.__hexGrid.get_all_tiles_flat()
-
-    def get_path_plateau(self):
-        return self.__hexGrid.get_path_plateau()

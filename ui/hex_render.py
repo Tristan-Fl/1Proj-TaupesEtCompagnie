@@ -3,7 +3,9 @@ import pygame
 
 
 class HexRenderer:
-    def rotate_coords(self ,q, r, steps):
+
+    @staticmethod
+    def rotate_coords(q, r, steps):
         for _ in range(steps % 6):
             q, r = -r, q + r
         return q, r
@@ -17,7 +19,8 @@ class HexRenderer:
         y = hex_size * (3 / 2 * r) + offset_y
         return x, y
 
-    def compute_layout(self, tiles, grid_rect, fit=0.82):
+    @staticmethod
+    def compute_layout(tiles, grid_rect, fit=0.82):
         cx = grid_rect.centerx
         cy = grid_rect.centery
 
@@ -47,8 +50,8 @@ class HexRenderer:
         offset_y = cy - bbox_cy
         return hex_size, offset_x, offset_y
 
-    def draw_hexagon(surface, color, center, hex_size,
-                     opacity=120, border_color=None, border_width=2):
+    @staticmethod
+    def draw_hexagon(surface, color, center, hex_size,opacity=120, border_color=None, border_width=2):
         temp = pygame.Surface((hex_size * 2, hex_size * 2), pygame.SRCALPHA)
         points = [
             (hex_size + hex_size * math.cos(math.radians(60 * i - 30)),

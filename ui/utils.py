@@ -1,12 +1,10 @@
 import pygame
 import os
 
-
-
 class Utils:
     def __init__(self, director):
         self.__director = director
-        self.__bg_original = None
+        self.__bg_cache = {}
         self.__BASE_DIR = os.path.dirname(os.path.abspath(__file__))  # /ui
         self.__PROJECT_DIR = os.path.dirname(self.__BASE_DIR) #/1Proj-TaupesEtCompagnie
         self.__is_fullscreen = getattr(self.__director, 'fullscreen', False)
@@ -26,30 +24,31 @@ class Utils:
         title_surf = cfg.font_title.render(text, True, color)
         screen.blit(title_surf, (cfg.margin_left, int(h * 0.08)))
 
-    def load_background(self, screen):
-        if self.__bg_original is None:
-            raw_path = self.__director.ui_config.asset_files['BG_menu']
+    def load_background(self, screen, bg_key):
+        if bg_key not in self.__bg_cache:
+            raw_path = self.__director.ui_config.asset_files[bg_key]
             path = os.path.join(self.__PROJECT_DIR, raw_path)
-            self.__bg_original = pygame.image.load(path).convert()
-        return pygame.transform.smoothscale(self.__bg_original, screen.get_size())
+            self.__bg_cache[bg_key] = pygame.image.load(path).convert()
+
+        return pygame.transform.smoothscale(self.__bg_cache[bg_key], screen.get_size())
 
     def reload_assets(self):
-        self.__bg_original = None
+        self.__bg_cache = {}
 
-    def draw_background_zoomed(self, screen, bg_image, zoom):
+    @staticmethod
+    def draw_background_zoomed(screen, bg_image, zoom):
         w, h = screen.get_size()
         scaled = pygame.transform.smoothscale_by(bg_image, zoom)
         ox = (w - scaled.get_width())  // 2
         oy = (h - scaled.get_height()) // 2
         screen.blit(scaled, (ox, oy))
 
-    def zoom_in_background(self, screen):
-        if self.__bg_original is None or self.__bg_original.get_size() != screen.get_size():
-            self.__bg_original = self.load_background(screen)
-        self.draw_background_zoomed(screen, self.__bg_original,
-                                    self.__director.get_zoom())
-
-    def scale_contain(self, surface, max_w, max_h):
+    def zoom_in_background(self, screen, bg_key):
+        bg = self.load_background(screen, bg_key)
+        self.draw_background_zoomed(screen, bg, self.__director.get_zoom())
+        
+    @staticmethod
+    def scale_contain(surface, max_w, max_h):
         w, h = surface.get_size()
         if w == 0 or h == 0:
             return surface
@@ -57,7 +56,8 @@ class Utils:
         new_size = (max(1, int(w * ratio)), max(1, int(h * ratio)))
         return pygame.transform.smoothscale(surface, new_size)
 
-    def dist2(self, a, b):
+    @staticmethod
+    def dist2(a, b):
         dx = a[0] - b[0]
         dy = a[1] - b[1]
         return dx * dx + dy * dy
@@ -76,9 +76,9 @@ class Utils:
             y = start_y + i * (cfg.btn_h + cfg.spacing)
 
             if label == "FULLSCREEN":
-                fs_state = "ON" if self.__is_fullscreen else "OFF"
-                display_label = f"FULLSCREEN : {fs_state}"
-                text_color = (100, 255, 100) if self.__is_fullscreen else (255, 100, 100)
+                fs_state = "WINDOWED" if self.__is_fullscreen else "FULLSCREEN"
+                display_label = f"{fs_state}"
+                text_color = (255, 255, 255)
             else:
                 display_label = label
                 text_color = colors[i] if (colors and i < len(colors)) else (240, 255, 255)
@@ -99,8 +99,8 @@ class Utils:
                 btn_offsets[i] += (0 - btn_offsets[i]) * cfg.anim_speed
 
             x = base_x + btn_offsets[i]
-            rect = pygame.Rect(x, y, cfg.btn_w, cfg.btn_h)
-            btn_rects.append(pygame.Rect(base_x, y, cfg.btn_w, cfg.btn_h))
+            rect = pygame.Rect(x, y, btn_w, cfg.btn_h)
+            btn_rects.append(pygame.Rect(base_x, y, btn_w, cfg.btn_h))
 
             text_surf = font_btn.render(display_label, True, text_color)
             screen.blit(text_surf, text_surf.get_rect(midleft=(x + 20, rect.centery)))

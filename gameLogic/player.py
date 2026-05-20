@@ -17,6 +17,9 @@ class Player:
         if pawn in self.__pawn_list:
             self.__pawn_list.remove(pawn)
 
+    def clear_pawns(self):
+        self.__pawn_list = []
+
     def get_pawn_list(self):
         return self.__pawn_list
 
@@ -37,6 +40,9 @@ class Player:
 #alive/dead
     def is_eliminated(self):
         return self.__dead
+
+    def eliminate(self):
+        self.__dead = True
 
     def check_elimination(self):
         if len(self.__pawn_list) == 0:

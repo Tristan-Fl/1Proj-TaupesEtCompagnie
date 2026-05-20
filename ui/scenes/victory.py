@@ -62,7 +62,7 @@ class VictoryScene(BaseScene):
         screen.set_clip(None)
 
     def draw(self, screen):
-        self._utils.zoom_in_background(screen)
+        self._utils.zoom_in_background(screen, "BG_cover")
         cfg = self._ui_config
         w, h = screen.get_size()
 

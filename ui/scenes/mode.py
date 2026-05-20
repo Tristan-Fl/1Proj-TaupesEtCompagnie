@@ -30,7 +30,7 @@ class ModeMenuScene(BaseScene):
                     self._director.change_scene("network")
 
     def draw(self, screen):
-        self._utils.zoom_in_background(screen)
+        self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, "GAMEMODE")
 
         _, self.__btn_rects = self._utils.display_btn(

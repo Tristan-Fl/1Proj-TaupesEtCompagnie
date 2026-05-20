@@ -77,7 +77,7 @@ class OrientationScene(BaseScene):
                     self._director.change_scene("network")
 
     def draw(self, screen):
-        self._utils.zoom_in_background(screen)
+        self._utils.zoom_in_background(screen, "BG_menu")
         cfg = self._ui_config
         w, h = screen.get_size()
         mouse = pygame.mouse.get_pos()
@@ -115,10 +115,10 @@ class OrientationScene(BaseScene):
 
             self.draw_board_preview(screen, cx, cy - 20, hex_size, self.__rotations[i], i)
 
-            lbl = self.__font_label.render(f"BOARD {i + 1}", True, (200, 200, 240))
+            lbl = self.__font_label.render(f"BOARD {i + 1}", True, (255, 255, 255))
             screen.blit(lbl, lbl.get_rect(centerx=cx, top=cy + hex_size - 10))
 
-            val = self.__font_val.render(f"{self.__rotations[i] * 60}°", True, (255, 210, 80))
+            val = self.__font_val.render(f"{self.__rotations[i] * 60}°", True, (255, 255, 255))
             screen.blit(val, val.get_rect(centerx=cx, top=cy + hex_size + 14))
 
             left_rect  = pygame.Rect(cx - hex_size - arrow_w, cy - 40, arrow_w, 40)

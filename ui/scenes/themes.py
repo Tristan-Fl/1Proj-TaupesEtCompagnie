@@ -29,7 +29,7 @@ class ThemeScene(BaseScene):
                 self._director.change_scene("main")
 
     def draw(self, screen):
-        self._utils.zoom_in_background(screen)
+        self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, "THEMES")
 
         _, self.__btn_rects = self._utils.display_btn(screen, self.__theme_names, self.__btn_offsets, self._ui_config.font_btn)

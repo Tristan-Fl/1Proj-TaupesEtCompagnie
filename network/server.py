@@ -240,7 +240,8 @@ class LobbyServer:
         except Exception:
             pass
 
-    def send(self, conn, data):
+    @staticmethod
+    def send(conn, data):
         try:
             conn.send((json.dumps(data) + "\n").encode())
         except Exception:
@@ -276,7 +277,8 @@ class LobbyServer:
         except Exception:
             pass
 
-    def get_local_ip(self):
+    @staticmethod
+    def get_local_ip():
         try:
             s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
             s.connect(("8.8.8.8", 80))

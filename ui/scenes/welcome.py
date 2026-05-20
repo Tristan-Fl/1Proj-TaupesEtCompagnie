@@ -17,7 +17,7 @@ class WelcomeScene(BaseScene):
         self.__alpha = (self.__alpha + 1.5) % 255
 
     def draw(self, screen):
-        self._utils.zoom_in_background(screen)
+        self._utils.zoom_in_background(screen, "BG_cover")
 
         w, h = screen.get_size()
 

@@ -15,6 +15,7 @@ from ui.scenes.settings import SettingsScene
 from ui.scenes.game import GameScene
 from ui.scenes.themes import ThemeScene
 from ui.scenes.network import NetworkScene
+from ui.scenes.credits import CreditsScene
 from ui.variable_ui import UIConfig
 from ui.utils import Utils
 
@@ -33,7 +34,8 @@ class Director:
         "settings": SettingsScene,
         "game": GameScene,
         "themes": ThemeScene,
-        "network": NetworkScene
+        "network": NetworkScene,
+        "credits" : CreditsScene
     }
 
     def __init__(self):
@@ -56,12 +58,15 @@ class Director:
         self.fullscreen = False
         self.__current_zoom = self.ui_config.menu_zoom
         self.__game_start = False
+        self.__target_zoom = None
 
         # Network
         self.__host = False
         self.__code = None
         self.__network_client = None
         self.__player_name = None
+        self.__saved_game_scene = None
+
 
     def set_start(self, start):
         self.__game_start = start
@@ -103,18 +108,31 @@ class Director:
         self.__running = False
 
     def change_scene(self, scene_name):
+        if scene_name == "settings" and self.__current_scene_name == "game":
+            self.__saved_game_scene = self.__scene
+
+        if scene_name == "game" and self.__saved_game_scene is not None:
+            self.__scene = self.__saved_game_scene
+            self.__current_scene_name = "game"
+            self.__target_zoom = getattr(self.ui_config, "game_zoom", 1.0)
+            current_theme = self.ui_config.current_theme
+            self.audio.play_music(self.ui_config.get_theme_music(current_theme))
+            self.__scene.on_resume()
+            return
+
         scene_class = self.SCENES[scene_name]
         self.__current_scene_name = scene_name
         self.__scene = scene_class(self)
-        zoom_attr = f"{scene_name}_zoom"
-        self.__target_zoom = getattr(self.ui_config, zoom_attr, 1.0)
+        self.__target_zoom = getattr(self.ui_config, f"{scene_name}_zoom", 1.0)
+
+        if scene_name == "game":
+            self.__saved_game_scene = None
 
         if scene_name == "victory":
             self.audio.play_music("ui/assets/audio/music/victory.mp3", loops=0)
         else:
             current_theme = self.ui_config.current_theme
-            music_path = self.ui_config.get_theme_music(current_theme)
-            self.audio.play_music(music_path)
+            self.audio.play_music(self.ui_config.get_theme_music(current_theme))
 
     def loop(self):
         while self.__running:

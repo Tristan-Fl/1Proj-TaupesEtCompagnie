@@ -2,11 +2,32 @@ import random
 from board.tile import Tile
 
 class HexGrid:
+    MAPS = {
+        "classic": {
+            1: "board/map/map1.txt",
+            2: "board/map/map2.txt",
+            3: "board/map/map3.txt",
+            4: "board/map/map4.txt",
+        },
+        "custom": {
+            1: "board/map/map_custom.txt",
+            2: "board/map/map_custom.txt",
+            3: "board/map/map_custom.txt",
+            4: "board/map/map_custom.txt",
+        }
+    }
+
+    HOLES_BY_BOARD_LEVEL = {
+        3: {1: 8, 2: 4, 3: 1},
+        4: {1: 13, 2: 8, 3: 4, 4: 1},
+        5: {1: 19, 2: 13, 3: 8, 4: 4, 5: 1},
+        6: {1: 26, 2: 19, 3: 13, 4: 8, 5: 4, 6: 1}
+    }
+
     def __init__(self, game_mode, n_boards):
         self.__board = None
         self.__levelMap = 1
         self.__map = ""
-        self.__pathPlateau = ""
         self.__raw_lines = []
         self.__n_boards = n_boards
 
@@ -24,26 +45,16 @@ class HexGrid:
 
     # Initialisation de la map en fonction du level
     def load_level_config(self):
-        if self.__game_mode == "classic":
-            if self.__levelMap == 1:
-                self.__map = "board/map/map1.txt"
-                return True
-            elif self.__levelMap == 2:
-                self.__map = "board/map/map2.txt"
-                return True
-            elif self.__levelMap == 3:
-                self.__map = "board/map/map3.txt"
-                return True
-            elif self.__levelMap == 4:
-                self.__map = "board/map/map4.txt"
-                return True
-            else:
-                print("Problème initialisation de map")
-                return False
-        elif self.__game_mode == "custom":
-            self.__map = "board/map/map_custom.txt"
-            return True
-        return None
+        mode_maps = self.MAPS.get(self.__game_mode)
+        if mode_maps is None:
+            return False
+
+        map_path = mode_maps.get(self.__levelMap)
+        if map_path is None:
+            return False
+
+        self.__map = map_path
+        return True
 
     # Obtention de la grille contenue dans map
     def get_grid_by_files(self):
@@ -111,13 +122,7 @@ class HexGrid:
                 tile_index += 1
 
     def get_nb_holes(self):
-        holes_by_board_level = {
-            3: {1:12, 2:8, 3:1},
-            4: {1:16, 2:8, 3:4, 4:1},
-            5: {1:18, 2:12, 3:8, 4:4, 5:1},
-            6: {1:20, 2:16, 3:12, 4:8, 5:4, 6:1}
-        }[self.__n_boards][self.__levelMap]
-        return holes_by_board_level
+        return self.HOLES_BY_BOARD_LEVEL[self.__n_boards][self.__levelMap]
 
     # board
     def get_board(self):
@@ -136,6 +141,3 @@ class HexGrid:
             for tile in row:
                 tiles.append(tile)
         return tiles
-
-    def get_path_plateau(self):
-        return self.__pathPlateau

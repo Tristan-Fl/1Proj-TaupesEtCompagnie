@@ -24,7 +24,8 @@ class DiskManager:
             self.reset_disks(player)
 
     # Regarde si tous les disks du joueur sont cachés
-    def get_hidden_disks(self, player):
+    @staticmethod
+    def get_hidden_disks(player):
         hidden_disks = []
         for disk in player.get_disk_list():
             if disk.is_hidden():
@@ -33,7 +34,8 @@ class DiskManager:
 
 
     # Reset tout les disks
-    def reset_disks(self, player):
+    @staticmethod
+    def reset_disks(player):
         disks = player.get_disk_list()
         for disk in disks:
             disk.hide()
@@ -41,7 +43,8 @@ class DiskManager:
 
 
     # Le joueur choisi une carte et celle-ci est retourné
-    def pick_random_hidden_disk(self, player, index):
+    @staticmethod
+    def pick_random_hidden_disk(player, index):
         disks = player.get_disk_list()
         if disks[index].is_hidden():
             disks[index].reveal()

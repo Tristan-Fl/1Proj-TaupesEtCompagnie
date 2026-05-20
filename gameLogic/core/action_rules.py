@@ -82,7 +82,8 @@ class ActionRules:
                 return False
         return True
 
-    def all_in_holes(self, player):
+    @staticmethod
+    def all_in_holes(player):
         for pawn in player.get_pawn_list():
             tile = pawn.get_tile()
             if tile and not tile.get_hole():

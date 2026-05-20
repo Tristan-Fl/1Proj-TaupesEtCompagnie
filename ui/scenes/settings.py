@@ -19,6 +19,11 @@ class SettingsScene(BaseScene):
         self.__drag_music = False
         self.__drag_sfx = False
 
+        self.__music_offset = 0.0
+        self.__sfx_offset = 0.0
+        self.__music_hovered = False
+        self.__sfx_hovered = False
+
     def set_slider_value(self, slider_rect, mouse_x):
         value = (mouse_x - slider_rect.x) / slider_rect.width
         return max(0.0, min(1.0, value))
@@ -63,14 +68,11 @@ class SettingsScene(BaseScene):
                 self._director.audio.set_sfx_volume(self.__sfx_volume)
 
     def draw(self, screen):
-        self._utils.zoom_in_background(screen)
+        self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, "SETTINGS")
 
         _, self.__btn_rects = self._utils.display_btn(
-            screen,
-            self.__btn_labels,
-            self.__btn_offsets,
-            self._ui_config.font_btn
+            screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn
         )
 
         cfg = self._ui_config
@@ -81,49 +83,89 @@ class SettingsScene(BaseScene):
         slider_h = 8
         knob_r = 12
 
-        music_y = int(h * 0.45)
-        sfx_y = int(h * 0.58)
+        label_h = cfg.font_btn.size("A")[1]
+        track_offset = label_h + 8
+        block_h = track_offset + slider_h // 2 + knob_r
 
-        self.__music_slider_rect = pygame.Rect(base_x, music_y, slider_w, slider_h)
-        self.__sfx_slider_rect = pygame.Rect(base_x, sfx_y, slider_w, slider_h)
+        start_y = int(h * cfg.spaceTilte)
+        step = cfg.btn_h + cfg.spacing
 
-        label_color = (240, 255, 255)
+        music_y = start_y + step
+        sfx_y = music_y + step
+
+        mx = base_x + self.__music_offset
+        sx = base_x + self.__sfx_offset
+
+        self.__music_slider_rect = pygame.Rect(mx + 20, music_y + track_offset, slider_w, slider_h)
+        self.__sfx_slider_rect = pygame.Rect(sx + 20, sfx_y + track_offset, slider_w, slider_h)
+
         track_color = (90, 90, 120)
         fill_color = (255, 255, 255)
-        knob_color = (255, 210, 80)
+        knob_color = (255, 255, 255)
 
-        music_label = self._ui_config.font_btn.render(
-            f"MUSIC : {int(self.__music_volume * 100)}%", True, label_color
-        )
-        screen.blit(music_label, (base_x, music_y - 40))
+        mouse_pos = pygame.mouse.get_pos()
+        anim = cfg.anim_speed
+        target = cfg.target_offset
 
-        pygame.draw.rect(screen, track_color, self.__music_slider_rect, border_radius=8)
-        music_fill_w = int(self.__music_slider_rect.width * self.__music_volume)
-        pygame.draw.rect(
-            screen,
-            fill_color,
-            (self.__music_slider_rect.x, self.__music_slider_rect.y, music_fill_w, slider_h),
-            border_radius=8
-        )
-        music_knob_x = self.__music_slider_rect.x + music_fill_w
-        music_knob_y = self.__music_slider_rect.centery
-        pygame.draw.circle(screen, knob_color, (music_knob_x, music_knob_y), knob_r)
+        music_hover_rect = pygame.Rect(base_x + 10, music_y - 5, slider_w + 20, block_h + 10)
+        sfx_hover_rect = pygame.Rect(base_x + 10, sfx_y - 5, slider_w + 20, block_h + 10)
 
-        sfx_label = self._ui_config.font_btn.render(
-            f"SFX : {int(self.__sfx_volume * 100)}%", True, label_color
-        )
-        screen.blit(sfx_label, (base_x, sfx_y - 40))
+        music_hovered = music_hover_rect.collidepoint(mouse_pos)
+        sfx_hovered = sfx_hover_rect.collidepoint(mouse_pos)
 
-        pygame.draw.rect(screen, track_color, self.__sfx_slider_rect, border_radius=8)
-        sfx_fill_w = int(self.__sfx_slider_rect.width * self.__sfx_volume)
-        pygame.draw.rect(
-            screen,
-            fill_color,
-            (self.__sfx_slider_rect.x, self.__sfx_slider_rect.y, sfx_fill_w, slider_h),
-            border_radius=8
-        )
-        sfx_knob_x = self.__sfx_slider_rect.x + sfx_fill_w
-        sfx_knob_y = self.__sfx_slider_rect.centery
-        pygame.draw.circle(screen, knob_color, (sfx_knob_x, sfx_knob_y), knob_r)
+        if music_hovered and not self.__music_hovered:
+            self._director.audio.play_sfx("hover")
+        if sfx_hovered and not self.__sfx_hovered:
+            self._director.audio.play_sfx("hover")
+        self.__music_hovered = music_hovered
+        self.__sfx_hovered = sfx_hovered
+
+        if music_hovered:
+            self.__music_offset += (target - self.__music_offset) * anim
+        else:
+            self.__music_offset += (0 - self.__music_offset) * anim
+
+        if sfx_hovered:
+            self.__sfx_offset += (target - self.__sfx_offset) * anim
+        else:
+            self.__sfx_offset += (0 - self.__sfx_offset) * anim
+
+        mx = base_x + self.__music_offset
+        sx = base_x + self.__sfx_offset
+
+        slider_colors = (track_color, fill_color, knob_color)
+
+        self.__music_slider_rect = pygame.Rect(mx + 20, music_y + track_offset, slider_w, slider_h)
+        self.__draw_slider(screen, cfg, "MUSIC", self.__music_volume,
+                           self.__music_slider_rect, music_hovered, mx, slider_colors)
+
+        self.__sfx_slider_rect = pygame.Rect(sx + 20, sfx_y + track_offset, slider_w, slider_h)
+        self.__draw_slider(screen, cfg, "SFX", self.__sfx_volume,
+                           self.__sfx_slider_rect, sfx_hovered, sx, slider_colors)
 
         self.draw_back_btn(screen)
+
+    def __draw_slider(self, screen, cfg, label, volume, slider_rect, hovered, offset_x, colors):
+        track_color, fill_color, knob_color = colors
+        knob_r = cfg.slider_knob_radius
+        slider_h = slider_rect.height
+        slider_w = slider_rect.width
+
+        y = slider_rect.y
+        x = slider_rect.x
+
+        label_h = cfg.font_btn.size("A")[1]
+        track_offset = label_h + 24
+        label_y = (y - track_offset) + (cfg.btn_h - label_h) // 2
+
+        text = cfg.font_btn.render(f"{label} : {int(volume * 100)}%", True, cfg.btn_texts_color)
+        screen.blit(text, (x, label_y))
+
+        if hovered:
+            pygame.draw.rect(screen, (255, 255, 255),
+                             pygame.Rect(offset_x + 10, y - 50, slider_w + 20, slider_h + 70), 2, border_radius=10)
+
+        pygame.draw.rect(screen, track_color, slider_rect, border_radius=8)
+        fill_w = int(slider_w * volume)
+        pygame.draw.rect(screen, fill_color, (x, y, fill_w, slider_h), border_radius=8)
+        pygame.draw.circle(screen, knob_color, (x + fill_w, slider_rect.centery), knob_r)
