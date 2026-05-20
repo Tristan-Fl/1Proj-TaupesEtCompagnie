@@ -39,7 +39,7 @@ class CreditsScene(BaseScene):
             (cfg.font_phase, "Direction graphique", WHITE, 8),
             (cfg.font_ui,    "   Tristan FLOGNY", WHITE,  4),
             (cfg.font_phase, "Song designer", WHITE, 8),
-            (cfg.font_ui,     "  Maxence GATIGNOL", , 4),
+            (cfg.font_ui,     "  Maxence GATIGNOL", WHITE, 4),
             (cfg.font_phase, "Graphique designer", WHITE, 8),
             (cfg.font_ui,    "  Maxence GATIGNOL", WHITE, 4),
             (cfg.font_phase, "Réseau", WHITE, 8),
