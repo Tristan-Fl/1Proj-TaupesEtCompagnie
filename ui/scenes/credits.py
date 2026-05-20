@@ -92,9 +92,14 @@ class CreditsScene(BaseScene):
 
         elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_UP:
+                self._director.audio.play_sfx("click")
                 self.__scroll_y = max(0, self.__scroll_y - 24)
             elif event.key == pygame.K_DOWN:
+                self._director.audio.play_sfx("click")
                 self.__scroll_y = min(self.__max_scroll, self.__scroll_y + 24)
+            elif event.key == pygame.K_ESCAPE:
+                self._director.audio.play_sfx("click")
+                self._director.change_scene("main")
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen, "BG_menu")

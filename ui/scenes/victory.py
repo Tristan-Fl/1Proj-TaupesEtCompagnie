@@ -1,5 +1,7 @@
 import os
 import pygame
+from pygame.constants import K_ESCAPE
+
 from ui.scenes.base_scene import BaseScene
 
 

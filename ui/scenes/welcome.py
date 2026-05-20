@@ -12,6 +12,9 @@ class WelcomeScene(BaseScene):
         if event.type in (pygame.KEYDOWN, pygame.MOUSEBUTTONDOWN):
             self._director.audio.play_sfx("click")
             self._director.change_scene("main")
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+            self._director.audio.play_sfx("click")
+            self._director.set_running_f()
 
     def update(self):
         self.__alpha = (self.__alpha + 1.5) % 255

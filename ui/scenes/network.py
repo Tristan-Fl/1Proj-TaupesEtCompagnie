@@ -107,24 +107,8 @@ class NetworkScene(BaseScene):
                         "rotations": cfg.get("rotations", [0, 0, 0, 0])
                     })
 
-
             if self._back_rect.collidepoint(event.pos):
-                self._director.audio.play_sfx("click")
-                if self.__mode == "lobby":
-                    if self.__server:
-                        self.__server.stop()
-
-                    if self.__client:
-                        self.__client.disconnect()
-                        self.__client = None
-
-                    self.__server = None
-                    self.__code = None
-                    self.__mode = "menu"
-                    self._director.set_host(False)
-                else:
-                    self._director.set_host(False)
-                    self._director.change_scene("version")
+                self.__go_back()
 
         if event.type == pygame.KEYDOWN:
             if self.__input_active == "name":
@@ -146,6 +130,25 @@ class NetworkScene(BaseScene):
                 elif event.unicode.isdigit() and len(self.__input_code) < 10:
                     self.__input_code += event.unicode
                 self.__btn_labels[1] = f"CODE : {self.__input_code}"
+
+            if event.key == pygame.K_ESCAPE:
+                self.__go_back()
+
+    def __go_back(self):
+        self._director.audio.play_sfx("click")
+        if self.__mode == "lobby":
+            if self.__server:
+                self.__server.stop()
+            if self.__client:
+                self.__client.disconnect()
+                self.__client = None
+            self.__server = None
+            self.__code = None
+            self.__mode = "menu"
+            self._director.set_host(False)
+        else:
+            self._director.set_host(False)
+            self._director.change_scene("version")
 
     def update(self):
         now = pygame.time.get_ticks()

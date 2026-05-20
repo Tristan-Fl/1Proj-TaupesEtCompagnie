@@ -28,6 +28,10 @@ class ThemeScene(BaseScene):
                 self._director.audio.play_sfx("click")
                 self._director.change_scene("main")
 
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+            self._director.audio.play_sfx("click")
+            self._director.change_scene("main")
+
     def draw(self, screen):
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, "THEMES")

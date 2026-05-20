@@ -29,6 +29,14 @@ class ModeMenuScene(BaseScene):
                     self._director.set_host(False)
                     self._director.change_scene("network")
 
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+            self._director.audio.play_sfx("click")
+            if not self._director.get_host():
+                self._director.change_scene("version")
+            else:
+                self._director.set_host(False)
+                self._director.change_scene("network")
+
     def draw(self, screen):
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, "GAMEMODE")

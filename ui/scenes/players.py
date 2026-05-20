@@ -25,6 +25,13 @@ class PlayersScene(BaseScene):
                 else:
                     self._director.change_scene("custom")
 
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+            self._director.audio.play_sfx("click")
+            if self._director.game_config.get("mode") == "classic":
+                self._director.change_scene("mode")
+            else:
+                self._director.change_scene("custom")
+
     def draw(self, screen):
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, "PLAYERS")

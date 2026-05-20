@@ -67,6 +67,13 @@ class SettingsScene(BaseScene):
                 self.__sfx_volume = self.set_slider_value(self.__sfx_slider_rect, event.pos[0])
                 self._director.audio.set_sfx_volume(self.__sfx_volume)
 
+        elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+            self._director.audio.play_sfx("click")
+            if self._director.get_start():
+                self._director.change_scene("game")
+            else:
+                self._director.change_scene("main")
+
     def draw(self, screen):
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, "SETTINGS")
