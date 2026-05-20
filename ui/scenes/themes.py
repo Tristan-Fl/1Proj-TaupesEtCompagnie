@@ -6,7 +6,7 @@ class ThemeScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
 
-        self.__theme_names = ["DEFAULT", "AGENTS", "SPY", ]
+        self.__theme_names = ["DEFAULT", "AGENTS", ]
         self.__btn_offsets = [0.0] * len(self.__theme_names)
         self.__btn_rects = []
 
