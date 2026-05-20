@@ -414,15 +414,6 @@ class GameScene(BaseScene):
                 self._apply_game_state(state)
                 self.__client.set_game_state(None)
 
-        if gm.get_phase() == "GAME_OVER":
-            # Stocke les données finales dans la config du director pour la scène de victoire
-            cfg = self._director.game_config
-            cfg["winner"] = gm.get_winner()
-            cfg["final_tiles"] = self.__all_tiles
-            cfg["final_rotations"] = self.__rotations
-            cfg["final_board"] = self.__current_board
-            self._director.change_scene("victory")
-            return
 
         if gm.get_phase() == "GRID_OVER":
             # Tente de passer au plateau suivant
@@ -641,6 +632,20 @@ class GameScene(BaseScene):
 
         if self.__show_quit_confirm:
             self.draw_quit_popup(screen)
+
+        if self.__gameManager.get_phase() == "GAME_OVER":
+            cfg = self._director.game_config
+            winner = self.__gameManager.get_winner()
+
+            cfg["winner"] = winner
+            cfg["winner_name"] = self.__player_names[winner.get_id()] if winner else "WINNER"
+            cfg["final_board_shot"] = screen.subsurface(grid_rect).copy()
+            cfg["final_level"] = self.__gameManager.get_current_level()
+            cfg["final_pawn_counts"] = [len(player.get_pawn_list()) for player in self.__gameManager.get_players()]
+            cfg["player_list"] = self.__player_names
+
+            self._director.change_scene("victory")
+            return
 
     # Header avec QUIT + SET + PLACEMENT
     def draw_header(self, screen, rect, mouse):

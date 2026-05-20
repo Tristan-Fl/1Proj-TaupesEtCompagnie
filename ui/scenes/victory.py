@@ -1,84 +1,133 @@
+import os
 import pygame
 from ui.scenes.base_scene import BaseScene
-from ui.hex_render import HexRenderer
 
 
 class VictoryScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
-        self.__font_sub = pygame.font.Font(None, 52)
 
-        # Données du gagnant
-        self.__winner = director.game_config.get("winner", None)
-        self.__winner_id = self.__winner.get_id() if self.__winner else 0
-        self.__winner_name = f"PLAYER {self.__winner_id + 1}"
-        self.__winner_color = self._ui_config.player_colors[self.__winner_id % len(self._ui_config.player_colors)]
+        cfg = self._ui_config
 
-        # État final du plateau
-        self.__final_tiles = director.game_config.get("final_tiles")
-        self.__final_rotations = director.game_config.get("final_rotations")
-        self.__final_board = director.game_config.get("final_board", 0)
+        bg_file = cfg.asset_files.get("BG_game")
+        bg_path = self._utils.get_path(bg_file) if bg_file else None
+        self.__background = pygame.image.load(bg_path).convert() if os.path.isfile(bg_path) else None
 
-        # Rendu hex partagé (plus de duplication avec GameScene)
-        self.__hex = HexRenderer()
-        self.__hex_size = 35
-        self.__offset_x = 0
-        self.__offset_y = 0
-        self.__layout_computed = False
+        game_cfg = director.game_config
+        self.__winner_name = game_cfg.get("winner_name", "WINNER")
+        self.__final_board_shot = game_cfg.get("final_board_shot")
+        self.__final_level = game_cfg.get("final_level", 1)
+        self.__final_pawn_counts = game_cfg.get("final_pawn_counts", [])
+        self.__player_names = game_cfg.get(
+            "player_list",
+            [f"PLAYER {i + 1}" for i in range(len(self.__final_pawn_counts))]
+        )
+
+        self.__title_font = cfg.font_title
+        self.__winner_font = pygame.font.Font(None, 54)
+        self.__section_font = cfg.font_popup
+        self.__stat_font = cfg.font_ui
+        self.__button_font = cfg.font_btn
+
+        self.__main_menu_rect = pygame.Rect(0, 0, cfg.btn_w, cfg.btn_h)
+        self.__back_offset = 0
+        self.__back_surf = self.__button_font.render("MAIN MENU", True, (255, 255, 255))
 
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            if self._back_rect.collidepoint(event.pos):
+            if self.__main_menu_rect.collidepoint(event.pos):
+                self._director.audio.play_sfx("click")
                 self._director.change_scene("main")
 
-    def draw_final_board(self, screen, board_rect):
-        if not self.__final_tiles:
+        elif event.type == pygame.KEYDOWN:
+            if event.key in (pygame.K_RETURN, pygame.K_SPACE, pygame.K_ESCAPE):
+                self._director.audio.play_sfx("click")
+                self._director.change_scene("main")
+
+    def update(self):
+        pass
+
+    def draw_panel_box(self, screen, rect):
+        cfg = self._ui_config
+        panel = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
+        pygame.draw.rect(panel, cfg.game_panel_bg, panel.get_rect(), border_radius=16)
+        pygame.draw.rect(panel, cfg.game_panel_border, panel.get_rect(), 2, border_radius=16)
+        screen.blit(panel, rect.topleft)
+
+    def draw_left_panel(self, screen, rect):
+        cfg = self._ui_config
+
+        title = self.__title_font.render("VICTORY", True, cfg.error)
+        subtitle = self.__winner_font.render(f"{self.__winner_name} WINS!", True, (245, 245, 245))
+        label = self.__section_font.render("Final board", True, (230, 235, 245))
+
+        screen.blit(title, (rect.x, rect.y))
+        screen.blit(subtitle, (rect.x, rect.y + 95))
+        pygame.draw.line(screen, cfg.error, (rect.x, rect.y + 170), (rect.x + 230, rect.y + 170), 4)
+        screen.blit(label, (rect.x, rect.y + 188))
+
+        x = rect.x
+        y = rect.y + 250
+
+        stats_title = self.__section_font.render("Stats", True, (245, 248, 255))
+        screen.blit(stats_title, (x, y))
+        y += 44
+
+        txt = self.__stat_font.render(f"Board reached : {self.__final_level}", True, (220, 230, 245))
+        screen.blit(txt, (x, y))
+        y += 34
+
+        txt = self.__stat_font.render("Pawns remaining :", True, (245, 248, 255))
+        screen.blit(txt, (x, y))
+        y += 34
+
+        for i, count in enumerate(self.__final_pawn_counts):
+            player_name = self.__player_names[i] if i < len(self.__player_names) else f"PLAYER {i + 1}"
+            color = self._ui_config.player_colors[i % len(self._ui_config.player_colors)]
+            txt = self.__stat_font.render(f"{player_name} : {count}", True, color)
+            screen.blit(txt, (x, y))
+            y += 30
+
+    def draw_board_panel(self, screen, rect):
+        self.draw_panel_box(screen, rect)
+
+        if self.__final_board_shot is None:
+            txt = self.__section_font.render("No final board available", True, (230, 235, 245))
+            screen.blit(txt, txt.get_rect(center=rect.center))
             return
 
-        # Calcul layout une seule fois
-        if not self.__layout_computed:
-            self.__hex_size, self.__offset_x, self.__offset_y = self.__hex.compute_layout(self.__final_tiles, board_rect)
-            self.__layout_computed = True
+        img = self.__final_board_shot.convert_alpha()
+        iw, ih = img.get_size()
+        rw, rh = rect.width - 24, rect.height - 24
 
-        pygame.draw.rect(screen, (20, 20, 35), board_rect, border_radius=12)
-        pygame.draw.rect(screen, (60, 60, 90), board_rect, 2, border_radius=12)
-        screen.set_clip(board_rect)
+        scale = min(rw / iw, rh / ih)
+        new_size = (max(1, int(iw * scale)), max(1, int(ih * scale)))
+        scaled = pygame.transform.smoothscale(img, new_size)
 
-        colors = self._ui_config.player_colors
-        for tile in self.__final_tiles:
-            q, r, _ = tile.get_qrs()
-            pos = self.__hex.hex_to_pixel(
-                q, r, self.__hex_size, self.__offset_x, self.__offset_y,
-                self.__final_rotations, self.__final_board)
-            pawn = tile.get_pawn()
-            if pawn is not None:
-                color = colors[pawn.get_player() % len(colors)]
-                border = color
-            else:
-                color  = (45, 45, 65)
-                border = (80, 80, 110)
-            HexRenderer.draw_hexagon(screen, color, pos, self.__hex_size, opacity=180, border_color=border, border_width=2)
-
-        screen.set_clip(None)
+        img_rect = scaled.get_rect(center=rect.center)
+        screen.blit(scaled, img_rect)
 
     def draw(self, screen):
-        self._utils.zoom_in_background(screen, "BG_cover")
         cfg = self._ui_config
         w, h = screen.get_size()
 
-        # Titre coloré avec la couleur du gagnant
-        self._utils.display_title(screen, "VICTORY", color=self.__winner_color)
+        if self.__background:
+            screen.blit(pygame.transform.smoothscale(self.__background, (w, h)), (0, 0))
+        else:
+            screen.fill(cfg.game_bg)
 
-        # Sous-titre
-        sub_surf = self.__font_sub.render(f"{self.__winner_name} WINS!", True, (240, 255, 255))
-        screen.blit(sub_surf, (cfg.margin_left, int(h * 0.08) + 95))
+        overlay = pygame.Surface((w, h), pygame.SRCALPHA)
+        overlay.fill((0, 0, 0, 35))
+        screen.blit(overlay, (0, 0))
 
-        # Ligne décorative
-        pygame.draw.rect(screen, self.__winner_color, pygame.Rect(cfg.margin_left, int(h * 0.08) + 155, 200, 4), border_radius=2)
+        left_rect = pygame.Rect(int(w * 0.05), int(h * 0.08), int(w * 0.26), int(h * 0.80))
+        board_rect = pygame.Rect(int(w * 0.37), int(h * 0.08), int(w * 0.58), int(h * 0.78))
 
-        # Plateau final (moitié droite de l'écran)
-        board_rect = pygame.Rect(w // 2, int(h * 0.08), w // 2 - 20, h - int(h * 0.08) - 20)
-        self.draw_final_board(screen, board_rect)
+        self.draw_left_panel(screen, left_rect)
+        self.draw_board_panel(screen, board_rect)
 
-        # Bouton MAIN MENU
-        self.draw_back_btn(screen, "MAIN MENU")
+        self.__main_menu_rect, _, self.__back_offset = self._utils.display_btn_back(
+            screen,
+            self.__back_offset,
+            self.__back_surf
+        )
