@@ -65,9 +65,6 @@ class Director:
         self.__network_client = None
         self.__player_name = None
 
-        # AI
-        self.__ai_level = "easy"
-
     def set_start(self, start):
         self.__game_start = start
 
@@ -106,12 +103,6 @@ class Director:
 
     def set_running_f(self):
         self.__running = False
-
-    def set_ai_level(self, level):
-        self.__ai_level = level
-
-    def get_ai_level(self):
-        return self.__ai_level
 
     def change_scene(self, scene_name):
         scene_class = self.SCENES[scene_name]

@@ -27,7 +27,7 @@ class GameScene(BaseScene):
         self.__n_boards = cfg.get("boards") or 4
         self.__rotations = cfg.get("rotations", [0, 0, 0, 0])
         self.__version = cfg.get("version")
-
+        self.__level_ai = cfg.get("ai")
         self.__ai_timer = 0
         self.__ai_delay = 20
 
@@ -41,7 +41,7 @@ class GameScene(BaseScene):
         self.__set_rect = pygame.Rect(104, 8, 60, 34)
 
         # Logique de jeu
-        self.__gameManager = GameManager(self.__game_mode, self.__n_players, self.__n_boards, self.__version)
+        self.__gameManager = GameManager(self.__game_mode, self.__n_players, self.__n_boards, self.__version, self.__level_ai)
         self.__all_tiles = self.__gameManager.get_all_tiles_flat() # Liste plate de toutes les tuiles
 
         # Rendu hexagonal

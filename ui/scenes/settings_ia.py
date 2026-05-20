@@ -1,6 +1,5 @@
 import pygame
 from ui.scenes.base_scene import BaseScene
-from gameLogic.ai.base_ai import BaseAI
 
 
 class LevelAI(BaseScene):
@@ -15,17 +14,15 @@ class LevelAI(BaseScene):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             for label, rect in zip(self.__btn_labels, self.__btn_rects):
                 if rect.collidepoint(event.pos):
+                    self._director.game_config["ai"] = label.lower()
                     if label == "Easy":
                         self._director.audio.play_sfx("click")
-                        self._director.set_ai_level(label[0])
                         self._director.change_scene("mode")
                     if label == "Medium":
                         self._director.audio.play_sfx("click")
-                        self._director.set_ai_level(label[1])
                         self._director.change_scene("mode")
                     elif label == "Hard":
                         self._director.audio.play_sfx("click")
-                        self._director.set_ai_level(label[2])
                         self._director.change_scene("mode")
             if self._back_rect.collidepoint(event.pos):
                 self._director.audio.play_sfx("click")

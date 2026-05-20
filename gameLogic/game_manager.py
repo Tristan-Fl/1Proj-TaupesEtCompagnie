@@ -7,7 +7,7 @@ from gameLogic.ai.base_ai import BaseAI
 import time
 
 class GameManager:
-    def __init__(self, game_mode, n_players, n_boards, version):
+    def __init__(self, game_mode, n_players, n_boards, version, level):
         self.__hexGrid = HexGrid(game_mode,n_boards)
         self.__board = None
         self.__n_players = n_players
@@ -17,7 +17,7 @@ class GameManager:
         self.__n_boards = n_boards
         self.__version = version
 
-        self.__ai = BaseAI( "hard", self)
+        self.__ai = BaseAI( level, self)
         self.__ai_best_move = None
         self.__ai_best_pawn = None
 
