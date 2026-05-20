@@ -77,19 +77,19 @@ class BaseAI:
         return list(duplicates)
 
     def evaluate_move(self, pawn, tile):
+        tiles_holes = self.get_tiles_close_to_hole()
         score = 0
         if tile.get_hole():
             score += 10
         if tile.get_special() and self.__level in ("medium", "hard"):
             score += 5
-        if tile in self.get_tiles_close_to_hole() and self.__level == "hard":
+        if tile in tiles_holes and self.__level == "hard":
             score += 2
         if pawn.get_tile().get_hole():
             score -= 10
-
         return score
 
-    def choose_best_pawn_by_move(self):
+    def choose_best_pawn_and_tile_by_move(self):
         best_score = -99999999999999
         best_pawn = None
         best_tile = None
@@ -104,5 +104,7 @@ class BaseAI:
                     best_score = score
                     best_pawn = pawn
                     best_tile = tile
+        if not best_pawn and not best_tile :
+            return None,None
 
         return best_pawn, best_tile

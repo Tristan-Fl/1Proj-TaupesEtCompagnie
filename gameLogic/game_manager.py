@@ -16,7 +16,10 @@ class GameManager:
         self.__game_mode = game_mode
         self.__n_boards = n_boards
         self.__version = version
+
         self.__ai = BaseAI( "hard", self)
+        self.__ai_best_move = None
+        self.__ai_best_pawn = None
 
         self.__disk_manager = DiskManager(game_mode)
         self.__disk_see = 1
@@ -208,17 +211,18 @@ class GameManager:
             index = self.__ai.choose_disk()
             if index is not None:
                 self.pick_disk(index)
+            if self.__rules.must_pass_turn(self.get_current_player(),self.__disk_value):
+                self.pass_turn()
         elif self.__phase == "SELECT_PAWN":
-            pawn, tile = self.__ai.choose_best_pawn_by_move()
-            if pawn:
-                self.__selected_pawn = pawn
-                self.select_pawn(pawn)
+            self.__ai_best_pawn, self.__ai_best_move = self.__ai.choose_best_pawn_and_tile_by_move()
+            if self.__ai_best_pawn:
+                self.__selected_pawn = self.__ai_best_pawn
+                self.select_pawn(self.__ai_best_pawn)
         elif self.__phase == "MOVE":
-            pawn, tile = self.__ai.choose_best_pawn_by_move()
-            if pawn and tile:
+            if self.__ai_best_pawn and self.__ai_best_move:
                 if self.__selected_pawn:
-                    if self.move_pawn(tile):
-                        if not self.check_special_case(tile):
+                    if self.move_pawn(self.__ai_best_move):
+                        if not self.check_special_case(self.__ai_best_move):
                             self.set_selected_tile(None)
                             self.end_turn()
 #---------------------------------------------------util function-------------------------------------------------------#
@@ -297,7 +301,7 @@ class GameManager:
         self.__special_case = False
 
         self.__current_player_index = (self.__current_player_index + 1) % len(self.__players)
-        if self.get_current_player().is_eliminated():
+        while self.get_current_player().is_eliminated():
             self.__current_player_index = (self.__current_player_index + 1) % len(self.__players)
         if not self.get_current_player().is_eliminated():
             self.check_and_reset(self.get_current_player())

@@ -29,7 +29,7 @@ class GameScene(BaseScene):
         self.__version = cfg.get("version")
 
         self.__ai_timer = 0
-        self.__ai_delay = 10
+        self.__ai_delay = 20
 
         self.__network = self._director.game_config.get("network", False)
 
