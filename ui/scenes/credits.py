@@ -6,7 +6,7 @@ class CreditsScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
         self.__scroll_y   = 0
-        self.__content    = self.__build_content()
+        self.__content  = self.__build_content()
         self.__max_scroll = 0
 
     def __build_content(self):
@@ -32,10 +32,9 @@ class CreditsScene(BaseScene):
             (cfg.font_btn,   "DÉVELOPPEMENT", ACCENT, 36, 0),
             (cfg.font_phase, "Chef de projet", WHITE,  8, 0),
             (cfg.font_ui,    "Timoté BOURLON", GREY, 4, 15),
-            (cfg.font_phase, "Game logic", WHITE, 8, 0),
+            (cfg.font_phase, "Logique du jeu", WHITE, 8, 0),
+            (cfg.font_ui, "Eliott BOISARD", GREY, 4, 15),
             (cfg.font_ui,    "Timoté BOURLON", GREY, 4, 15),
-            (cfg.font_ui,    "Eliott BOISARD", GREY, 4, 15),
-            (cfg.font_ui,    "Tristan FLOGNY", GREY, 4, 15),
             (cfg.font_phase, "Directeur graphique", WHITE, 8, 0),
             (cfg.font_ui,    "Tristan FLOGNY", GREY,  4, 15),
             (cfg.font_phase, "Song designer", WHITE, 8, 0),
@@ -45,6 +44,8 @@ class CreditsScene(BaseScene):
             (cfg.font_ui, "Tristan FLOGNY", GREY, 4, 15),
             (cfg.font_phase, "Réseau", WHITE, 8, 0),
             (cfg.font_ui,    "Timoté BOURLON", GREY,  4, 15),
+            (cfg.font_phase, "Intelligence Artificiel", WHITE, 8, 0),
+            (cfg.font_ui, "Eliott BOISARD", GREY, 4, 15),
 
             (cfg.font_btn,   "STACK TECHNIQUE", ACCENT, 36, 0),
             (cfg.font_phase, "Langage & moteur", WHITE, 8, 0),

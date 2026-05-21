@@ -40,6 +40,7 @@ class UIConfig:
         self.theme_zoom = 1.20
         self.version_zoom = 1.20
         self.network_zoom = 1.30
+        self.ai_zoom = 1.30
         self.mode_zoom = 1.40
         self.custom_zoom = 1.50
         self.players_zoom = 1.60
