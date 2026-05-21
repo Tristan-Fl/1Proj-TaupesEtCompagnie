@@ -288,6 +288,7 @@ class GameScene(BaseScene):
                         gm.set_selected_tile(tile)
                     else:
                         gm.set_selected_tile(None)
+                        self._director.audio.play_sfx("place")
 
             elif gm.get_phase() == "WAIT_DISK":
                 disk = self.handle_disk_click(mouse_pos)
@@ -318,6 +319,7 @@ class GameScene(BaseScene):
                     if gm.move_pawn(tile):
                         if not gm.check_special_case(tile):
                             gm.set_selected_tile(None)
+                            self._director.audio.play_sfx("move")
                             gm.end_turn()
 
     def on_resume(self):
@@ -335,6 +337,7 @@ class GameScene(BaseScene):
         disks = self.__gameManager.get_current_player().get_disk_list()
         for rect, i in self.__disk_rects:
             if rect.collidepoint(mouse_pos):
+                self._director.audio.play_sfx("disk")
                 return disks[i]
         return None
 
