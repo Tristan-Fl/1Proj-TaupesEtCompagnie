@@ -9,13 +9,14 @@ class BaseAI:
         self.__level = level
         self.__gameManager = game_manager
 
+# initialization of temporal variables
     def init(self, board, player, rules, disk_value):
         self.__rules = rules
         self.__disk_value = disk_value
         self.__board = board
         self.__player = player
 
-
+#choose a random tile to put the pawn in PLACEMENT phase
     def choose_placement_tile(self):
         valid_tiles = []
         for row in self.__board:
@@ -30,6 +31,7 @@ class BaseAI:
             return None
         return random.choice(valid_tiles)
 
+#choose a random disk in DISK phase
     def choose_disk(self):
         valid_indexes = []
         disks = self.__player.get_disk_list()
@@ -40,6 +42,7 @@ class BaseAI:
             return None
         return random.choice(valid_indexes)
 
+#a function that return the tile closes to hole
     def get_tiles_close_to_hole(self):
         close_tiles = set()
         for row in self.__board:
@@ -49,6 +52,8 @@ class BaseAI:
                         close_tiles.add(neighbor)
         return close_tiles
 
+#a function that is use in get_tiles_close_to_hole to get the tiles close to a hole, this will browse all the closes position
+    # of the parameter tile
     def get_neighbors(self, tile):
         q, r, s = tile.get_qrs()
         directions = [
@@ -65,6 +70,7 @@ class BaseAI:
                 neighbors.append(neighbor)
         return neighbors
 
+#this will return the list of the tiles appearing the most
     def get_duplicate_tiles(self, tiles):
         seen = set()
         duplicates = set()
@@ -76,6 +82,7 @@ class BaseAI:
 
         return list(duplicates)
 
+#this is the function that evaluate every move
     def evaluate_move(self, pawn, tile):
         tiles_holes = self.get_tiles_close_to_hole()
         score = 0
@@ -89,6 +96,7 @@ class BaseAI:
             score -= 10
         return score
 
+#this function is choosing the best move that every pawn can make and then choose the best pawn by moove
     def choose_best_pawn_and_tile_by_move(self):
         best_score = -99999999999999
         best_pawn = None

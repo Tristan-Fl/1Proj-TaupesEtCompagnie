@@ -199,6 +199,8 @@ class GameManager:
         self.__rules = ActionRules(self.__board, self.__n_players)
 
 # ---------------------------------------------------------Ai-----------------------------------------------------------#
+    #play_ai_turn controls the AI player's turn according to the current game phase. It selects and executes the
+    # appropriate action (placement, disk selection, pawn selection, or movement) based on the AI's decision.
     def play_ai_turn(self):
         if not self.get_current_player().get_is_ai():
             return
