@@ -7,8 +7,8 @@ class AudioManager:
         self.__director = director
         self.__utils = director.utils
 
-        self.__music_volume = 0.5
-        self.__sfx_volume = 0.7
+        self.__music_volume = 0.15
+        self.__sfx_volume = 0.6
         self.__current_music = None
         self.__sounds = {}
 
