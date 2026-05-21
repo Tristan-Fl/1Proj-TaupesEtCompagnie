@@ -29,6 +29,10 @@ class GameScene(BaseScene):
         self.__game_mode = cfg.get("mode")
         self.__n_boards = cfg.get("boards") or 4
         self.__rotations = cfg.get("rotations", [0, 0, 0, 0])
+        self.__version = cfg.get("version")
+        self.__level_ai = cfg.get("ai")
+        self.__ai_timer = 0
+        self.__ai_delay = 20
 
         self.__network = self._director.game_config.get("network", False)
 
@@ -40,7 +44,7 @@ class GameScene(BaseScene):
         self.__set_rect = pygame.Rect(104, 8, 60, 34)
 
         # Logique de jeu
-        self.__gameManager = GameManager(self.__game_mode, self.__n_players, self.__n_boards)
+        self.__gameManager = GameManager(self.__game_mode, self.__n_players, self.__n_boards, self.__version, self.__level_ai)
         self.__all_tiles = self.__gameManager.get_all_tiles_flat() # Liste plate de toutes les tuiles
 
         # Rendu hexagonal
@@ -232,12 +236,18 @@ class GameScene(BaseScene):
         Chaque phase a sa propre logique d'interaction avec la grille ou les disques.
         (Penser à faire le lien avec les placement pour que la doc soit plus sympa)
         """
+        gm = self.__gameManager
+
+        if gm.get_current_player().get_is_ai() and self.__version == "ai":
+            gm.play_ai_turn()
+            return
+
         if self.__network and self.__client:
-            if self.__client.get_player_index() != self.__gameManager.get_current_player().get_id():
+
+            if self.__client.get_player_index() != gm.get_current_player().get_id():
                 return
 
             tile = self.get_click_tile(mouse_pos)
-            gm = self.__gameManager
 
             if gm.get_phase() == "PLACEMENT":
                 if tile:
@@ -283,7 +293,6 @@ class GameScene(BaseScene):
 
         else:
             tile = self.get_click_tile(mouse_pos)
-            gm = self.__gameManager
 
             if gm.get_phase() == "PLACEMENT":
                 if tile:
@@ -405,6 +414,12 @@ class GameScene(BaseScene):
         - GAME_OVER : passage à la scène de victoire
         - GRID_OVER : changement de plateau et réinitialisation du layout
         """
+        if self.__version == "ai" and self.__gameManager.get_current_player().get_is_ai():
+            self.__ai_timer += 1
+
+            if self.__ai_timer >= self.__ai_delay:
+                self.__ai_timer = 0
+                self.process_phase(None)
 
         # Effet "Your turn"
         self.__blink_timer += 1

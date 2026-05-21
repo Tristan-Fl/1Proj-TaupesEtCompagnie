@@ -1,6 +1,7 @@
 class Player:
     def __init__(self, idPlayer):
         self.__id = idPlayer
+        self.__is_ai = False
         self.__pawn_list = []
         self.__disk_list = []
         self.__dead = False
@@ -50,3 +51,11 @@ class Player:
     def check_elimination(self):
         if len(self.__pawn_list) == 0:
             self.__dead = True
+
+#ai
+
+    def set_is_ai(self):
+        self.__is_ai = True
+
+    def get_is_ai(self):
+        return self.__is_ai

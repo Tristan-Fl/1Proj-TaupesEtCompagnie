@@ -25,7 +25,8 @@ class CustomBoardsScene(BaseScene):
             for i, rect in enumerate(self.__btn_rects):
                 if rect.collidepoint(event.pos):
                     n = self.__board_choices[i]
-                    self._director.game_config = {"mode": "custom", "boards": n}
+                    self._director.game_config["mode"] = "custom"
+                    self._director.game_config["board"] = n
                     self._director.audio.play_sfx("click")
                     self._director.change_scene("players")
             if self._back_rect.collidepoint(event.pos):

@@ -3,9 +3,11 @@ from gameLogic.core.disk_manager import DiskManager
 from gameLogic.player import Player
 from gameLogic.core.action_rules import ActionRules
 from gameLogic.pawn import Pawn
+from gameLogic.ai.base_ai import BaseAI
+import time
 
 class GameManager:
-    def __init__(self, game_mode, n_players, n_boards):
+    def __init__(self, game_mode, n_players, n_boards, version, level):
         self.__hexGrid = HexGrid(game_mode,n_boards)
         self.__board = None
         self.__n_players = n_players
@@ -13,6 +15,11 @@ class GameManager:
         self.__current_player_index = 0
         self.__game_mode = game_mode
         self.__n_boards = n_boards
+        self.__version = version
+
+        self.__ai = BaseAI( level, self)
+        self.__ai_best_move = None
+        self.__ai_best_pawn = None
 
         self.__disk_manager = DiskManager(game_mode)
         self.__disk_see = 1
@@ -39,11 +46,19 @@ class GameManager:
         self.__board = self.__hexGrid.initialisationComplete()
 
     def init_players(self):
+        print(self.__version)
         for i in range(self.__n_players):
-            player = Player(i)
+            if self.__version == "ai":
+                if i == 0:
+                    player = Player(i)
+                else:
+                    player = Player(i)
+                    player.set_is_ai()
+            else:
+                player = Player(i)
             self.__disk_manager.create_disk(player)
             self.__players.append(player)
-        self.__rules = ActionRules(self.__board,self.__n_players)
+        self.__rules = ActionRules(self.__board, self.__n_players)
 
 #----------------------------------------------------process phase------------------------------------------------------#
 
@@ -185,7 +200,35 @@ class GameManager:
         self.__board = self.__hexGrid.get_board()
         self.__rules = ActionRules(self.__board, self.__n_players)
 
-
+# ---------------------------------------------------------Ai-----------------------------------------------------------#
+    #play_ai_turn controls the AI player's turn according to the current game phase. It selects and executes the
+    # appropriate action (placement, disk selection, pawn selection, or movement) based on the AI's decision.
+    def play_ai_turn(self):
+        if not self.get_current_player().get_is_ai():
+            return
+        self.__ai.init(self.__board, self.get_current_player(), self.__rules, self.__disk_value)
+        if self.__phase == "PLACEMENT":
+            tile = self.__ai.choose_placement_tile()
+            if tile:
+                self.place_pawn(tile)
+        elif self.__phase == "WAIT_DISK":
+            index = self.__ai.choose_disk()
+            if index is not None:
+                self.pick_disk(index)
+            if self.__rules.must_pass_turn(self.get_current_player(),self.__disk_value):
+                self.pass_turn()
+        elif self.__phase == "SELECT_PAWN":
+            self.__ai_best_pawn, self.__ai_best_move = self.__ai.choose_best_pawn_and_tile_by_move()
+            if self.__ai_best_pawn:
+                self.__selected_pawn = self.__ai_best_pawn
+                self.select_pawn(self.__ai_best_pawn)
+        elif self.__phase == "MOVE":
+            if self.__ai_best_pawn and self.__ai_best_move:
+                if self.__selected_pawn:
+                    if self.move_pawn(self.__ai_best_move):
+                        if not self.check_special_case(self.__ai_best_move):
+                            self.set_selected_tile(None)
+                            self.end_turn()
 #---------------------------------------------------util function-------------------------------------------------------#
 
     @staticmethod
@@ -263,7 +306,7 @@ class GameManager:
         self.__special_case = False
 
         self.__current_player_index = (self.__current_player_index + 1) % len(self.__players)
-        if self.get_current_player().is_eliminated():
+        while self.get_current_player().is_eliminated():
             self.__current_player_index = (self.__current_player_index + 1) % len(self.__players)
         if self.__phase == "PLACEMENT":
             return
@@ -288,6 +331,7 @@ class GameManager:
                 return True
 
         elif self.__phase == "SELECT_PAWN":
+            print(self.__disk_value, player)
             can_pass = self.__rules.must_pass_turn(player, self.__disk_value) or self.__rules.all_in_holes(player)
             if can_pass:
                 self.__selected_tile = None

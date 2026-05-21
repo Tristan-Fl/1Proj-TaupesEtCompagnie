@@ -15,6 +15,7 @@ from ui.scenes.settings import SettingsScene
 from ui.scenes.game import GameScene
 from ui.scenes.themes import ThemeScene
 from ui.scenes.network import NetworkScene
+from ui.scenes.settings_ia import LevelAI
 from ui.scenes.credits import CreditsScene
 from ui.variable_ui import UIConfig
 from ui.utils import Utils
@@ -35,7 +36,8 @@ class Director:
         "game": GameScene,
         "themes": ThemeScene,
         "network": NetworkScene,
-        "credits" : CreditsScene
+        "credits" : CreditsScene,
+        "ai": LevelAI
     }
 
     def __init__(self):
