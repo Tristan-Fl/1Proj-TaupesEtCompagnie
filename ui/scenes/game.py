@@ -956,7 +956,7 @@ class GameScene(BaseScene):
         box.center = (w // 2, h // 2)
 
         # Fond menu dans la popup
-        raw_path = self._ui_config.asset_files['BG_menu']
+        raw_path = self._ui_config.asset_files['BG_sad']
         bg_path = self._utils.get_path(raw_path)
 
         if os.path.isfile(bg_path):

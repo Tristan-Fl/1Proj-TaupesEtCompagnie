@@ -139,6 +139,7 @@ class UIConfig:
             'BG_cover': f'{base}/backgrounds/cover.png',
             'BG_game': f'{base}/backgrounds/game.png',
             'BG_player': f'{base}/backgrounds/player.png',
+            'BG_sad': f'{base}/backgrounds/sad.png',
             'B1': f'{base}/boards/B1.png',
             'B2': f'{base}/boards/B2.png',
             'B3': f'{base}/boards/B3.png',
