@@ -1,6 +1,6 @@
 class Traduction:
     def __init__(self):
-        self.__lang = "es"
+        self.__lang = "eng"
         self._texts = self._texts = {
             "fr": {
                 # --- Général ---

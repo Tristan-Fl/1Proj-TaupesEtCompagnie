@@ -46,6 +46,8 @@ class CreditsScene(BaseScene):
             (cfg.font_ui,    "Timoté BOURLON", GREY,  4, 15),
             (cfg.font_phase, "Intelligence Artificiel", WHITE, 8, 0),
             (cfg.font_ui, "Eliott BOISARD", GREY, 4, 15),
+            (cfg.font_phase, "Traduction et Logique Traduction", WHITE, 8, 0),
+            (cfg.font_ui, "Eliott BOISARD", GREY, 4, 15),
 
             (cfg.font_btn,   "STACK TECHNIQUE", ACCENT, 36, 0),
             (cfg.font_phase, "Langage & moteur", WHITE, 8, 0),
