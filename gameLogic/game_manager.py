@@ -62,6 +62,8 @@ class GameManager:
         self.get_current_player().set_pawn(pawn)
 
         if self.all_pawns_placed():
+            for player in self.__players:
+                self.__disk_manager.reset_disks(player)
             self.next_player()
             self.__phase = "WAIT_DISK"
         else:
@@ -187,7 +189,7 @@ class GameManager:
 #---------------------------------------------------util function-------------------------------------------------------#
 
     @staticmethod
-    def rotate_coords(self, q, r, steps):
+    def rotate_coords(q, r, steps):
         for _ in range(steps%6):
             q, r =-r, q+r
         return q, r
@@ -263,6 +265,8 @@ class GameManager:
         self.__current_player_index = (self.__current_player_index + 1) % len(self.__players)
         if self.get_current_player().is_eliminated():
             self.__current_player_index = (self.__current_player_index + 1) % len(self.__players)
+        if self.__phase == "PLACEMENT":
+            return
         if not self.get_current_player().is_eliminated():
             self.check_and_reset(self.get_current_player())
             return
@@ -357,3 +361,11 @@ class GameManager:
 
     def get_all_tiles_flat(self):
         return self.__hexGrid.get_all_tiles_flat()
+
+    def get_can_pass(self):
+        player = self.get_current_player()
+        if self.__phase == "WAIT_DISK":
+            return self.__rules.all_in_holes(player)
+        elif self.__phase == "SELECT_PAWN":
+            return self.__rules.must_pass_turn(player, self.__disk_value) or self.__rules.all_in_holes(player)
+        return False

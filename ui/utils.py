@@ -1,12 +1,13 @@
 import pygame
 import os
 
+
 class Utils:
     def __init__(self, director):
         self.__director = director
         self.__bg_cache = {}
         self.__BASE_DIR = os.path.dirname(os.path.abspath(__file__))  # /ui
-        self.__PROJECT_DIR = os.path.dirname(self.__BASE_DIR) #/1Proj-TaupesEtCompagnie
+        self.__PROJECT_DIR = os.path.dirname(self.__BASE_DIR)  # /1Proj-TaupesEtCompagnie
         self.__is_fullscreen = getattr(self.__director, 'fullscreen', False)
 
         # états séparés pour le hover
@@ -39,14 +40,14 @@ class Utils:
     def draw_background_zoomed(screen, bg_image, zoom):
         w, h = screen.get_size()
         scaled = pygame.transform.smoothscale_by(bg_image, zoom)
-        ox = (w - scaled.get_width())  // 2
+        ox = (w - scaled.get_width()) // 2
         oy = (h - scaled.get_height()) // 2
         screen.blit(scaled, (ox, oy))
 
     def zoom_in_background(self, screen, bg_key):
         bg = self.load_background(screen, bg_key)
         self.draw_background_zoomed(screen, bg, self.__director.get_zoom())
-        
+
     @staticmethod
     def scale_contain(surface, max_w, max_h):
         w, h = surface.get_size()
@@ -62,13 +63,13 @@ class Utils:
         dy = a[1] - b[1]
         return dx * dx + dy * dy
 
-    def display_btn(self, screen, btn_labels, btn_offsets, font_btn, colors=None, selected_index=-1):
+    def display_btn(self, screen, btn_labels, btn_offsets, font_btn, colors=None, btn_start=0, images=None,
+                    selected_index=-1):
         cfg = self.__director.ui_config
         w, h = screen.get_size()
-        start_y = int(h * cfg.spaceTilte)
+        start_y = int(h * cfg.spaceTilte) + btn_start
         btn_rects = []
         mouse_pos = pygame.mouse.get_pos()
-
         current_hovered = set()
 
         for i, label in enumerate(btn_labels):
@@ -76,8 +77,7 @@ class Utils:
             y = start_y + i * (cfg.btn_h + cfg.spacing)
 
             if label == "FULLSCREEN":
-                fs_state = "WINDOWED" if self.__is_fullscreen else "FULLSCREEN"
-                display_label = fs_state
+                display_label = "WINDOWED" if self.__is_fullscreen else "FULLSCREEN"
                 text_color = (255, 255, 255)
             else:
                 display_label = label
@@ -92,12 +92,10 @@ class Utils:
             hovered = mouse_hovered or kb_selected
 
             hover_key = ("btn", i, label)
-            if mouse_hovered:
+            if hovered:
                 current_hovered.add(hover_key)
                 if hover_key not in self.__hovered_menu_buttons:
                     self.__director.audio.play_sfx("hover")
-
-            if hovered:
                 btn_offsets[i] += (cfg.target_offset - btn_offsets[i]) * cfg.anim_speed
             else:
                 btn_offsets[i] += (0 - btn_offsets[i]) * cfg.anim_speed
@@ -106,11 +104,19 @@ class Utils:
             rect = pygame.Rect(x, y, btn_w, cfg.btn_h)
             btn_rects.append(pygame.Rect(base_x, y, btn_w, cfg.btn_h))
 
+            img_offset = 0
+            if images and i in images:
+                img_size = cfg.btn_h - 16
+                img_scaled = pygame.transform.smoothscale(images[i], (img_size, img_size))
+                screen.blit(img_scaled, (x + 12, y + 8))
+                img_offset = img_size + 16
+
             text_surf = font_btn.render(display_label, True, text_color)
-            screen.blit(text_surf, text_surf.get_rect(midleft=(x + 20, rect.centery)))
+            screen.blit(text_surf, text_surf.get_rect(midleft=(x + 20 + img_offset, rect.centery)))
 
             if hovered:
-                pygame.draw.rect(screen, (255, 255, 255), rect, 2, border_radius=10)
+                hover_color = colors[i] if (colors and i < len(colors)) else (255, 255, 255)
+                pygame.draw.rect(screen, hover_color, rect, 2, border_radius=10)
 
         self.__hovered_menu_buttons = current_hovered
         return mouse_pos, btn_rects

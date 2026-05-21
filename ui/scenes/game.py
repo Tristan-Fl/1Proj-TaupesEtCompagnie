@@ -420,6 +420,12 @@ class GameScene(BaseScene):
                 self._apply_game_state(state)
                 self.__client.set_game_state(None)
 
+        if not self.__network:
+            if gm.get_phase() == "PLACEMENT":
+                for player in gm.get_players():
+                    for disk in player.get_disk_list():
+                        disk.reveal()
+
 
         if gm.get_phase() == "GRID_OVER":
             # Tente de passer au plateau suivant
@@ -482,6 +488,11 @@ class GameScene(BaseScene):
             disk_list = player.get_disk_list()
             server_disks = players_disks[i]
 
+            if state["phase"] == "PLACEMENT":
+                for disk in disk_list:
+                    disk.reveal()
+                continue
+
             if not disk_list:
                 from gameLogic.disk import Disk
                 for disk_data in server_disks:
@@ -490,14 +501,16 @@ class GameScene(BaseScene):
                         disk.reveal()
                     player.set_disk(disk)
             else:
-                for j, disk_data in enumerate(server_disks):
-                    if j >= len(disk_list):
-                        continue
-                    disk = disk_list[j]
+                from gameLogic.disk import Disk
+                player.clear_disks()
+
+                for disk_data in server_disks:
+                    disk = Disk(disk_data["value"])
                     if disk_data["hidden"]:
                         disk.hide()
                     else:
                         disk.reveal()
+                    player.set_disk(disk)
 
         selected = state.get("selected_pawn")
         if selected:
@@ -927,13 +940,23 @@ class GameScene(BaseScene):
 
             screen.blit(lbl, (cx + 26, status_y))
 
-        # Bouton PASS TURN
-        bx = rect.right - pass_btn_w - 8
-        btn = pygame.Rect(bx, pad_y, pass_btn_w, card_h)
-        pygame.draw.rect(screen, (100, 180, 255), btn, border_radius=8)
-        lbl = self._ui_config.font_ui.render("PASS TURN", True, (255, 255, 255))
-        screen.blit(lbl, lbl.get_rect(center=btn.center))
-        self.__pass_turn_rect = btn
+            # Bouton PASS TURN
+            bx = rect.right - pass_btn_w - 8
+            btn = pygame.Rect(bx, pad_y, pass_btn_w, card_h)
+
+            can_pass = self.__gameManager.get_can_pass()
+
+            btn_surf = pygame.Surface((pass_btn_w, card_h), pygame.SRCALPHA)
+            pygame.draw.rect(btn_surf, (100, 180, 255) if can_pass else (20, 20, 35, 180), (0, 0, pass_btn_w, card_h),
+                             border_radius=8)
+            border_color = (250, 250, 250)
+            pygame.draw.rect(btn_surf, border_color, (0, 0, pass_btn_w, card_h), 2, border_radius=8)
+            screen.blit(btn_surf, btn.topleft)
+
+            lbl_color = (250, 250, 250)
+            lbl = self._ui_config.font_ui.render("PASS TURN", True, lbl_color)
+            screen.blit(lbl, lbl.get_rect(center=btn.center))
+            self.__pass_turn_rect = btn
 
     def draw_quit_popup(self, screen):
         """

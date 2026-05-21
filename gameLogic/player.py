@@ -37,6 +37,9 @@ class Player:
         if disk in self.__disk_list:
             self.__disk_list.remove(disk)
 
+    def clear_disks(self):
+        self.__disk_list.clear()
+
 #alive/dead
     def is_eliminated(self):
         return self.__dead
