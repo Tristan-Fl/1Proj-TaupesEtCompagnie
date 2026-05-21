@@ -7,13 +7,13 @@ class PlayersScene(BaseScene):
         super().__init__(director)
 
         self.__player_choices = [2, 3, 4]
-        self.__btn_labels = [f"{n} PLAYERS" for n in self.__player_choices]
+        self.__btn_labels = [f"{n} {self._director.trad.get_ui_word("players")}" for n in self.__player_choices]
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * len(self.__btn_labels)
 
     def go_back(self):
         self._director.audio.play_sfx("click")
-        if self._director.game_config.get("mode") == "classic":
+        if self._director.game_config.get("mode") == self._director.trad.get_ui_word("classic"):
             self._director.change_scene("mode")
         else:
             self._director.change_scene("custom")
@@ -31,7 +31,7 @@ class PlayersScene(BaseScene):
                     self._director.change_scene("orientation")
             if self._back_rect.collidepoint(event.pos):
                 self._director.audio.play_sfx("click")
-                if self._director.game_config.get("mode") == "classic":
+                if self._director.game_config.get("mode") == self._director.trad.get_ui_word("classic"):
                     self._director.change_scene("mode")
                 else:
                     self._director.change_scene("custom")
@@ -41,14 +41,14 @@ class PlayersScene(BaseScene):
 
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             self._director.audio.play_sfx("click")
-            if self._director.game_config.get("mode") == "classic":
+            if self._director.game_config.get("mode") == self._director.trad.get_ui_word("classic"):
                 self._director.change_scene("mode")
             else:
                 self._director.change_scene("custom")
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen, "BG_menu")
-        self._utils.display_title(screen, "PLAYERS")
+        self._utils.display_title(screen, self._director.trad.get_ui_word("players"))
 
         _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn, selected_index=self._selected_index)
 

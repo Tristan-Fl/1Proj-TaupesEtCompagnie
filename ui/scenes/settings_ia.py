@@ -6,7 +6,7 @@ class LevelAI(BaseScene):
     def __init__(self, director):
         super().__init__(director)
 
-        self.__btn_labels = ["Easy", "Medium", "Hard"]
+        self.__btn_labels = [self._director.trad.get_ui_word("easy"), self._director.trad.get_ui_word("medium"), self._director.trad.get_ui_word("hard")]
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * len(self.__btn_labels)
 
@@ -14,14 +14,16 @@ class LevelAI(BaseScene):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             for label, rect in zip(self.__btn_labels, self.__btn_rects):
                 if rect.collidepoint(event.pos):
-                    self._director.game_config["ai"] = label.lower()
-                    if label == "Easy":
+                    if label == self._director.trad.get_ui_word("easy"):
+                        self._director.game_config["ai"] = "easy"
                         self._director.audio.play_sfx("click")
                         self._director.change_scene("mode")
-                    if label == "Medium":
+                    if label == self._director.trad.get_ui_word("medium"):
+                        self._director.game_config["ai"] = "medium"
                         self._director.audio.play_sfx("click")
                         self._director.change_scene("mode")
-                    elif label == "Hard":
+                    elif label == self._director.trad.get_ui_word("hard"):
+                        self._director.game_config["ai"] = "hard"
                         self._director.audio.play_sfx("click")
                         self._director.change_scene("mode")
             if self._back_rect.collidepoint(event.pos):
@@ -36,7 +38,7 @@ class LevelAI(BaseScene):
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen, "BG_menu")
-        self._utils.display_title(screen, "SETTING AI")
+        self._utils.display_title(screen, self._director.trad.get_ui_word("setting_ai"))
 
         _, self.__btn_rects = self._utils.display_btn(
             screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn)

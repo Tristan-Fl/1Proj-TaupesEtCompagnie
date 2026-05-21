@@ -16,7 +16,7 @@ class OrientationScene(BaseScene):
         self.__n_boards = 4
         self.__rotations = [0] * self.__n_boards
 
-        self.__btn_labels = ["PLAY", "RANDOMIZE"]
+        self.__btn_labels = [self._director.trad.get_ui_word("play"), self._director.trad.get_ui_word("randomize")]
         self.__btn_offsets = [0.0] * len(self.__btn_labels)
         self.__btn_rects = []
 
@@ -96,7 +96,7 @@ class OrientationScene(BaseScene):
         mouse = pygame.mouse.get_pos()
         arrow_w = 44
 
-        self._utils.display_title(screen, "ORIENTATION")
+        self._utils.display_title(screen, self._director.trad.get_ui_word("orientation"))
 
         # Boutons PLAY et RANDOMIZE
         _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn, selected_index=self._selected_index)
@@ -128,7 +128,7 @@ class OrientationScene(BaseScene):
 
             self.draw_board_preview(screen, cx, cy - 20, hex_size, self.__rotations[i], i)
 
-            lbl = self.__font_label.render(f"BOARD {i + 1}", True, (255, 255, 255))
+            lbl = self.__font_label.render(f"{self._director.trad.get_ui_word("board")} {i + 1}", True, (255, 255, 255))
             screen.blit(lbl, lbl.get_rect(centerx=cx, top=cy + hex_size - 10))
 
             val = self.__font_val.render(f"{self.__rotations[i] * 60}°", True, (255, 255, 255))

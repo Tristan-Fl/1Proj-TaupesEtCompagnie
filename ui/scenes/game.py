@@ -38,7 +38,7 @@ class GameScene(BaseScene):
 
         self.__client = self._director.game_config.get("client")
 
-        self.__player_names = cfg.get("player_list", [f"PLAYER {i + 1}" for i in range(self.__n_players)])
+        self.__player_names = cfg.get("player_list", [f"{self._director.trad.get_ui_word("player")} {i + 1}" for i in range(self.__n_players)])
         # Zone cliquable du bouton QUIT
         self.__quit_rect = pygame.Rect(10, 8, 80, 34)
         self.__set_rect = pygame.Rect(104, 8, 60, 34)
@@ -73,7 +73,7 @@ class GameScene(BaseScene):
         self.__blink_timer = 0
         self.__blink_visible = True
 
-        self.__lbl = pygame.font.Font(None, 20).render("BOARD", True, (80, 80, 110))
+        self.__lbl = pygame.font.Font(None, 20).render(self._director.trad.get_ui_word("board"), True, (80, 80, 110))
 
     def load_assets(self, size):
         """
@@ -685,7 +685,7 @@ class GameScene(BaseScene):
     def draw_header(self, screen, rect, mouse):
 
         # Boutons QUIT / SET
-        for btn_rect, label in ((self.__quit_rect, "QUIT"), (self.__set_rect, "SET")):
+        for btn_rect, label in ((self.__quit_rect, self._director.trad.get_ui_word("quit")), (self.__set_rect, self._director.trad.get_ui_word("set"))):
             col = (255, 255, 255) if btn_rect.collidepoint(mouse) else (140, 140, 160)
             pygame.draw.rect(screen, (20, 20, 35), btn_rect, border_radius=6)
             pygame.draw.rect(screen, col, btn_rect, 2, border_radius=6)
@@ -947,11 +947,11 @@ class GameScene(BaseScene):
                 lbl = self._ui_config.font_ui.render("Eliminated", True, cfg.eliminated_color)
             elif active:
                 if self.__blink_visible:
-                    lbl = self._ui_config.font_ui.render("Your turn", True, cfg.your_turn_color_on)
+                    lbl = self._ui_config.font_ui.render(self._director.trad.get_ui_word("your_turn"), True, cfg.your_turn_color_on)
                 else:
-                    lbl = self._ui_config.font_ui.render("Your turn", True, cfg.game_card_player)
+                    lbl = self._ui_config.font_ui.render(self._director.trad.get_ui_word("waiting"), True, cfg.game_card_player)
             else:
-                lbl = cfg.font_ui.render("Waiting...", True, cfg.game_waiting)
+                lbl = cfg.font_ui.render(self._director.trad.get_ui_word("waiting"), True, cfg.game_waiting)
 
             screen.blit(lbl, (cx + 26, status_y))
 
@@ -969,7 +969,7 @@ class GameScene(BaseScene):
             screen.blit(btn_surf, btn.topleft)
 
             lbl_color = (250, 250, 250)
-            lbl = self._ui_config.font_ui.render("PASS TURN", True, lbl_color)
+            lbl = self._ui_config.font_ui.render(self._director.trad.get_ui_word("pass_turn"), True, lbl_color)
             screen.blit(lbl, lbl.get_rect(center=btn.center))
             self.__pass_turn_rect = btn
 

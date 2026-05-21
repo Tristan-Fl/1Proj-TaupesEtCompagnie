@@ -162,7 +162,7 @@ class GameManager:
         level = self.__hexGrid.get_level()
         self.__hexGrid.set_level(level + 1)
 
-        if self.__hexGrid.get_level() == 5:
+        if self.__hexGrid.get_level() > self.__n_boards :
             self.__phase = "GAME_OVER"
             self.compute_winner()
             return True

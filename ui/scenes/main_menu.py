@@ -6,7 +6,8 @@ class MainMenuScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
 
-        self.__btn_texts = ["PLAY", "THEMES", "SETTINGS", "CREDITS"]
+        self.__btn_texts = [self._director.trad.get_ui_word("play"), self._director.trad.get_ui_word("themes"),
+                            self._director.trad.get_ui_word("settings"), self._director.trad.get_ui_word("credits")]
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * len(self.__btn_texts)
 
@@ -49,4 +50,4 @@ class MainMenuScene(BaseScene):
 
         _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_texts, self.__btn_offsets, self._ui_config.font_btn, selected_index=self._selected_index)
 
-        self.draw_back_btn(screen, "EXIT")
+        self.draw_back_btn(screen, self._director.trad.get_ui_word("exit"))

@@ -19,6 +19,7 @@ from ui.scenes.settings_ia import LevelAI
 from ui.scenes.credits import CreditsScene
 from ui.variable_ui import UIConfig
 from ui.utils import Utils
+from ui.traduction import Traduction
 
 
 class Director:
@@ -51,6 +52,8 @@ class Director:
         self.ui_config = UIConfig()
         self.utils = Utils(self)
         self.audio = AudioManager(self)
+
+        self.trad = Traduction()
 
         self.__clock = pygame.time.Clock()
         self.__scene = None

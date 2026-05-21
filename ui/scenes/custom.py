@@ -7,7 +7,7 @@ class CustomBoardsScene(BaseScene):
         super().__init__(director)
 
         self.__board_choices = [3, 4, 5, 6]
-        self.__btn_labels = [f"{n} BOARDS" for n in self.__board_choices]
+        self.__btn_labels = [f"{n} {self._director.trad.get_ui_word("boards")}" for n in self.__board_choices]
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * len(self.__btn_labels)
 
@@ -16,7 +16,6 @@ class CustomBoardsScene(BaseScene):
         self._director.change_scene("mode")
 
     def activate(self, i):
-        self._director.game_config = {"mode": "custom", "boards": self.__board_choices[i]}
         self._director.audio.play_sfx("click")
         self._director.change_scene("players")
 
@@ -26,7 +25,7 @@ class CustomBoardsScene(BaseScene):
                 if rect.collidepoint(event.pos):
                     n = self.__board_choices[i]
                     self._director.game_config["mode"] = "custom"
-                    self._director.game_config["board"] = n
+                    self._director.game_config["boards"] = n
                     self._director.audio.play_sfx("click")
                     self._director.change_scene("players")
             if self._back_rect.collidepoint(event.pos):
@@ -42,7 +41,7 @@ class CustomBoardsScene(BaseScene):
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen, "BG_menu")
-        self._utils.display_title(screen, "NUMBER OF BOARDS")
+        self._utils.display_title(screen, self._director.trad.get_ui_word("number_of_boards"))
 
         _ , self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn, selected_index=self._selected_index)
 

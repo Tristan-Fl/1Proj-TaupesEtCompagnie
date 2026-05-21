@@ -1,7 +1,12 @@
 import pygame
 
+from ui.traduction import Traduction
+
+
 class UIConfig:
     def __init__(self):
+
+        self.trad = Traduction()
         # Layout
         self.header_h = 52
         self.footer_h = 80
@@ -95,10 +100,10 @@ class UIConfig:
 
         # Labels et couleurs des phases de jeu
         self.PHASE_LABELS = {
-            'PLACEMENT': ("PLACEMENT", (100, 200, 255)),
-            'WAIT_DISK': ("PICK A DISK", (255, 200, 80)),
-            'SELECT_PAWN': ("SELECT PAWN", (180, 120, 255)),
-            'MOVE': ("MOVE PAWN", (100, 255, 150)),
+            'PLACEMENT': (self.trad.get_ui_word("placement"), (100, 200, 255)),
+            'WAIT_DISK': (self.trad.get_ui_word("pick_a_disk"), (255, 200, 80)),
+            'SELECT_PAWN': (self.trad.get_ui_word("select_pawn"), (180, 120, 255)),
+            'MOVE': (self.trad.get_ui_word("move_pawn"), (100, 255, 150)),
         }
 
         self.asset_files = self.get_asset_files("DEFAULT")
