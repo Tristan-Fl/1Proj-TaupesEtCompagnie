@@ -65,10 +65,11 @@ class CreditsScene(BaseScene):
             (cfg.font_ui, "Super espions", GREY, 4, 15),
 
             (cfg.font_btn,   "REMERCIEMENTS", GOLD, 36, 0),
-            (cfg.font_ui,    "SUPINFO Promo 2025 (Goupe 1 Tours)", WHITE, 8, 0),
+            (cfg.font_ui,    "SUPINFO Promo 2025 (Groupe 1 Tours)", WHITE, 8, 0),
             (cfg.font_ui,    "BoardGameGeek (Visual assets)", GREY, 4, 0),
             (cfg.font_ui,    "Ravensburger (Official rules)", GREY, 4, 0),
             (cfg.font_ui,    "Communauté Pygame", GREY, 4, 0),
+            (cfg.font_ui,    "Effets sonores obtenus sur https://www.zapsplat.com", GREY, 4, 0),
             (cfg.font_ui,    "& all beta testers", DIM, 4, 0),
 
             (cfg.font_ui, "Ce projet scolaire de 6 mois a été réalisé dans le", GREY, 36, 0),
