@@ -27,6 +27,8 @@ class AudioManager:
             "place": "ui/assets/audio/sfx/place.wav",
             "move": "ui/assets/audio/sfx/move.wav",
             "disk": "ui/assets/audio/sfx/disk.wav",
+            "special": "ui/assets/audio/sfx/special.wav",
+            "hole": "ui/assets/audio/sfx/hole.wav",
             "win": "ui/assets/audio/sfx/win.wav",
         }
 

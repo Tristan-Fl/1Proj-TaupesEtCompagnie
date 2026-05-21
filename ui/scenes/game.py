@@ -313,6 +313,7 @@ class GameScene(BaseScene):
             elif gm.get_phase() == "SELECT_PAWN":
                 if tile and tile.is_occupied():
                     selected = gm.select_pawn(tile.get_pawn())
+                    self._director.audio.play_sfx("click")
                     gm.set_selected_tile(tile if selected else None)
 
             elif gm.get_phase() == "MOVE":
@@ -329,9 +330,15 @@ class GameScene(BaseScene):
 
                 if tile:
                     if gm.move_pawn(tile):
+                        if tile.get_special():
+                            self._director.audio.play_sfx("disk")
+                        elif tile.get_hole():
+                            self._director.audio.play_sfx("hole")
+                        else:
+                            self._director.audio.play_sfx("move")
+
                         if not gm.check_special_case(tile):
                             gm.set_selected_tile(None)
-                            self._director.audio.play_sfx("move")
                             gm.end_turn()
 
     def on_resume(self):
