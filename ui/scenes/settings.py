@@ -28,6 +28,13 @@ class SettingsScene(BaseScene):
         value = (mouse_x - slider_rect.x) / slider_rect.width
         return max(0.0, min(1.0, value))
 
+    def go_back(self):
+        self._director.audio.play_sfx("click")
+        if self._director.get_start():
+            self._director.change_scene("game")
+        else:
+            self._director.change_scene("main")
+
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             for i, rect in enumerate(self.__btn_rects):
@@ -48,38 +55,32 @@ class SettingsScene(BaseScene):
                 self._director.audio.play_sfx("click")
 
             if self._back_rect.collidepoint(event.pos):
-                self._director.audio.play_sfx("click")
-                if self._director.get_start():
-                    self._director.change_scene("game")
-                else:
-                    self._director.change_scene("main")
+                self.go_back()
 
-        elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+        if event.type == pygame.MOUSEBUTTONUP and event.button == 1:
             self.__drag_music = False
             self.__drag_sfx = False
 
-        elif event.type == pygame.MOUSEMOTION:
+        if event.type == pygame.MOUSEMOTION:
             if self.__drag_music:
                 self.__music_volume = self.set_slider_value(self.__music_slider_rect, event.pos[0])
                 self._director.audio.set_music_volume(self.__music_volume)
-
             if self.__drag_sfx:
                 self.__sfx_volume = self.set_slider_value(self.__sfx_slider_rect, event.pos[0])
                 self._director.audio.set_sfx_volume(self.__sfx_volume)
 
-        elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-            self._director.audio.play_sfx("click")
-            if self._director.get_start():
-                self._director.change_scene("game")
-            else:
-                self._director.change_scene("main")
+        if self.nav_key(event, len(self.__btn_labels)):
+            self._utils.toggle_fullscreen()
+
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+            self.go_back()
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, "SETTINGS")
 
         _, self.__btn_rects = self._utils.display_btn(
-            screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn
+            screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn, selected_index=self._selected_index
         )
 
         cfg = self._ui_config

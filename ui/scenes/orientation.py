@@ -37,6 +37,17 @@ class OrientationScene(BaseScene):
                 images.append(None)
         return images
 
+    def activate(self, i):
+        self._director.audio.play_sfx("click")
+        if i == 0:
+            self._director.game_config["rotations"] = self.__rotations.copy()
+            if not self._director.get_host():
+                self._director.change_scene("loading")
+            else:
+                self._director.change_scene("network")
+        elif i == 1:
+            self.__rotations = [random.randint(0, 5) for _ in range(self.__n_boards)]
+
     def draw_board_preview(self, screen, cx, cy, size, rotation_steps, board_index):
         img = self.__board_images[board_index]
         if img is None:
@@ -66,15 +77,12 @@ class OrientationScene(BaseScene):
                     self._director.audio.play_sfx("click")
                     self.__rotations[i] = (self.__rotations[i] + 1) % 6
             if self.__random_rect.collidepoint(event.pos):
-                self._director.audio.play_sfx("click")
-                self.__rotations = [random.randint(0, 5) for _ in range(self.__n_boards)]
+                self.activate(1)
             if self.__play_rect.collidepoint(event.pos):
-                self._director.audio.play_sfx("click")
-                self._director.game_config["rotations"] = self.__rotations.copy()
-                if not self._director.get_host():
-                    self._director.change_scene("loading")
-                else:
-                    self._director.change_scene("network")
+                self.activate(0)
+
+        if self.nav_key(event, len(self.__btn_labels)):
+            self.activate(self._selected_index)
 
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             self._director.audio.play_sfx("click")
@@ -91,7 +99,7 @@ class OrientationScene(BaseScene):
         self._utils.display_title(screen, "ORIENTATION")
 
         # Boutons PLAY et RANDOMIZE
-        _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn)
+        _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn, selected_index=self._selected_index)
 
         # Récupère les rects PLAY et RANDOMIZE depuis btn_rects
         if len(self.__btn_rects) >= 2:

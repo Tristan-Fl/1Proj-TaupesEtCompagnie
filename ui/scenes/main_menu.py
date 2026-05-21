@@ -10,6 +10,11 @@ class MainMenuScene(BaseScene):
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * len(self.__btn_texts)
 
+    def activate(self, i):
+        scenes = ["version", "themes", "settings", "credits"]
+        if 0 <= i < len(scenes):
+            self._director.change_scene(scenes[i])
+
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN:
             mouse_pos = event.pos
@@ -31,6 +36,9 @@ class MainMenuScene(BaseScene):
                 self._director.audio.play_sfx("click")
                 self._director.set_running_f()
 
+        if self.nav_key(event, len(self.__btn_texts)):
+            self.activate(self._selected_index)
+
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             self._director.audio.play_sfx("click")
             self._director.set_running_f()
@@ -39,6 +47,6 @@ class MainMenuScene(BaseScene):
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, "MENU")
 
-        _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_texts, self.__btn_offsets, self._ui_config.font_btn)
+        _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_texts, self.__btn_offsets, self._ui_config.font_btn, selected_index=self._selected_index)
 
         self.draw_back_btn(screen, "EXIT")

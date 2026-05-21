@@ -11,9 +11,18 @@ class CustomBoardsScene(BaseScene):
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * len(self.__btn_labels)
 
+    def go_back(self):
+        self._director.audio.play_sfx("click")
+        self._director.change_scene("mode")
+
+    def activate(self, i):
+        self._director.game_config = {"mode": "custom", "boards": self.__board_choices[i]}
+        self._director.audio.play_sfx("click")
+        self._director.change_scene("players")
+
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            for i, (label, rect) in enumerate(zip(self.__btn_labels, self.__btn_rects)):
+            for i, rect in enumerate(self.__btn_rects):
                 if rect.collidepoint(event.pos):
                     n = self.__board_choices[i]
                     self._director.game_config = {"mode": "custom", "boards": n}
@@ -23,6 +32,9 @@ class CustomBoardsScene(BaseScene):
                 self._director.audio.play_sfx("click")
                 self._director.change_scene("mode")
 
+        if self.nav_key(event, len(self.__btn_labels)):
+            self.activate(self._selected_index)
+
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             self._director.audio.play_sfx("click")
             self._director.change_scene("mode")
@@ -31,6 +43,6 @@ class CustomBoardsScene(BaseScene):
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, "NUMBER OF BOARDS")
 
-        _ , self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn)
+        _ , self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn, selected_index=self._selected_index)
 
         self.draw_back_btn(screen)

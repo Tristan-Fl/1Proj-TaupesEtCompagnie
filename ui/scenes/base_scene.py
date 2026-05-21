@@ -11,6 +11,25 @@ class BaseScene:
         self._back_offset = 0.0
         self._back_rect   = pygame.Rect(0, 0, 0, 0)
 
+        self._selected_index = -1
+
+    def nav_key(self, event, count: int) -> bool:
+        if event.type == pygame.MOUSEMOTION:
+            self._selected_index = -1
+
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_UP:
+                self._selected_index = (self._selected_index - 1) % count
+                self._director.audio.play_sfx("hover")
+            elif event.key == pygame.K_DOWN:
+                self._selected_index = (self._selected_index + 1) % count
+                self._director.audio.play_sfx("hover")
+            elif event.key == pygame.K_RETURN and self._selected_index >= 0:
+                self._director.audio.play_sfx("click")
+                return True
+
+        return False
+
     def draw_back_btn(self, screen, label="BACK"):
         surf = self._ui_config.font_btn.render(label, True, (240, 255, 255))
         self._back_rect, _, self._back_offset = self._utils.display_btn_back(screen, self._back_offset, surf)

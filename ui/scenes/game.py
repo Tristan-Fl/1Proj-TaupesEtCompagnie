@@ -20,6 +20,9 @@ class GameScene(BaseScene):
         bg_path = self._utils.get_path(self._ui_config.asset_files['BG_game'])
         self.__background = pygame.image.load(bg_path).convert() if os.path.isfile(bg_path) else None
 
+        bg_player_path = self._utils.get_path(self._ui_config.asset_files['BG_player'])
+        self.__bg_player = pygame.image.load(bg_player_path).convert_alpha() if os.path.isfile(bg_player_path) else None
+
         # Configuration de la partie (transmise par le director)
         cfg = director.game_config
         self.__n_players = cfg.get("players")
@@ -852,6 +855,19 @@ class GameScene(BaseScene):
             box = pygame.Rect(cx, pad_y, card_w, card_h)
 
             pygame.draw.rect(screen, cfg.game_card_player if active else cfg.game_card_idle, box, border_radius=8)
+
+            if self.__bg_player:
+                scaled = pygame.transform.smoothscale(self.__bg_player, (card_w, card_h))
+
+                card_surf = pygame.Surface((card_w, card_h), pygame.SRCALPHA)
+                card_surf.blit(scaled, (0, 0))
+
+                mask = pygame.Surface((card_w, card_h), pygame.SRCALPHA)
+                pygame.draw.rect(mask, (255, 255, 255), (0, 0, card_w, card_h), border_radius=8)
+                card_surf.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+
+                screen.blit(card_surf, box.topleft)
+
             pygame.draw.rect(screen, p_color, box, 2, border_radius=8)
 
             # Image du playeur côté droit

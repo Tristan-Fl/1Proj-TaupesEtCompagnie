@@ -9,6 +9,14 @@ class VersionsScene(BaseScene):
         self.__btn_rects   = []
         self.__btn_offsets = [0.0] * len(self.__btn_labels)
 
+    def activate(self, i):
+        label = self.__btn_labels[i]
+        self._director.game_config["version"] = label.lower()
+        if label == "LOCAL":
+            self._director.change_scene("mode")
+        elif label == "NETWORK":
+            self._director.change_scene("network")
+
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             for label, rect in zip(self.__btn_labels, self.__btn_rects):
@@ -28,6 +36,9 @@ class VersionsScene(BaseScene):
                 self._director.set_host(False)
                 self._director.change_scene("main")
 
+        elif self.nav_key(event, len(self.__btn_labels)):
+            self.activate(self._selected_index)
+
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
             self._director.audio.play_sfx("click")
             self._director.set_host(False)
@@ -37,6 +48,6 @@ class VersionsScene(BaseScene):
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, "VERSION")
 
-        _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn)
+        _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn, selected_index=self._selected_index)
 
         self.draw_back_btn(screen)

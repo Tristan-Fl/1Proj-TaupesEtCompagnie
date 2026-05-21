@@ -62,7 +62,7 @@ class Utils:
         dy = a[1] - b[1]
         return dx * dx + dy * dy
 
-    def display_btn(self, screen, btn_labels, btn_offsets, font_btn, colors=None):
+    def display_btn(self, screen, btn_labels, btn_offsets, font_btn, colors=None, selected_index=-1):
         cfg = self.__director.ui_config
         w, h = screen.get_size()
         start_y = int(h * cfg.spaceTilte)
@@ -77,7 +77,7 @@ class Utils:
 
             if label == "FULLSCREEN":
                 fs_state = "WINDOWED" if self.__is_fullscreen else "FULLSCREEN"
-                display_label = f"{fs_state}"
+                display_label = fs_state
                 text_color = (255, 255, 255)
             else:
                 display_label = label
@@ -87,13 +87,17 @@ class Utils:
             btn_w = max(cfg.btn_w, text_surf.get_width() + 40)
 
             hover_rect = pygame.Rect(base_x, y, btn_w, cfg.btn_h)
-            hovered = hover_rect.collidepoint(mouse_pos)
+            mouse_hovered = hover_rect.collidepoint(mouse_pos)
+            kb_selected = (i == selected_index)
+            hovered = mouse_hovered or kb_selected
 
             hover_key = ("btn", i, label)
-            if hovered:
+            if mouse_hovered:
                 current_hovered.add(hover_key)
                 if hover_key not in self.__hovered_menu_buttons:
                     self.__director.audio.play_sfx("hover")
+
+            if hovered:
                 btn_offsets[i] += (cfg.target_offset - btn_offsets[i]) * cfg.anim_speed
             else:
                 btn_offsets[i] += (0 - btn_offsets[i]) * cfg.anim_speed
