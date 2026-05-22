@@ -140,6 +140,7 @@ class UIConfig:
             'D4': f'{base}/disks/D4.png',
             'D5': f'{base}/disks/D5.png',
             'BG_menu': f'{base}/backgrounds/menu.png',
+            'BG_widgets': f'{base}/backgrounds/widgets.png',
             'BG_cover': f'{base}/backgrounds/cover.png',
             'BG_game': f'{base}/backgrounds/game.png',
             'BG_player': f'{base}/backgrounds/player.png',

@@ -23,6 +23,10 @@ class GameScene(BaseScene):
         bg_player_path = self._utils.get_path(self._ui_config.asset_files['BG_player'])
         self.__bg_player = pygame.image.load(bg_player_path).convert_alpha() if os.path.isfile(bg_player_path) else None
 
+        bg_widgets_path = self._utils.get_path(self._ui_config.asset_files['BG_widgets'])
+        self.__bg_widgets = pygame.image.load(bg_widgets_path).convert_alpha() if os.path.isfile(
+            bg_widgets_path) else None
+
         icon_quit_path = self._utils.get_path(self._ui_config.asset_files['quit'])
         self.__icon_quit = pygame.image.load(icon_quit_path).convert_alpha() if os.path.isfile(icon_quit_path) else None
 
@@ -79,7 +83,7 @@ class GameScene(BaseScene):
         self.__blink_timer = 0
         self.__blink_visible = True
 
-        self.__lbl = pygame.font.Font(None, 20).render("BOARD", True, (80, 80, 110))
+        self.__lbl = pygame.font.Font(None, 20).render("BOARD", True, self._ui_config.game_progress_on)
 
     def load_assets(self, size):
         """
@@ -728,24 +732,24 @@ class GameScene(BaseScene):
         # Bannière de phase centrée
         phase = self.__gameManager.get_phase()
         label, color = self._ui_config.PHASE_LABELS.get(phase, (phase, (200, 200, 200)))
-        bw, bh = 440, 36
+        bw, bh = 440, 44
         box = pygame.Rect(0, 0, bw, bh)
         box.center = (screen.get_width() // 2, rect.centery)
-        pygame.draw.rect(screen, (20, 20, 38), box, border_radius=8)
-        pygame.draw.rect(screen, color, box, 2, border_radius=8)
-        lbl = self._ui_config.font_phase.render(label, True, color)
-        screen.blit(lbl, lbl.get_rect(center=box.center))
+        banner_surf = pygame.Surface((bw, bh), pygame.SRCALPHA)
 
-        # Bannière de phase centrée
-        phase = self.__gameManager.get_phase()
-        label, color = self._ui_config.PHASE_LABELS.get(phase, (phase, (200, 200, 200)))
-        bw, bh = 440, 36
-        box = pygame.Rect(0, 0, bw, bh)
-        box.center = (screen.get_width() // 2, rect.centery)
-        surf = pygame.Surface((bw, bh), pygame.SRCALPHA)
-        pygame.draw.rect(screen, (20, 20, 38), box, border_radius=8)
-        pygame.draw.rect(screen, color, box, 2, border_radius=8)
-        screen.blit(surf, box.topleft)
+        if self.__bg_widgets:
+            scaled = pygame.transform.smoothscale(self.__bg_widgets, (bw, bh))
+            banner_surf.blit(scaled, (0, 0))
+
+        banner_surf.set_alpha(255)
+        mask = pygame.Surface((bw, bh), pygame.SRCALPHA)
+        pygame.draw.rect(mask, (255, 255, 255), (0, 0, bw, bh), border_radius=8)
+        banner_surf.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+
+        screen.blit(banner_surf, box.topleft)
+
+        if self._ui_config.current_theme != "DEFAULT":
+            pygame.draw.rect(screen, color, box, 2, border_radius=8)
         lbl = self._ui_config.font_phase.render(label, True, color)
         screen.blit(lbl, lbl.get_rect(center=box.center))
 
@@ -795,18 +799,35 @@ class GameScene(BaseScene):
 
         # Box calée sur le contenu + padding vertical
         pad = 5
-        panel_w = rect.width - 80
+        panel_w = rect.width - 75
         panel_x = rect.x - panel_w + 125
-        panel_y = y_start - pad
-        panel_h = (counter_y + 10) - panel_y + pad
+        panel_y = y_start - pad - 10
+        panel_h = (counter_y + 30) - panel_y + pad
 
         # cx centré sur le fond noir
         cx = panel_x + panel_w // 2
 
         # Fond
         panel_surf = pygame.Surface((panel_w, panel_h), pygame.SRCALPHA)
-        pygame.draw.rect(panel_surf, (12, 12, 28, 200), pygame.Rect(0, 0, panel_w, panel_h), border_radius=12)
-        pygame.draw.rect(panel_surf, (60, 60, 100, 180), pygame.Rect(0, 0, panel_w, panel_h), 1, border_radius=12)
+
+        if self.__bg_widgets:
+            rotated = pygame.transform.rotate(self.__bg_widgets, 90)
+
+            if self._ui_config.current_theme == "DEFAULT":
+                big_w = int(panel_w)
+                big_h = int(panel_h)
+                scaled = pygame.transform.smoothscale(rotated, (big_w, big_h))
+                ox = (big_w - panel_w) // 2
+                oy = (big_h - panel_h) // 2
+                panel_surf.blit(scaled, (-ox, -oy))
+            else:
+                scaled = pygame.transform.smoothscale(rotated, (panel_w, panel_h))
+                panel_surf.blit(scaled, (0, 0))
+
+        mask = pygame.Surface((panel_w, panel_h), pygame.SRCALPHA)
+        pygame.draw.rect(mask, (255, 255, 255), (0, 0, panel_w, panel_h), border_radius=12)
+        panel_surf.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+
         screen.blit(panel_surf, (panel_x, panel_y))
 
         # Board
@@ -816,12 +837,13 @@ class GameScene(BaseScene):
             board_num = i + 1
             cy_hex = hex_top + i * step_h
 
-            # Connecteur AVANT l'hexagone (sauf le premier)
+            color = cfg.game_progress_on
+
+            # Connecteur avant l'hexagone
             if i > 0:
                 cy_prev = cy_hex - step_h
                 line_y1 = int(cy_prev + hex_r + 2)
                 line_y2 = int(cy_hex - hex_r - 2)
-                color = cfg.game_progress_on if board_num <= level else cfg.game_progress_off
                 pygame.draw.line(screen, color,(cx, line_y1), (cx, line_y2), 2)
 
             # État de l'hexagone
@@ -836,7 +858,7 @@ class GameScene(BaseScene):
 
         # Compteur X & Y
         counter_y = hex_top + (max_l - 1) * step_h + hex_r + 12
-        ctr = cfg.font_counter.render(f"{level}  /  {max_l}", True, cfg.game_progress_on)
+        ctr = cfg.font_counter.render(f"{level}  /  {max_l}", True, color)
         screen.blit(ctr, ctr.get_rect(center=(cx, counter_y)))
 
     # Panneau disque
