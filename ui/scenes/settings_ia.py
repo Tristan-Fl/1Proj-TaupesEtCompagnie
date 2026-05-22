@@ -6,7 +6,7 @@ class LevelAI(BaseScene):
     def __init__(self, director):
         super().__init__(director)
 
-        self.__btn_labels = ["Easy", "Medium", "Hard"]
+        self.__btn_labels = ["EASY", "MEDIUM", "HARD"]
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * len(self.__btn_labels)
 
@@ -15,13 +15,13 @@ class LevelAI(BaseScene):
             for label, rect in zip(self.__btn_labels, self.__btn_rects):
                 if rect.collidepoint(event.pos):
                     self._director.game_config["ai"] = label.lower()
-                    if label == "Easy":
+                    if label == "EASY":
                         self._director.audio.play_sfx("click")
                         self._director.change_scene("mode")
-                    if label == "Medium":
+                    if label == "MEDIUM":
                         self._director.audio.play_sfx("click")
                         self._director.change_scene("mode")
-                    elif label == "Hard":
+                    elif label == "HARD":
                         self._director.audio.play_sfx("click")
                         self._director.change_scene("mode")
             if self._back_rect.collidepoint(event.pos):
