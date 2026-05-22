@@ -753,24 +753,23 @@ class GameScene(BaseScene):
         lbl = self._ui_config.font_phase.render(label, True, color)
         screen.blit(lbl, lbl.get_rect(center=box.center))
 
-    @staticmethod
-    def draw_hex_step(surface, cx, cy, r, number, state, font):
+    def draw_hex_step(self, surface, cx, cy, r, number, state, font):
         pts = []
         for i in range(6):
             a = math.radians(90 + 60 * i)
             pts.append((int(cx + r * math.cos(a)), int(cy + r * math.sin(a))))
 
         if state == "done":
-            pygame.draw.polygon(surface, (100, 180, 255), pts)
-            lbl = font.render(str(number), True, (13, 26, 48))
+            pygame.draw.polygon(surface, self._ui_config.game_brown, pts)
+            lbl = font.render(str(number), True, self._ui_config.game_creme)
         elif state == "current":
-            pygame.draw.polygon(surface, (25, 35, 65), pts)
-            pygame.draw.polygon(surface, (100, 180, 255), pts, 2)
-            lbl = font.render(str(number), True, (100, 180, 255))
+            pygame.draw.polygon(surface, self._ui_config.game_creme, pts)
+            pygame.draw.polygon(surface, self._ui_config.game_brown, pts, 2)
+            lbl = font.render(str(number), True, self._ui_config.game_brown)
         else:
-            pygame.draw.polygon(surface, (18, 18, 30), pts)
-            pygame.draw.polygon(surface, (42, 42, 68), pts, 1)
-            lbl = font.render(str(number), True, (58, 58, 88))
+            pygame.draw.polygon(surface, self._ui_config.game_grey, pts)
+            pygame.draw.polygon(surface, self._ui_config.game_brown, pts, 1)
+            lbl = font.render(str(number), True, self._ui_config.game_brown)
 
         surface.blit(lbl, lbl.get_rect(center=(int(cx), int(cy))))
 
@@ -1031,11 +1030,10 @@ class GameScene(BaseScene):
             pygame.draw.rect(btn_surf, (100, 180, 255) if can_pass else (20, 20, 35, 180), (0, 0, pass_btn_w, card_h),
                              border_radius=8)
             border_color = (250, 250, 250)
-            pygame.draw.rect(btn_surf, border_color, (0, 0, pass_btn_w, card_h), 2, border_radius=8)
+            pygame.draw.rect(btn_surf, self._ui_config.game_btn_pass_turn, (0, 0, pass_btn_w, card_h), 2, border_radius=8)
             screen.blit(btn_surf, btn.topleft)
 
-            lbl_color = (250, 250, 250)
-            lbl = self._ui_config.font_ui.render("PASS TURN", True, lbl_color)
+            lbl = self._ui_config.font_ui.render("PASS TURN", True, self._ui_config.game_btn_pass_turn)
             screen.blit(lbl, lbl.get_rect(center=btn.center))
             self.__pass_turn_rect = btn
 
