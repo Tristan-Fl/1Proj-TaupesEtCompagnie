@@ -76,8 +76,8 @@ class Utils:
             base_x = cfg.margin_left
             y = start_y + i * (cfg.btn_h + cfg.spacing)
 
-            if label == self.__director.trad.get_ui_word("fullscreen"):
-                display_label = self.__director.trad.get_ui_word("windowed") if self.__is_fullscreen else self.__director.trad.get_ui_word("fullscreen")
+            if label == self.__director.trad.get_ui_word('fullscreen'):
+                display_label = self.__director.trad.get_ui_word('windowed') if self.__is_fullscreen else self.__director.trad.get_ui_word('fullscreen')
                 text_color = (255, 255, 255)
             else:
                 display_label = label

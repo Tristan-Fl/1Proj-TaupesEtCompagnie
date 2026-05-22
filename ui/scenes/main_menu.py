@@ -50,4 +50,4 @@ class MainMenuScene(BaseScene):
 
         _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_texts, self.__btn_offsets, self._ui_config.font_btn, selected_index=self._selected_index)
 
-        self.draw_back_btn(screen, self._director.trad.get_ui_word("exit"))
+        self.draw_back_btn(screen, self._director.trad.get_ui_word('exit'))

@@ -327,4 +327,4 @@ class NetworkScene(BaseScene):
             err = self._ui_config.font_ui.render(self.__error_msg, True, (255, 80, 80))
             screen.blit(err, err.get_rect(centerx=screen.get_width() // 2, top=420))
 
-        self.draw_back_btn(screen, self._director.trad.get_ui_word("leaved") if self.__mode == "lobby" else self._director.trad.get_ui_word("back"))
+        self.draw_back_btn(screen, self._director.trad.get_ui_word('leaved') if self.__mode == "lobby" else self._director.trad.get_ui_word('back'))
