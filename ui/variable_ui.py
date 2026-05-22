@@ -8,6 +8,9 @@ class UIConfig:
         self.left_w = 160
         self.right_w = 150
 
+        # Icons
+        self.icon_size = 34
+
         # Espace titre
         self.spaceTilte = 0.22
         self.font_title = pygame.font.Font(None, 90)
@@ -141,6 +144,8 @@ class UIConfig:
             'BG_game': f'{base}/backgrounds/game.png',
             'BG_player': f'{base}/backgrounds/player.png',
             'BG_sad': f'{base}/backgrounds/sad.png',
+            'quit': f'ui/assets/arrow-right-from-bracket-solid.png',
+            'set': f'ui/assets/gear-solid.png',
             'B1': f'{base}/boards/B1.png',
             'B2': f'{base}/boards/B2.png',
             'B3': f'{base}/boards/B3.png',

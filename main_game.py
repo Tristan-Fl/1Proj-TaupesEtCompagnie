@@ -130,6 +130,9 @@ class Director:
         if scene_name == "game":
             self.__saved_game_scene = None
 
+        if scene_name == "main":
+            self.__saved_game_scene = None
+
         if scene_name == "victory":
             self.__saved_game_scene = None
             self.audio.play_music("ui/assets/audio/music/victory.mp3", loops=0)

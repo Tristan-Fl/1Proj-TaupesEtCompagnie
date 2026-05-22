@@ -23,6 +23,12 @@ class GameScene(BaseScene):
         bg_player_path = self._utils.get_path(self._ui_config.asset_files['BG_player'])
         self.__bg_player = pygame.image.load(bg_player_path).convert_alpha() if os.path.isfile(bg_player_path) else None
 
+        icon_quit_path = self._utils.get_path(self._ui_config.asset_files['quit'])
+        self.__icon_quit = pygame.image.load(icon_quit_path).convert_alpha() if os.path.isfile(icon_quit_path) else None
+
+        icon_settings_path = self._utils.get_path(self._ui_config.asset_files['set'])
+        self.__icon_settings = pygame.image.load(icon_settings_path).convert_alpha() if os.path.isfile(icon_settings_path) else None
+
         # Configuration de la partie (transmise par le director)
         cfg = director.game_config
         self.__n_players = cfg.get("players")
@@ -40,8 +46,8 @@ class GameScene(BaseScene):
 
         self.__player_names = cfg.get("player_list", [f"PLAYER {i + 1}" for i in range(self.__n_players)])
         # Zone cliquable du bouton QUIT
-        self.__quit_rect = pygame.Rect(10, 8, 80, 34)
-        self.__set_rect = pygame.Rect(104, 8, 60, 34)
+        self.__quit_rect = pygame.Rect(6, (self._ui_config.header_h - 36) // 2, 36, 36)
+        self.__set_rect = pygame.Rect(6 + 36 + 8, (self._ui_config.header_h - 36) // 2 , 36, 36)
 
         # Logique de jeu
         self.__gameManager = GameManager(self.__game_mode, self.__n_players, self.__n_boards, self.__version, self.__level_ai)
@@ -384,6 +390,7 @@ class GameScene(BaseScene):
             if self.__show_quit_confirm:
                 if self.__confirm_yes_rect.collidepoint(event.pos):
                     self._director.audio.play_sfx("click")
+                    self._director.set_start(False)
                     self._director.change_scene("main")
                 elif self.__confirm_no_rect.collidepoint(event.pos):
                     self._director.audio.play_sfx("click")
@@ -393,7 +400,6 @@ class GameScene(BaseScene):
             if self.__quit_rect.collidepoint(event.pos):
                 self._director.audio.play_sfx("click")
                 self.__show_quit_confirm = True
-                self._director.set_start(False)
                 return
 
             if self.__set_rect.collidepoint(event.pos):
@@ -689,16 +695,34 @@ class GameScene(BaseScene):
             self._director.change_scene("victory")
             return
 
+    @staticmethod
+    def draw_icon_btn(screen, icon, rect, mouse):
+        if icon:
+            img = pygame.transform.smoothscale(icon, (rect.width, rect.height))
+            img.fill((255, 255, 255), special_flags=pygame.BLEND_RGB_MAX)
+            screen.blit(img, rect.topleft)
+        else:
+            col = (255, 255, 255) if rect.collidepoint(mouse) else (140, 140, 160)
+            pygame.draw.rect(screen, (20, 20, 35), rect, border_radius=6)
+            pygame.draw.rect(screen, col, rect, 2, border_radius=6)
+
     # Header avec QUIT + SET + PLACEMENT
     def draw_header(self, screen, rect, mouse):
 
-        # Boutons QUIT / SET
-        for btn_rect, label in ((self.__quit_rect, "QUIT"), (self.__set_rect, "SET")):
-            col = (255, 255, 255) if btn_rect.collidepoint(mouse) else (140, 140, 160)
-            pygame.draw.rect(screen, (20, 20, 35), btn_rect, border_radius=6)
-            pygame.draw.rect(screen, col, btn_rect, 2, border_radius=6)
-            txt = self._ui_config.font_ui.render(label, True, col)
-            screen.blit(txt, txt.get_rect(center=btn_rect.center))
+        # Boutons QUIT / SET icons
+        self.draw_icon_btn(screen, self.__icon_quit, self.__quit_rect, mouse)
+        self.draw_icon_btn(screen, self.__icon_settings, self.__set_rect, mouse)
+
+        # Bannière de phase centrée
+        phase = self.__gameManager.get_phase()
+        label, color = self._ui_config.PHASE_LABELS.get(phase, (phase, (200, 200, 200)))
+        bw, bh = 440, 36
+        box = pygame.Rect(0, 0, bw, bh)
+        box.center = (screen.get_width() // 2, rect.centery)
+        pygame.draw.rect(screen, (20, 20, 38), box, border_radius=8)
+        pygame.draw.rect(screen, color, box, 2, border_radius=8)
+        lbl = self._ui_config.font_phase.render(label, True, color)
+        screen.blit(lbl, lbl.get_rect(center=box.center))
 
         # Bannière de phase centrée
         phase = self.__gameManager.get_phase()
