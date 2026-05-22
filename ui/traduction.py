@@ -1,6 +1,6 @@
 class Traduction:
     def __init__(self):
-        self.__lang = "en"
+        self.__lang = "fr"
         self._texts = self._texts = {
             "fr": {
                 # --- Général ---
@@ -66,7 +66,7 @@ class Traduction:
                 "pick_a_disk": "TIRER UNE CARTE",
                 "select_pawn": "SÉLECTIONNER UN PION",
                 "move_pawn": "DÉPLACER LE PION",
-                "pass_turn": "PASSER SON TOUR",
+                "pass_turn": "PASSER TOUR",
                 "your_turn": "Ton tour",
                 "waiting": "En attente",
             },
