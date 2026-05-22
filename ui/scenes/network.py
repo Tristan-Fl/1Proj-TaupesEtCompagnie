@@ -15,7 +15,7 @@ class NetworkScene(BaseScene):
         self.__input_code = ""
         self.__input_name = ""
         self.__input_active = None
-        self.__error_msg = None
+        self.__error_msg = self._director.game_config.pop("network_error", None)
 
         self.__host_name = None
         self.__server = None
@@ -184,15 +184,12 @@ class NetworkScene(BaseScene):
                 self.__btn_colors[idx] = (255, 255, 255)
                 del self.__btn_error_timer[idx]
 
-
         if self._director.get_host() and self.__mode == "menu" and self.__client is None:
             self.start_host()
 
         if self.__client:
-            # Affiche l'erreur de connexion si le client se déconnecte
-            if not self.__client.is_connected() and self.__mode == "lobby":
-                self.__error_msg = self.__client.get_error() or "lost connection"
-                self.__client = None
+            if (not self.__client.is_connected() or self.__client.is_kicked()) and self.__mode == "lobby":
+                self.__error_msg = self.__client.get_error() or "host left"
                 self.__client = None
                 self.__mode = "menu"
                 self._director.set_host(False)

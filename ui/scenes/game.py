@@ -103,7 +103,7 @@ class GameScene(BaseScene):
                 side = int(d_in / math.sqrt(2) * factor)
                 self.__IMAGES[key] = self._utils.scale_contain(img, side, side)
             except pygame.error:
-                print(f"Erreur chargement : {filename}")
+                pass
 
     def px(self, q, r):
         """
@@ -390,6 +390,8 @@ class GameScene(BaseScene):
             if self.__show_quit_confirm:
                 if self.__confirm_yes_rect.collidepoint(event.pos):
                     self._director.audio.play_sfx("click")
+                    if self.__network and self.__client:
+                        self.__client.disconnect()
                     self._director.set_start(False)
                     self._director.change_scene("main")
                 elif self.__confirm_no_rect.collidepoint(event.pos):
@@ -443,6 +445,13 @@ class GameScene(BaseScene):
         gm = self.__gameManager
 
         if self.__network and self.__client:
+            if not self.__client.is_connected() or self.__client.is_kicked():
+                error = self.__client.get_error() or "a player left the game"
+                self._director.game_config["network_error"] = error
+                self._director.set_start(False)
+                self._director.change_scene("network")
+                return
+
             state = self.__client.get_game_state()
             if state:
                 self._apply_game_state(state)
