@@ -393,7 +393,10 @@ class GameScene(BaseScene):
                     if self.__network and self.__client:
                         self.__client.disconnect()
                     self._director.set_start(False)
-                    self._director.change_scene("main")
+                    if self._director.get_host():
+                        self._director.change_scene("network")
+                    else:
+                        self._director.change_scene("main")
                 elif self.__confirm_no_rect.collidepoint(event.pos):
                     self._director.audio.play_sfx("click")
                     self.__show_quit_confirm = False
