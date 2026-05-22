@@ -6,7 +6,7 @@ class SettingsScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
 
-        self.__btn_labels = [self._director.trad.get_ui_word("fullscreen"), f"{self._director.trad.get_ui_word("langage")} {self._director.trad.get_ui_word("country")}"]
+        self.__btn_labels = [self._director.trad.get_ui_word('fullscreen'), f"{self._director.trad.get_ui_word('langage')} {self._director.trad.get_ui_word('country')}"]
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * len(self.__btn_labels)
 
@@ -44,8 +44,8 @@ class SettingsScene(BaseScene):
                         self._utils.toggle_fullscreen()
                     if i == 1:
                         self._director.trad.next_language()
-                        self.__btn_labels[0] = self._director.trad.get_ui_word("fullscreen")
-                        self.__btn_labels[1] = self._director.trad.get_ui_word("langage")
+                        self.__btn_labels[0] = self._director.trad.get_ui_word('fullscreen')
+                        self.__btn_labels[1] = self._director.trad.get_ui_word('langage')
 
             if self.__music_slider_rect.collidepoint(event.pos):
                 self.__drag_music = True
@@ -81,7 +81,7 @@ class SettingsScene(BaseScene):
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen, "BG_menu")
-        self._utils.display_title(screen, self._director.trad.get_ui_word("settings"))
+        self._utils.display_title(screen, self._director.trad.get_ui_word('settings'))
 
         cfg = self._ui_config
         w, h = screen.get_size()
@@ -144,7 +144,7 @@ class SettingsScene(BaseScene):
         slider_colors = (track_color, fill_color, knob_color)
 
         self.__music_slider_rect = pygame.Rect(mx + 20, music_y + track_offset, slider_w, slider_h)
-        self.__draw_slider(screen, cfg, self._director.trad.get_ui_word("music"),
+        self.__draw_slider(screen, cfg, self._director.trad.get_ui_word('music'),
                            self.__music_volume, self.__music_slider_rect, music_hovered, mx, slider_colors)
 
         self.__sfx_slider_rect = pygame.Rect(sx + 20, sfx_y + track_offset, slider_w, slider_h)

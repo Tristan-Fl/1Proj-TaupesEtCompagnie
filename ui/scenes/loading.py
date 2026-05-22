@@ -49,5 +49,5 @@ class LoadingScene(BaseScene):
 
 
         if self.__phase == "wait":
-            text_surf = self.__font.render(f"{self._director.trad.get_ui_word("loading")} {'.' * self.__dot_count}", True, (180, 180, 200))
+            text_surf = self.__font.render(f"{self._director.trad.get_ui_word('loading')} {'.' * self.__dot_count}", True, (180, 180, 200))
             screen.blit(text_surf, text_surf.get_rect(bottomright=(w - 50, h - 25)))

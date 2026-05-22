@@ -128,7 +128,7 @@ class OrientationScene(BaseScene):
 
             self.draw_board_preview(screen, cx, cy - 20, hex_size, self.__rotations[i], i)
 
-            lbl = self.__font_label.render(f"{self._director.trad.get_ui_word("board")} {i + 1}", True, (255, 255, 255))
+            lbl = self.__font_label.render(f"{self._director.trad.get_ui_word('board')} {i + 1}", True, (255, 255, 255))
             screen.blit(lbl, lbl.get_rect(centerx=cx, top=cy + hex_size - 10))
 
             val = self.__font_val.render(f"{self.__rotations[i] * 60}°", True, (255, 255, 255))

@@ -7,7 +7,7 @@ class CustomBoardsScene(BaseScene):
         super().__init__(director)
 
         self.__board_choices = [3, 4, 5, 6]
-        self.__btn_labels = [f"{n} {self._director.trad.get_ui_word("boards")}" for n in self.__board_choices]
+        self.__btn_labels = [f"{n} {self._director.trad.get_ui_word('boards')}" for n in self.__board_choices]
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * len(self.__btn_labels)
 
@@ -41,7 +41,7 @@ class CustomBoardsScene(BaseScene):
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen, "BG_menu")
-        self._utils.display_title(screen, self._director.trad.get_ui_word("number_of_boards"))
+        self._utils.display_title(screen, self._director.trad.get_ui_word('number_of_boards'))
 
         _ , self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn, selected_index=self._selected_index)
 
