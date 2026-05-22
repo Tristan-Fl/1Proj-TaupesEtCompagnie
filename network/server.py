@@ -115,7 +115,7 @@ class LobbyServer:
             n_boards = config.get("boards", 4)
 
             try:
-                self.__game_manager = GameManager(game_mode, len(self.__players), n_boards)
+                self.__game_manager = GameManager(game_mode, len(self.__players), n_boards, "network", 0)
             except Exception:
                 self.__game_started = False
                 return
