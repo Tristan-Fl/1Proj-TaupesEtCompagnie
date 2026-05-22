@@ -685,6 +685,7 @@ class GameScene(BaseScene):
             cfg["final_pawn_counts"] = [len(player.get_pawn_list()) for player in self.__gameManager.get_players()]
             cfg["player_list"] = self.__player_names
 
+            self._director.set_start(False)
             self._director.change_scene("victory")
             return
 

@@ -131,6 +131,7 @@ class Director:
             self.__saved_game_scene = None
 
         if scene_name == "victory":
+            self.__saved_game_scene = None
             self.audio.play_music("ui/assets/audio/music/victory.mp3", loops=0)
         else:
             current_theme = self.ui_config.current_theme
