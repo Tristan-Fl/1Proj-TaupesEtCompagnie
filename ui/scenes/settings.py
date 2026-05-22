@@ -6,7 +6,7 @@ class SettingsScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
 
-        self.__btn_labels = [self._director.trad.get_ui_word('fullscreen'), f"{self._director.trad.get_ui_word('langage')} {self._director.trad.get_ui_word('country')}"]
+        self.__btn_labels = [self._director.trad.get_ui_word('fullscreen'), self._director.trad.get_ui_word('langage')]
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * len(self.__btn_labels)
 
@@ -43,9 +43,7 @@ class SettingsScene(BaseScene):
                     if i == 0:
                         self._utils.toggle_fullscreen()
                     if i == 1:
-                        self._director.trad.next_language()
-                        self.__btn_labels[0] = self._director.trad.get_ui_word('fullscreen')
-                        self.__btn_labels[1] = self._director.trad.get_ui_word('langage')
+                        self._director.next_langage()
 
             if self.__music_slider_rect.collidepoint(event.pos):
                 self.__drag_music = True
@@ -83,30 +81,24 @@ class SettingsScene(BaseScene):
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, self._director.trad.get_ui_word('settings'))
 
+        _, self.__btn_rects = self._utils.display_btn(
+            screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn, selected_index=self._selected_index
+        )
         cfg = self._ui_config
         w, h = screen.get_size()
 
         base_x = cfg.margin_left
         slider_w = 320
         slider_h = 8
+        knob_r = 12
 
         label_h = cfg.font_btn.size("A")[1]
         track_offset = label_h + 8
-        block_h = track_offset + slider_h // 2 + 12
+        block_h = track_offset + slider_h // 2 + knob_r
 
-        start_y = int(h * cfg.spaceTilte)
-        step = cfg.btn_h + cfg.spacing
-        nb_buttons = len(self.__btn_labels)
-
-        # ── Boutons ──────────────────────────────────────────────────
-        _, self.__btn_rects = self._utils.display_btn(
-            screen, self.__btn_labels, self.__btn_offsets,
-            cfg.font_btn, selected_index=self._selected_index
-        )
-
-        # ── Sliders : décalés après les boutons ──────────────────────
-        music_y = start_y + step * nb_buttons  # ← clé du fix
-        sfx_y = music_y + step
+        last_btn = self.__btn_rects[1]
+        music_y = last_btn.bottom + 40
+        sfx_y = music_y + self._ui_config.btn_h + self._ui_config.spacing
 
         mx = base_x + self.__music_offset
         sx = base_x + self.__sfx_offset
@@ -135,8 +127,15 @@ class SettingsScene(BaseScene):
         self.__music_hovered = music_hovered
         self.__sfx_hovered = sfx_hovered
 
-        self.__music_offset += (target if music_hovered else 0 - self.__music_offset) * anim
-        self.__sfx_offset += (target if sfx_hovered else 0 - self.__sfx_offset) * anim
+        if music_hovered:
+            self.__music_offset += (target - self.__music_offset) * anim
+        else:
+            self.__music_offset += (0 - self.__music_offset) * anim
+
+        if sfx_hovered:
+            self.__sfx_offset += (target - self.__sfx_offset) * anim
+        else:
+            self.__sfx_offset += (0 - self.__sfx_offset) * anim
 
         mx = base_x + self.__music_offset
         sx = base_x + self.__sfx_offset
@@ -144,12 +143,12 @@ class SettingsScene(BaseScene):
         slider_colors = (track_color, fill_color, knob_color)
 
         self.__music_slider_rect = pygame.Rect(mx + 20, music_y + track_offset, slider_w, slider_h)
-        self.__draw_slider(screen, cfg, self._director.trad.get_ui_word('music'),
-                           self.__music_volume, self.__music_slider_rect, music_hovered, mx, slider_colors)
+        self.__draw_slider(screen, cfg, self._director.trad.get_ui_word('music'), self.__music_volume,
+                           self.__music_slider_rect, music_hovered, mx, slider_colors)
 
         self.__sfx_slider_rect = pygame.Rect(sx + 20, sfx_y + track_offset, slider_w, slider_h)
-        self.__draw_slider(screen, cfg, "SFX",
-                           self.__sfx_volume, self.__sfx_slider_rect, sfx_hovered, sx, slider_colors)
+        self.__draw_slider(screen, cfg, "SFX", self.__sfx_volume,
+                           self.__sfx_slider_rect, sfx_hovered, sx, slider_colors)
 
         self.draw_back_btn(screen)
 

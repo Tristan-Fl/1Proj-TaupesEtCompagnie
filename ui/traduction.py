@@ -3,7 +3,7 @@ class Traduction:
         self.__lang = "fr"
         self._texts = self._texts = {
             "fr": {
-                # --- Général ---
+                # --- General ---
                 "langage" : "Language",
                 "country" : "FRANÇAIS",
                 "TPC": "TAUPE ET COMPAGNIE",
@@ -16,19 +16,19 @@ class Traduction:
                 "loading": "Chargement",
                 "set": "PAR",
 
-                # --- Menu principal ---
+                # --- Menu ---
                 "play": "JOUER",
                 "themes": "THÈMES",
                 "settings": "PARAMÈTRES",
                 "credits": "CRÉDITS",
                 "versions": "VERSIONS",
 
-                # --- Affichage ---
+                # --- Screen Display ---
                 "fullscreen": "PLEIN ÉCRAN",
                 "windowed": "FENÊTRÉ",
                 "music": "MUSIQUE",
 
-                # --- Réseau ---
+                # --- Network ---
                 "local": "SOLO",
                 "network": "EN RÉSEAU",
                 "name": "NOM",
@@ -38,30 +38,30 @@ class Traduction:
                 "not_enough_players": "PAS ASSEZ DE JOUEURS",
                 "leaved": "QUITTER LE LOBBY",
 
-                # --- IA ---
+                # --- AI ---
                 "ai": "IA",
                 "setting_ai": "PARAMÈTRES IA",
                 "easy": "FACILE",
                 "medium": "MOYEN",
                 "hard": "DIFFICILE",
 
-                # --- Mode de jeu ---
+                # --- Game Mode ---
                 "game_mode": "MODE DE JEU",
                 "classic": "CLASSIQUE",
                 "custom": "PERSONNALISÉ",
                 "orientation": "ORIENTATION",
                 "randomize": "ALÉATOIRE",
 
-                # --- Plateau ---
+                # --- Board ---
                 "board": "PLATEAU",
                 "boards": "PLATEAUX",
                 "number_of_boards": "NOMBRE DE PLATEAUX",
 
-                # --- Joueurs ---
+                # --- Player ---
                 "players": "JOUEURS",
                 "player": "JOUEUR",
 
-                # --- Phases de jeu ---
+                # --- Game Phase ---
                 "placement": "PLACEMENT",
                 "pick_a_disk": "TIRER UNE CARTE",
                 "select_pawn": "SÉLECTIONNER UN PION",
@@ -72,7 +72,7 @@ class Traduction:
             },
 
             "en": {
-                # --- Général ---
+                # --- General ---
                 "langage": "Langage",
                 "country": "ENGLISH",
                 "TPC": "TAUPE AND COMPANY",
@@ -85,19 +85,19 @@ class Traduction:
                 "loading": "Loading",
                 "set": "SET",
 
-                # --- Menu principal ---
+                # --- Menu ---
                 "play": "PLAY",
                 "themes": "THEMES",
                 "settings": "SETTINGS",
                 "credits": "CREDITS",
                 "versions": "VERSIONS",
 
-                # --- Affichage ---
+                # --- Screen Display ---
                 "fullscreen": "FULLSCREEN",
                 "windowed": "WINDOWED",
                 "music": "MUSIC",
 
-                # --- Réseau ---
+                # --- Network ---
                 "local": "SOLO",
                 "network": "NETWORK",
                 "name": "NAME",
@@ -107,30 +107,30 @@ class Traduction:
                 "not_enough_players": "Not enough players",
                 "leaved": "LEFT THE LOBBY",
 
-                # --- IA ---
+                # --- AI ---
                 "ai": "AI",
                 "setting_ai": "AI SETTINGS",
                 "easy": "EASY",
                 "medium": "MEDIUM",
                 "hard": "HARD",
 
-                # --- Mode de jeu ---
+                # --- Game Mode ---
                 "game_mode": "GAME MODE",
                 "classic": "CLASSIC",
                 "custom": "CUSTOM",
                 "orientation": "ORIENTATION",
                 "randomize": "RANDOM",
 
-                # --- Plateau ---
+                # --- Board ---
                 "board": "BOARD",
                 "boards": "BOARDS",
                 "number_of_boards": "NUMBER OF BOARDS",
 
-                # --- Joueurs ---
+                # --- Player ---
                 "players": "PLAYERS",
                 "player": "PLAYER",
 
-                # --- Phases de jeu ---
+                # --- Game Phase ---
                 "placement": "PLACEMENT",
                 "pick_a_disk": "DRAW A CARD",
                 "select_pawn": "SELECT A PAWN",
@@ -141,7 +141,7 @@ class Traduction:
             },
 
             "es": {
-                # --- Général ---
+                # --- General ---
                 "langage": "Langage",
                 "country": "ESPAÑOL",
                 "TPC": "TOPO Y COMPAÑÍA",
@@ -154,19 +154,19 @@ class Traduction:
                 "loading": "Cargando",
                 "set": "POR",
 
-                # --- Menu principal ---
+                # --- Menu ---
                 "play": "JUGAR",
                 "themes": "TEMAS",
                 "settings": "AJUSTES",
                 "credits": "CRÉDITOS",
                 "versions": "VERSIONES",
 
-                # --- Affichage ---
+                # --- Screen Display ---
                 "fullscreen": "PANTALLA COMPLETA",
                 "windowed": "VENTANA",
                 "music": "MÚSICA",
 
-                # --- Réseau ---
+                # --- Network ---
                 "local": "SOLO",
                 "network": "RED",
                 "name": "NOMBRE",
@@ -176,30 +176,30 @@ class Traduction:
                 "not_enough_players": "No hay suficientes jugadores",
                 "leaved": "SALIR DEL LOBBY",
 
-                # --- IA ---
+                # --- AI ---
                 "ai": "IA",
                 "setting_ai": "AJUSTES IA",
                 "easy": "FÁCIL",
                 "medium": "MEDIO",
                 "hard": "DIFÍCIL",
 
-                # --- Mode de jeu ---
+                # --- Game Mode ---
                 "game_mode": "MODO DE JUEGO",
                 "classic": "CLÁSICO",
                 "custom": "PERSONALIZADO",
                 "orientation": "ORIENTACIÓN",
                 "randomize": "ALEATORIO",
 
-                # --- Plateau ---
+                # --- Board ---
                 "board": "TABLERO",
                 "boards": "TABLEROS",
                 "number_of_boards": "NÚMERO DE TABLEROS",
 
-                # --- Joueurs ---
+                # --- Player ---
                 "players": "JUGADORES",
                 "player": "JUGADOR",
 
-                # --- Phases de jeu ---
+                # --- Game Phase ---
                 "placement": "COLOCACIÓN",
                 "pick_a_disk": "SACAR UNA CARTA",
                 "select_pawn": "SELECCIONAR UN PEÓN",
@@ -219,7 +219,7 @@ class Traduction:
             return self._texts[self.__lang][key]
         return print(f"Error Loading Word {key}")
 
-    def next_language(self):
+    def next_langage(self):
         langs = ["fr", "en", "es"]
         current_index = langs.index(self.__lang)
         next_index = (current_index + 1) % len(langs)
