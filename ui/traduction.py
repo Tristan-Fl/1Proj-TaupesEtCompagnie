@@ -35,8 +35,10 @@ class Traduction:
                 "name": "NOM",
                 "name_required": "Nom : requis",
                 "code": "CODE",
+                "join": "Rejoindre",
                 "host": "HÉBERGER",
                 "not_enough_players": "PAS ASSEZ DE JOUEURS",
+                "lobby" : "SALON",
                 "leaved": "QUITTER LE LOBBY",
 
                 # --- AI ---
@@ -107,8 +109,10 @@ class Traduction:
                 "name": "NAME",
                 "name_required": "Name : required",
                 "code": "CODE",
+                "join" : "Join",
                 "host": "HOST",
                 "not_enough_players": "Not enough players",
+                "lobby": "LOBBY",
                 "leaved": "LEFT THE LOBBY",
 
                 # --- AI ---
@@ -178,8 +182,10 @@ class Traduction:
                 "name": "NOMBRE",
                 "name_required": "Nombre : requerido",
                 "code": "CÓDIGO",
+                "join": "Unirse",
                 "host": "ALOJAR",
                 "not_enough_players": "No hay suficientes jugadores",
+                "lobby": "Salón",
                 "leaved": "SALIR DEL LOBBY",
 
                 # --- AI ---

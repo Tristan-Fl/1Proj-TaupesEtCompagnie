@@ -22,7 +22,8 @@ class NetworkScene(BaseScene):
         self.__client = None
         self.__code = None
 
-        self.__btn_labels = ["NAME :", "CODE :", "JOIN", "HOST"]
+        self.__btn_labels = [f"{self._director.trad.get_ui_word('name')} :", f"{self._director.trad.get_ui_word('code')} :",
+                             self._director.trad.get_ui_word('join'), self._director.trad.get_ui_word('host')]
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * 4
         self.__btn_colors = [(255, 255, 255)] * 4
@@ -178,9 +179,9 @@ class NetworkScene(BaseScene):
         for idx, t in list(self.__btn_error_timer.items()):
             if now - t > 2500:
                 if idx == 0:
-                    self.__btn_labels[0] = f"NAME : {self.__input_name}"
+                    self.__btn_labels[0] = f"{'name'} : {self.__input_name}"
                 elif idx == 1:
-                    self.__btn_labels[1] = f"CODE : {self.__input_code}"
+                    self.__btn_labels[1] = f"{'code'} : {self.__input_code}"
                 self.__btn_colors[idx] = (255, 255, 255)
                 del self.__btn_error_timer[idx]
 
@@ -277,7 +278,7 @@ class NetworkScene(BaseScene):
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen, "BG_menu")
-        self._utils.display_title(screen, "NETWORK" if self.__mode != "lobby" else f"LOBBY  {self.__code or ''}")
+        self._utils.display_title(screen, self._director.trad.get_ui_word('network') if self.__mode != "lobby" else f"{self._director.trad.get_ui_word('lobby')}  {self.__code or ''}")
 
         if self.__mode == "menu":
             _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn, colors=self.__btn_colors)
@@ -298,13 +299,13 @@ class NetworkScene(BaseScene):
             is_full = len(players) >= max_p
 
             if is_full and self._director.get_host():
-                main_label = "PLAY"
+                main_label = self._director.trad.get_ui_word('play')
                 main_color = (80, 255, 120)
             elif self.__lobby_tab != "players":
-                main_label = "SETTINGS"
+                main_label = self._director.trad.get_ui_word('settings')
                 main_color = (255, 255, 255)
             else:
-                main_label = f"PLAYERS  {len(players)} / {max_p}"
+                main_label = f"{self._director.trad.get_ui_word('players')}  {len(players)} / {max_p}"
                 main_color = (255, 255, 255)
 
             if self.__lobby_tab == "players":
@@ -312,8 +313,8 @@ class NetworkScene(BaseScene):
                 sub_colors = [cfg_ui.player_colors[i] for i in range(len(players))]
             else:
                 sub_labels = [
-                    f"MODE : {cfg.get('mode', 'classic').upper()}",
-                    f"BOARDS : {cfg.get('boards', 4)}"
+                    f"{self._director.trad.get_ui_word('game_mode')} : {cfg.get('mode', 'classic').upper()}",
+                    f"{self._director.trad.get_ui_word('boards')} : {cfg.get('boards', 4)}"
                 ]
                 sub_colors = [(255, 255, 255)] * len(sub_labels)
 
@@ -339,7 +340,7 @@ class NetworkScene(BaseScene):
             start_y = int(h * cfg_ui.spaceTilte)
             tab_btn_start = tab_y - start_y
 
-            self.__tab_btn_labels = ["SETTINGS" if self.__lobby_tab == "players" else "PLAYERS"]
+            self.__tab_btn_labels = [self._director.trad.get_ui_word('settings') if self.__lobby_tab == "players" else self._director.trad.get_ui_word('players')]
 
             _, tab_rects = self._utils.display_btn(screen, self.__tab_btn_labels, self.__tab_btn_offsets, self._ui_config.font_btn, colors=self.__tab_btn_colors, btn_start=tab_btn_start)
 
