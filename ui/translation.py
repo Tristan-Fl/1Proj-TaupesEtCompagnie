@@ -1,4 +1,4 @@
-class Traduction:
+class Translation:
     def __init__(self):
         self.__lang = "fr"
         self._texts = self._texts = {
@@ -82,7 +82,7 @@ class Traduction:
                 "TPC": "TAUPE AND COMPANY",
                 "back": "BACK",
                 "quit": "MENU",
-                "exit": "EXIT THE GAME",
+                "exit": "EXIT",
                 "yes": "YES",
                 "no": "NO",
                 "press_key_to_enter": "Press a key to enter...",

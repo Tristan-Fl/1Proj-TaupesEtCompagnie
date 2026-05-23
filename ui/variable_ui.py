@@ -1,12 +1,12 @@
 import pygame
 
-from ui.traduction import Traduction
+from ui.translation import Translation
 
 
 class UIConfig:
     def __init__(self):
 
-        self.trad = Traduction()
+        self.trad = Translation()
         # Layout
         self.header_h = 52
         self.footer_h = 80
