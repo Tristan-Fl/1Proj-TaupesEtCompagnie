@@ -1109,7 +1109,7 @@ class GameScene(BaseScene):
 
         pygame.draw.rect(screen, cfg.game_popup_border, box, 2, border_radius=14)
 
-        msg = cfg.font_popup.render(self._director.trad.get_ui_word('are_you_sure'), True, (240, 255, 255))
+        msg = cfg.font_popup.render(self._director.trad.get_ui_word('are_you_sure'), True, (255, 255, 255))
         msg_rect = msg.get_rect(center=(w // 2, box.top + 70))
 
         shadow = cfg.font_popup.render(self._director.trad.get_ui_word('are_you_sure'), True, (0, 0, 0))

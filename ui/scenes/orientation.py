@@ -141,10 +141,10 @@ class OrientationScene(BaseScene):
 
             if left_rect.collidepoint(mouse):
                 pygame.draw.rect(screen, (255, 255, 255), left_rect, 2, border_radius=6)
-            arrow = self._ui_config.font_btn.render("<", True, (240, 255, 255))
+            arrow = self._ui_config.font_btn.render("<", True, (255, 255, 255))
             screen.blit(arrow, arrow.get_rect(center=left_rect.center))
 
             if right_rect.collidepoint(mouse):
                 pygame.draw.rect(screen, (255, 255, 255), right_rect, 2, border_radius=6)
-            arrow = self._ui_config.font_btn.render(">", True, (240, 255, 255))
+            arrow = self._ui_config.font_btn.render(">", True, (255, 255, 255))
             screen.blit(arrow, arrow.get_rect(center=right_rect.center))

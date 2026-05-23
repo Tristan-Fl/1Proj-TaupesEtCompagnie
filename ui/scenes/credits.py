@@ -12,7 +12,7 @@ class CreditsScene(BaseScene):
     def __build_content(self):
         cfg = self._ui_config
 
-        WHITE  = (240, 255, 255)
+        WHITE  = (255, 255, 255)
         GREY   = (160, 160, 190)
         ACCENT = (100, 180, 255)
         GOLD   = (220, 190, 60)
