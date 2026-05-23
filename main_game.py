@@ -112,6 +112,9 @@ class Director:
     def set_running_f(self):
         self.__running = False
 
+    def next_language(self):
+        self.trad.next_langage()
+
     def change_scene(self, scene_name):
         if scene_name == "settings" and self.__current_scene_name == "game":
             self.__saved_game_scene = self.__scene

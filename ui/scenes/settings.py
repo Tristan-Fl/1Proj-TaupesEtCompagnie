@@ -43,7 +43,7 @@ class SettingsScene(BaseScene):
                     if i == 0:
                         self._utils.toggle_fullscreen()
                     if i == 1:
-                        self._director.next_langage()
+                        self._director.next_language()
 
             if self.__music_slider_rect.collidepoint(event.pos):
                 self.__drag_music = True
