@@ -1009,7 +1009,7 @@ class GameScene(BaseScene):
 
             status_y = pad_y + 30
             if player.is_eliminated():
-                lbl = self._ui_config.font_ui.render("Eliminated", True, cfg.eliminated_color)
+                lbl = self._ui_config.font_ui.render(self._director.trad.get_ui_word('eliminated'), True, cfg.eliminated_color)
             elif active:
                 if self.__blink_visible:
                     lbl = self._ui_config.font_ui.render(self._director.trad.get_ui_word('your_turn'), True, cfg.your_turn_color_on)
@@ -1033,7 +1033,7 @@ class GameScene(BaseScene):
             pygame.draw.rect(btn_surf, self._ui_config.game_btn_pass_turn, (0, 0, pass_btn_w, card_h), 2, border_radius=8)
             screen.blit(btn_surf, btn.topleft)
 
-            lbl = self._ui_config.font_ui.render("PASS TURN", True, self._ui_config.game_btn_pass_turn)
+            lbl = self._ui_config.font_ui.render(self._director.trad.get_ui_word('pass_turn'), True, self._ui_config.game_btn_pass_turn)
             screen.blit(lbl, lbl.get_rect(center=btn.center))
             self.__pass_turn_rect = btn
 
@@ -1128,7 +1128,7 @@ class GameScene(BaseScene):
 
         mouse = pygame.mouse.get_pos()
 
-        for rect, label in ((self.__confirm_yes_rect, "YES"), (self.__confirm_no_rect, "NO")):
+        for rect, label in ((self.__confirm_yes_rect,self._director.trad.get_ui_word('yes')), (self.__confirm_no_rect, self._director.trad.get_ui_word('no'))):
 
             hovered = rect.collidepoint(mouse)
 

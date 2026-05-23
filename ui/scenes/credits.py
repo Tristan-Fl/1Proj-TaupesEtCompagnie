@@ -139,4 +139,4 @@ class CreditsScene(BaseScene):
             pygame.draw.rect(screen, (60, 60, 90),  pygame.Rect(w - 10, top,  6, bottom - top),  border_radius=3)
             pygame.draw.rect(screen, (255, 255, 255), pygame.Rect(w - 10, by, 6, bh),             border_radius=3)
 
-        self.draw_back_btn(screen, "BACK")
+        self.draw_back_btn(screen)

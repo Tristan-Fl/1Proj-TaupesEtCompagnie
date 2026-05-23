@@ -15,6 +15,7 @@ class Traduction:
                 "press_key_to_enter": "Entrer une touche pour continuer...",
                 "loading": "Chargement",
                 "set": "PAR",
+                "are_you_sure" : "Êtes vous sûr ?",
 
                 # --- Menu ---
                 "play": "JOUER",
@@ -61,6 +62,7 @@ class Traduction:
                 "players": "JOUEURS",
                 "player": "JOUEUR",
 
+
                 # --- Game Phase ---
                 "placement": "PLACEMENT",
                 "pick_a_disk": "TIRER UNE CARTE",
@@ -69,6 +71,7 @@ class Traduction:
                 "pass_turn": "PASSER TOUR",
                 "your_turn": "Ton tour",
                 "waiting": "En attente",
+                "eliminated" : "Éliminer"
             },
 
             "en": {
@@ -84,6 +87,7 @@ class Traduction:
                 "press_key_to_enter": "Press a key to enter...",
                 "loading": "Loading",
                 "set": "SET",
+                "are_you_sure": "Are you sure ?",
 
                 # --- Menu ---
                 "play": "PLAY",
@@ -138,6 +142,7 @@ class Traduction:
                 "pass_turn": "PASS TURN",
                 "your_turn": "Your turn",
                 "waiting": "Waiting",
+                "eliminated": "Eliminated"
             },
 
             "es": {
@@ -153,6 +158,7 @@ class Traduction:
                 "press_key_to_enter": "Pulsa una tecla para continuar...",
                 "loading": "Cargando",
                 "set": "POR",
+                "are_you_sure": "¿Estás segura?",
 
                 # --- Menu ---
                 "play": "JUGAR",
@@ -207,6 +213,7 @@ class Traduction:
                 "pass_turn": "PASAR TURNO",
                 "your_turn": "Tu turno",
                 "waiting": "Esperando",
+                "eliminated": "Eliminado"
                 },
             }
 
