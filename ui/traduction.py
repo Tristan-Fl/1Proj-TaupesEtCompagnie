@@ -3,13 +3,13 @@ class Traduction:
         self.__lang = "fr"
         self._texts = self._texts = {
             "fr": {
-                # --- General ---
+                # General
                 "langage" : "Language",
                 "country" : "FRANÇAIS",
                 "TPC": "TAUPE ET COMPAGNIE",
                 "back": "RETOUR",
                 "quit": "MENU",
-                "exit": "QUITTER LE JEU",
+                "exit": "QUITTER",
                 "yes": "OUI",
                 "no": "NON",
                 "press_key_to_enter": "Entrer une touche pour continuer...",
@@ -17,55 +17,54 @@ class Traduction:
                 "set": "PAR",
                 "are_you_sure" : "Êtes vous sûr ?",
 
-                # --- Menu ---
+                # Menu
                 "play": "JOUER",
                 "themes": "THÈMES",
                 "settings": "PARAMÈTRES",
                 "credits": "CRÉDITS",
                 "versions": "VERSIONS",
 
-                # --- Screen Display ---
+                # Screen Display
                 "fullscreen": "PLEIN ÉCRAN",
                 "windowed": "FENÊTRÉ",
                 "music": "MUSIQUE",
 
-                # --- Network ---
-                "local": "SOLO",
+                # Network
+                "local": "LOCAL",
                 "network": "EN RÉSEAU",
                 "name": "NOM",
-                "name_required": "Nom : requis",
+                "name_required": "Nom : requis !",
                 "code": "CODE",
-                "join": "Rejoindre",
+                "join": "REJOINDRE",
                 "host": "HÉBERGER",
                 "not_enough_players": "PAS ASSEZ DE JOUEURS",
                 "lobby" : "SALON",
-                "leaved": "QUITTER LE LOBBY",
+                "leaved": "PARTIR",
 
-                # --- AI ---
+                # AI
                 "ai": "IA",
                 "setting_ai": "PARAMÈTRES IA",
                 "easy": "FACILE",
                 "medium": "MOYEN",
                 "hard": "DIFFICILE",
 
-                # --- Game Mode ---
+                # Game Mode
                 "game_mode": "MODE DE JEU",
                 "classic": "CLASSIQUE",
                 "custom": "PERSONNALISÉ",
                 "orientation": "ORIENTATION",
                 "randomize": "ALÉATOIRE",
 
-                # --- Board ---
+                # Board
                 "board": "PLATEAU",
                 "boards": "PLATEAUX",
                 "number_of_boards": "NOMBRE DE PLATEAUX",
 
-                # --- Player ---
+                # Player
                 "players": "JOUEURS",
                 "player": "JOUEUR",
 
-
-                # --- Game Phase ---
+                # Game Phase
                 "placement": "PLACEMENT",
                 "pick_a_disk": "TIRER UNE CARTE",
                 "select_pawn": "SÉLECTIONNER UN PION",
@@ -77,7 +76,7 @@ class Traduction:
             },
 
             "en": {
-                # --- General ---
+                # General
                 "langage": "Langage",
                 "country": "ENGLISH",
                 "TPC": "TAUPE AND COMPANY",
@@ -91,19 +90,19 @@ class Traduction:
                 "set": "SET",
                 "are_you_sure": "Are you sure ?",
 
-                # --- Menu ---
+                # Menu
                 "play": "PLAY",
                 "themes": "THEMES",
                 "settings": "SETTINGS",
                 "credits": "CREDITS",
                 "versions": "VERSIONS",
 
-                # --- Screen Display ---
+                # Screen Display
                 "fullscreen": "FULLSCREEN",
                 "windowed": "WINDOWED",
                 "music": "MUSIC",
 
-                # --- Network ---
+                # Network
                 "local": "SOLO",
                 "network": "NETWORK",
                 "name": "NAME",
@@ -115,30 +114,30 @@ class Traduction:
                 "lobby": "LOBBY",
                 "leaved": "LEFT THE LOBBY",
 
-                # --- AI ---
+                # AI
                 "ai": "AI",
                 "setting_ai": "AI SETTINGS",
                 "easy": "EASY",
                 "medium": "MEDIUM",
                 "hard": "HARD",
 
-                # --- Game Mode ---
+                # Game Mode
                 "game_mode": "GAME MODE",
                 "classic": "CLASSIC",
                 "custom": "CUSTOM",
                 "orientation": "ORIENTATION",
                 "randomize": "RANDOM",
 
-                # --- Board ---
+                # Board
                 "board": "BOARD",
                 "boards": "BOARDS",
                 "number_of_boards": "NUMBER OF BOARDS",
 
-                # --- Player ---
+                # Player
                 "players": "PLAYERS",
                 "player": "PLAYER",
 
-                # --- Game Phase ---
+                # Game Phase
                 "placement": "PLACEMENT",
                 "pick_a_disk": "DRAW A CARD",
                 "select_pawn": "SELECT A PAWN",
@@ -148,80 +147,7 @@ class Traduction:
                 "waiting": "Waiting",
                 "eliminated": "Eliminated"
             },
-
-            "es": {
-                # --- General ---
-                "langage": "Langage",
-                "country": "ESPAÑOL",
-                "TPC": "TOPO Y COMPAÑÍA",
-                "back": "VOLVER",
-                "quit": "MENÚ",
-                "exit": "SALIR DEL JUEGO",
-                "yes": "SÍ",
-                "no": "NO",
-                "press_key_to_enter": "Pulsa una tecla para continuar...",
-                "loading": "Cargando",
-                "set": "POR",
-                "are_you_sure": "¿Estás segura?",
-
-                # --- Menu ---
-                "play": "JUGAR",
-                "themes": "TEMAS",
-                "settings": "AJUSTES",
-                "credits": "CRÉDITOS",
-                "versions": "VERSIONES",
-
-                # --- Screen Display ---
-                "fullscreen": "PANTALLA COMPLETA",
-                "windowed": "VENTANA",
-                "music": "MÚSICA",
-
-                # --- Network ---
-                "local": "SOLO",
-                "network": "RED",
-                "name": "NOMBRE",
-                "name_required": "Nombre : requerido",
-                "code": "CÓDIGO",
-                "join": "Unirse",
-                "host": "ALOJAR",
-                "not_enough_players": "No hay suficientes jugadores",
-                "lobby": "Salón",
-                "leaved": "SALIR DEL LOBBY",
-
-                # --- AI ---
-                "ai": "IA",
-                "setting_ai": "AJUSTES IA",
-                "easy": "FÁCIL",
-                "medium": "MEDIO",
-                "hard": "DIFÍCIL",
-
-                # --- Game Mode ---
-                "game_mode": "MODO DE JUEGO",
-                "classic": "CLÁSICO",
-                "custom": "PERSONALIZADO",
-                "orientation": "ORIENTACIÓN",
-                "randomize": "ALEATORIO",
-
-                # --- Board ---
-                "board": "TABLERO",
-                "boards": "TABLEROS",
-                "number_of_boards": "NÚMERO DE TABLEROS",
-
-                # --- Player ---
-                "players": "JUGADORES",
-                "player": "JUGADOR",
-
-                # --- Game Phase ---
-                "placement": "COLOCACIÓN",
-                "pick_a_disk": "SACAR UNA CARTA",
-                "select_pawn": "SELECCIONAR UN PEÓN",
-                "move_pawn": "MOVER EL PEÓN",
-                "pass_turn": "PASAR TURNO",
-                "your_turn": "Tu turno",
-                "waiting": "Esperando",
-                "eliminated": "Eliminado"
-                },
-            }
+        }
 
     def set_language(self, lang):
         if lang in self._texts:
@@ -233,7 +159,13 @@ class Traduction:
         return print(f"Error Loading Word {key}")
 
     def next_langage(self):
-        langs = ["fr", "en", "es"]
+        langs = ["fr", "en"]
         current_index = langs.index(self.__lang)
         next_index = (current_index + 1) % len(langs)
         self.__lang = langs[next_index]
+
+    def get_next_language_name(self):
+        langs = ["fr", "en"]
+        current_index = langs.index(self.__lang)
+        next_index = (current_index + 1) % len(langs)
+        return self._texts[langs[next_index]]["country"]

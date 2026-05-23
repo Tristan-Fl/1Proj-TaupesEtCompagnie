@@ -77,11 +77,12 @@ class Utils:
             y = start_y + i * (cfg.btn_h + cfg.spacing)
 
             if label == self.__director.trad.get_ui_word('fullscreen'):
-                display_label = self.__director.trad.get_ui_word('windowed') if self.__is_fullscreen else self.__director.trad.get_ui_word('fullscreen')
-                text_color = (255, 255, 255)
+                display_label = self.__director.trad.get_ui_word(
+                    'windowed') if self.__is_fullscreen else self.__director.trad.get_ui_word('fullscreen')
             else:
                 display_label = label
-                text_color = colors[i] if (colors and i < len(colors)) else (240, 255, 255)
+
+            text_color = colors[i] if (colors and i < len(colors)) else (255, 255, 255)
 
             text_surf = font_btn.render(display_label, True, text_color)
             btn_w = max(cfg.btn_w, text_surf.get_width() + 40)

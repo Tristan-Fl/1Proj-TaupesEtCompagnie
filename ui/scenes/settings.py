@@ -78,6 +78,7 @@ class SettingsScene(BaseScene):
             self.go_back()
 
     def draw(self, screen):
+        self.__btn_labels[1] = self._director.trad.get_next_language_name()
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, self._director.trad.get_ui_word('settings'))
 

@@ -33,7 +33,7 @@ class BaseScene:
     def draw_back_btn(self, screen, label=None):
         if label is None:
             label = self._director.trad.get_ui_word('back')
-        surf = self._ui_config.font_btn.render(label, True, (240, 255, 255))
+        surf = self._ui_config.font_btn.render(label, True, (255, 255, 255))
         self._back_rect, _, self._back_offset = self._utils.display_btn_back(screen, self._back_offset, surf)
 
     def handle_event(self, event):
