@@ -71,7 +71,8 @@ class BaseAI:
         return neighbors
 
 #this will return the list of the tiles appearing the most
-    def get_duplicate_tiles(self, tiles):
+    @staticmethod
+    def get_duplicate_tiles(tiles):
         seen = set()
         duplicates = set()
         for tile in tiles:

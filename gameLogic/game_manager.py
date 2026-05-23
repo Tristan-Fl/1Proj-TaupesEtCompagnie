@@ -46,7 +46,6 @@ class GameManager:
         self.__board = self.__hexGrid.initialisationComplete()
 
     def init_players(self):
-        print(self.__version)
         for i in range(self.__n_players):
             if self.__version == "ai":
                 if i == 0:
@@ -331,7 +330,6 @@ class GameManager:
                 return True
 
         elif self.__phase == "SELECT_PAWN":
-            print(self.__disk_value, player)
             can_pass = self.__rules.must_pass_turn(player, self.__disk_value) or self.__rules.all_in_holes(player)
             if can_pass:
                 self.__selected_tile = None

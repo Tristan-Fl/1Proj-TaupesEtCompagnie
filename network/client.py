@@ -17,6 +17,7 @@ class LobbyClient:
         self.__max_players = 0
         self.__can_play = False
         self.__player_index = None
+        self.__kicked = False
 
         self.__game_started = False
         self.__start_payload = None
@@ -118,6 +119,12 @@ class LobbyClient:
                     self.__game_state = msg
                     self.__last_known_state = msg
 
+            elif t == "kicked":
+                with self.__lock:
+                    self.__kicked = True
+                    self.__connected = False
+                    self.__error = msg.get("reason", "host left")
+
         except Exception:
             pass
 
@@ -175,6 +182,9 @@ class LobbyClient:
 
     def get_max_players(self):
         return self.__max_players
+
+    def is_kicked(self):
+        return self.__kicked
 
     def can_play(self):
         return self.__can_play

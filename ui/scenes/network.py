@@ -15,21 +15,22 @@ class NetworkScene(BaseScene):
         self.__input_code = ""
         self.__input_name = ""
         self.__input_active = None
-        self.__error_msg = None
+        self.__error_msg = self._director.game_config.pop("network_error", None)
 
         self.__host_name = None
         self.__server = None
         self.__client = None
         self.__code = None
 
-        self.__btn_labels = ["NAME :", "CODE :", "HOST"]
+        self.__btn_labels = ["NAME :", "CODE :", "JOIN", "HOST"]
         self.__btn_rects = []
-        self.__btn_offsets = [0.0] * 3
-        self.__btn_colors = [(255, 255, 255)] * 3
+        self.__btn_offsets = [0.0] * 4
+        self.__btn_colors = [(255, 255, 255)] * 4
 
         self.__play_rect = pygame.Rect(0, 0, 0, 0)
         self.__name_rect = pygame.Rect(0, 0, 0, 0)
         self.__btn_host_rect = pygame.Rect(0, 0, 0, 0)
+        self.__btn_code_rect = pygame.Rect(0, 0, 0, 0)
         self.__btn_join_rect = pygame.Rect(0, 0, 0, 0)
         self.__player_btn_rect = pygame.Rect(0, 0, 0, 0)
 
@@ -62,7 +63,7 @@ class NetworkScene(BaseScene):
                     self._director.audio.play_sfx("click")
                     name = self.__input_name.strip()
                     if not name:
-                        self.__btn_labels[0] = "NAME : required !"
+                        self.__btn_labels[0] = "NAME : REQUIRED !"
                         self.__btn_colors[0] = self._ui_config.error
                         self.__btn_error_timer[0] = pygame.time.get_ticks()
                         self.__input_active = "name"
@@ -73,13 +74,13 @@ class NetworkScene(BaseScene):
                     self._director.set_host(True)
                     self._director.change_scene("mode")
 
-                if self.__btn_join_rect.collidepoint(event.pos):
+                if self.__btn_code_rect.collidepoint(event.pos):
                     self._director.audio.play_sfx("click")
                     if self.__input_name.strip():
                         self.__input_active = "code"
                         self.__error_msg = None
                     else:
-                        self.__btn_labels[0] = "NAME : required !"
+                        self.__btn_labels[0] = "NAME : REQUIRED !"
                         self.__btn_colors[0] = self._ui_config.error
                         self.__btn_error_timer[0] = pygame.time.get_ticks()
                         self.__input_active = "name"
@@ -114,6 +115,22 @@ class NetworkScene(BaseScene):
                         "boards": cfg.get("boards", 4),
                         "rotations": cfg.get("rotations", [0, 0, 0, 0])
                     })
+
+            if self.__btn_join_rect.collidepoint(event.pos):
+                self._director.audio.play_sfx("click")
+                if not self.__input_name.strip():
+                    self.__btn_labels[0] = "NAME : REQUIRED !"
+                    self.__btn_colors[0] = self._ui_config.error
+                    self.__btn_error_timer[0] = pygame.time.get_ticks()
+                    self.__input_active = "name"
+                elif not self.__input_code.strip():
+                    self.__btn_labels[1] = "CODE : REQUIRED !"
+                    self.__btn_colors[1] = self._ui_config.error
+                    self.__btn_error_timer[1] = pygame.time.get_ticks()
+                    self.__input_active = "code"
+                else:
+                    self._director.set_player_name(self.__input_name.strip())
+                    self.start_join()
 
 
             if self._back_rect.collidepoint(event.pos):
@@ -150,6 +167,7 @@ class NetworkScene(BaseScene):
                 if event.key == pygame.K_BACKSPACE:
                     self.__input_code = self.__input_code[:-1]
                 elif event.key == pygame.K_RETURN and self.__input_code:
+                    self._director.set_player_name(self.__input_name.strip())
                     self.start_join()
                 elif event.unicode.isdigit() and len(self.__input_code) < 10:
                     self.__input_code += event.unicode
@@ -166,15 +184,12 @@ class NetworkScene(BaseScene):
                 self.__btn_colors[idx] = (255, 255, 255)
                 del self.__btn_error_timer[idx]
 
-
         if self._director.get_host() and self.__mode == "menu" and self.__client is None:
             self.start_host()
 
         if self.__client:
-            # Affiche l'erreur de connexion si le client se déconnecte
-            if not self.__client.is_connected() and self.__mode == "lobby":
-                self.__error_msg = self.__client.get_error() or "lost connection"
-                self.__client = None
+            if (not self.__client.is_connected() or self.__client.is_kicked()) and self.__mode == "lobby":
+                self.__error_msg = self.__client.get_error() or "host left"
                 self.__client = None
                 self.__mode = "menu"
                 self._director.set_host(False)
@@ -245,13 +260,20 @@ class NetworkScene(BaseScene):
             client.connect(timeout=5)
 
             if not client.is_connected():
-                self.__error_msg = client.get_error() or "failed connection"
+                self.__input_code = ""
+                self.__btn_labels[1] = "CODE : WRONG CODE !"
+                self.__btn_colors[1] = self._ui_config.error
+                self.__btn_error_timer[1] = pygame.time.get_ticks()
+                self.__input_active = "code"
                 return
 
             self.__client = client
             self.__mode = "lobby"
         except Exception as e:
-            self.__error_msg = f"invalid code : {e}"
+            self.__btn_labels[1] = "CODE : WRONG CODE !"
+            self.__btn_colors[1] = self._ui_config.error
+            self.__btn_error_timer[1] = pygame.time.get_ticks()
+            self.__input_active = "code"
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen, "BG_menu")
@@ -260,10 +282,11 @@ class NetworkScene(BaseScene):
         if self.__mode == "menu":
             _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn, colors=self.__btn_colors)
 
-            if len(self.__btn_rects) >= 3:
+            if len(self.__btn_rects) >= 4:
                 self.__name_rect = self.__btn_rects[0]
-                self.__btn_join_rect = self.__btn_rects[1]
-                self.__btn_host_rect = self.__btn_rects[2]
+                self.__btn_code_rect = self.__btn_rects[1]
+                self.__btn_join_rect = self.__btn_rects[2]
+                self.__btn_host_rect = self.__btn_rects[3]
 
         elif self.__mode == "lobby" and self.__client:
             players = self.__client.get_players()

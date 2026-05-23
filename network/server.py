@@ -115,7 +115,7 @@ class LobbyServer:
             n_boards = config.get("boards", 4)
 
             try:
-                self.__game_manager = GameManager(game_mode, len(self.__players), n_boards)
+                self.__game_manager = GameManager(game_mode, len(self.__players), n_boards, "network", 0)
             except Exception:
                 self.__game_started = False
                 return
@@ -261,9 +261,14 @@ class LobbyServer:
             self.remove(c)
 
     def remove(self, conn):
+        is_host = False
+        player_name = None
         with self.__lock:
-            for p in self.__players:
+            for i, p in enumerate(self.__players):
                 if p["conn"] == conn:
+                    player_name = p["name"]
+                    if i == 0:
+                        is_host = True
                     self.__players.remove(p)
                     break
             if conn in self.__clients:
@@ -272,6 +277,31 @@ class LobbyServer:
             conn.close()
         except OSError:
             pass
+
+        if self.__game_started:
+            with self.__lock:
+                clients = list(self.__clients)
+            encoded = (json.dumps({"type": "kicked", "reason": f"{player_name} left the game"}) + "\n").encode("utf-8")
+            for c in clients:
+                try:
+                    c.send(encoded)
+                except:
+                    pass
+            self.stop()
+            return
+
+        if is_host:
+            with self.__lock:
+                clients = list(self.__clients)
+            encoded = (json.dumps({"type": "kicked", "reason": "host left"}) + "\n").encode("utf-8")
+            for c in clients:
+                try:
+                    c.send(encoded)
+                except:
+                    pass
+            self.stop()
+            return
+
         try:
             self.broadcast_lobby()
         except Exception:

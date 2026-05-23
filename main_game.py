@@ -116,7 +116,7 @@ class Director:
         if scene_name == "settings" and self.__current_scene_name == "game":
             self.__saved_game_scene = self.__scene
 
-        if scene_name == "game" and self.__saved_game_scene is not None:
+        if scene_name == "game" and self.__saved_game_scene is not None and self.__game_start:
             self.__scene = self.__saved_game_scene
             self.__current_scene_name = "game"
             self.__target_zoom = getattr(self.ui_config, "game_zoom", 1.0)
@@ -125,13 +125,24 @@ class Director:
             self.__scene.on_resume()
             return
 
+        if scene_name == "game" and not self.game_config.get("network", False):
+            self.game_config.pop("network", None)
+            self.game_config.pop("client", None)
+            self.game_config.pop("network_error", None)
+
         scene_class = self.SCENES[scene_name]
         self.__current_scene_name = scene_name
         self.__scene = scene_class(self)
         self.__target_zoom = getattr(self.ui_config, f"{scene_name}_zoom", 1.0)
 
-        if scene_name == "game":
+        if scene_name in ("game", "victory", "main"):
             self.__saved_game_scene = None
+
+        if scene_name in ("version", "network", "main"):
+            self.game_config.pop("network", None)
+            self.game_config.pop("client", None)
+            self.game_config.pop("network_error", None)
+            self.game_config.pop("player_list", None)
 
         if scene_name == "victory":
             self.audio.play_music("ui/assets/audio/music/victory.mp3", loops=0)

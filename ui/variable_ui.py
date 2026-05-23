@@ -13,6 +13,9 @@ class UIConfig:
         self.left_w = 160
         self.right_w = 150
 
+        # Icons
+        self.icon_size = 34
+
         # Espace titre
         self.spaceTilte = 0.22
         self.font_title = pygame.font.Font(None, 90)
@@ -66,7 +69,7 @@ class UIConfig:
         self.game_panel_bg = (12, 12, 28, 200)
         self.game_panel_border = (60, 60, 100, 180)
         self.game_panel_label = (80, 80, 110)
-        self.game_progress_on = (100, 180, 255)
+        self.game_progress_on = (101, 47, 10)
         self.game_progress_off = (35, 35, 58)
         self.game_btn_hover = (255, 255, 255)
         self.game_btn_normal = (140, 140, 160)
@@ -79,7 +82,11 @@ class UIConfig:
         self.game_confirm_yes = (180, 50, 50)
         self.game_confirm_no = (50, 130, 50)
         self.game_disk_active = (255, 210, 80)
-        self.game_edge_color = (255, 0, 0)
+        self.game_edge_color = (101, 47, 10)
+        self.game_creme = (235, 215, 175)
+        self.game_brown = (101, 47, 10)
+        self.game_grey = (180, 160, 120)
+        self.game_btn_pass_turn = (101, 47, 10)
 
         # Bouton color
         self.error = (255, 80, 80)
@@ -100,10 +107,10 @@ class UIConfig:
 
         # Labels et couleurs des phases de jeu
         self.PHASE_LABELS = {
-            'PLACEMENT': (self.trad.get_ui_word('placement'), (100, 200, 255)),
-            'WAIT_DISK': (self.trad.get_ui_word('pick_a_disk'), (255, 200, 80)),
-            'SELECT_PAWN': (self.trad.get_ui_word('select_pawn'), (180, 120, 255)),
-            'MOVE': (self.trad.get_ui_word('move_pawn'), (100, 255, 150)),
+            'PLACEMENT': (self.trad.get_ui_word('placement'), (101, 47, 10)),
+            'WAIT_DISK': (self.trad.get_ui_word('pick_a_disk'), (101, 47, 10)),
+            'SELECT_PAWN': (self.trad.get_ui_word('select_pawn'), (101, 47, 10)),
+            'MOVE': (self.trad.get_ui_word('move_pawn'), (101, 47, 10)),
         }
 
         self.asset_files = self.get_asset_files("DEFAULT")
@@ -121,8 +128,7 @@ class UIConfig:
     def get_asset_files(theme: str) -> dict:
         THEME_FOLDERS = {
             "DEFAULT": "taupes",
-            "AGENTS": "agents",
-            "SPY": "cute",
+            "AGENTS": "agents"
         }
         base = f"ui/assets/{THEME_FOLDERS[theme]}"
         return {
@@ -142,10 +148,13 @@ class UIConfig:
             'D4': f'{base}/disks/D4.png',
             'D5': f'{base}/disks/D5.png',
             'BG_menu': f'{base}/backgrounds/menu.png',
+            'BG_widgets': f'{base}/backgrounds/widgets.png',
             'BG_cover': f'{base}/backgrounds/cover.png',
             'BG_game': f'{base}/backgrounds/game.png',
             'BG_player': f'{base}/backgrounds/player.png',
             'BG_sad': f'{base}/backgrounds/sad.png',
+            'quit': f'ui/assets/arrow-right-from-bracket-solid.png',
+            'set': f'ui/assets/gear-solid.png',
             'B1': f'{base}/boards/B1.png',
             'B2': f'{base}/boards/B2.png',
             'B3': f'{base}/boards/B3.png',
@@ -168,12 +177,24 @@ class UIConfig:
             self.game_bg = (10, 15, 25)
             self.game_progress_on = (80, 220, 140)
             self.game_edge_color = (80, 220, 140)
-        elif theme == "SPY":
-            self.game_bg = (25, 15, 10)
-            self.game_progress_on = (220, 160, 40)
-
+            self.game_btn_pass_turn = (80, 220, 140)
+            self.game_creme = (50, 140, 90)
+            self.game_brown = (80, 220, 140)
+            self.game_grey = (35, 40, 50)
+            self.PHASE_LABELS['PLACEMENT'] = ("PLACEMENT", (100, 200, 255))
+            self.PHASE_LABELS['WAIT_DISK'] = ("WAIT DISK", (255, 200, 80))
+            self.PHASE_LABELS['SELECT_PAWN'] = ("SELECT PAWN", (180, 120, 255))
+            self.PHASE_LABELS['MOVE'] = ("MOVE", (100, 255, 150))
         # DEFAULT
         else:
             self.game_bg = (20, 20, 35)
-            self.game_progress_on = (100, 180, 255)
-            self.game_edge_color = (255, 0, 0)
+            self.game_progress_on = (101, 47, 10)
+            self.game_edge_color = (101, 47, 10)
+            self.game_btn_pass_turn = (101, 47, 10)
+            self.game_creme = (235, 215, 175)
+            self.game_brown = (101, 47, 10)
+            self.game_grey = (180, 160, 120)
+            self.PHASE_LABELS['PLACEMENT'] = ("PLACEMENT", (101, 47, 10))
+            self.PHASE_LABELS['WAIT_DISK'] = ("WAIT DISK", (101, 47, 10))
+            self.PHASE_LABELS['SELECT_PAWN'] = ("SELECT PAWN", (101, 47, 10))
+            self.PHASE_LABELS['MOVE'] = ("MOVE", (101, 47, 10))
