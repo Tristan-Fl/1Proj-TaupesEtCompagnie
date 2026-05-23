@@ -21,7 +21,7 @@ class Utils:
         cfg = self.__director.ui_config
         w, h = screen.get_size()
         if color is None:
-            color = (240, 255, 255)
+            color = (255, 255, 255)
         title_surf = cfg.font_title.render(text, True, color)
         screen.blit(title_surf, (cfg.margin_left, int(h * 0.08)))
 

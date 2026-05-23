@@ -13,7 +13,7 @@ class PlayersScene(BaseScene):
 
     def go_back(self):
         self._director.audio.play_sfx("click")
-        if self._director.game_config.get("mode") == self._director.trad.get_ui_word("classic"):
+        if self._director.game_config.get("mode") == "classic":
             self._director.change_scene("mode")
         else:
             self._director.change_scene("custom")
@@ -30,21 +30,13 @@ class PlayersScene(BaseScene):
                     self._director.game_config["players"] = self.__player_choices[i]
                     self._director.change_scene("orientation")
             if self._back_rect.collidepoint(event.pos):
-                self._director.audio.play_sfx("click")
-                if self._director.game_config.get("mode") == self._director.trad.get_ui_word("classic"):
-                    self._director.change_scene("mode")
-                else:
-                    self._director.change_scene("custom")
+                self.go_back()
 
         if self.nav_key(event, len(self.__btn_labels)):
             self.activate(self._selected_index)
 
         if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-            self._director.audio.play_sfx("click")
-            if self._director.game_config.get("mode") == self._director.trad.get_ui_word("classic"):
-                self._director.change_scene("mode")
-            else:
-                self._director.change_scene("custom")
+            self.go_back()
 
     def draw(self, screen):
         self._utils.zoom_in_background(screen, "BG_menu")
