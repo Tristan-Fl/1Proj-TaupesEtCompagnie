@@ -638,9 +638,17 @@ class GameScene(BaseScene):
 
         # Rendu des hexagones opacity 0 = invisible sauf bordure pour diff avec hover
         cfg = self._ui_config
+        phase = self.__gameManager.get_phase()
+        current_player_id = self.__gameManager.get_current_player().get_id()
+        pawn_color = cfg.player_colors[current_player_id]
         for tile in self.__all_tiles:
             q, r, _ = tile.get_qrs()
-            HexRenderer.draw_hexagon(screen, cfg.get_tile_color(tile),self.px(q, r), self.__hex_size,opacity=0, border_color=None, border_width=0)
+            is_selectable = (
+                    phase == "SELECT_PAWN"
+                    and tile.is_occupied()
+                    and tile.get_pawn().get_player() == current_player_id
+            )
+            HexRenderer.draw_hexagon(screen, cfg.get_tile_color(tile), self.px(q, r), self.__hex_size, opacity=0, border_color=pawn_color if is_selectable else None, border_width=2 if is_selectable else 0)
 
         # Surbrillance de la tuile sélectionnée (couleur du joueur courant)
         sel = self.__gameManager.get_selected_tile()
