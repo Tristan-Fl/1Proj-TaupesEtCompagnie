@@ -39,7 +39,7 @@ class Translation:
                 "host": "HÉBERGER",
                 "not_enough_players": "PAS ASSEZ DE JOUEURS",
                 "lobby" : "SALON",
-                "leaved": "PARTIR",
+                "leaved": "QUITTER SALON",
 
                 # AI
                 "ai": "IA",
@@ -108,11 +108,11 @@ class Translation:
                 "name": "NAME",
                 "name_required": "Name : required",
                 "code": "CODE",
-                "join" : "Join",
+                "join" : "JOIN",
                 "host": "HOST",
                 "not_enough_players": "Not enough players",
                 "lobby": "LOBBY",
-                "leaved": "LEFT THE LOBBY",
+                "leaved": "LEAVE LOBBY",
 
                 # AI
                 "ai": "AI",
