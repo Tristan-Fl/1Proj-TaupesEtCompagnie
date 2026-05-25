@@ -174,12 +174,15 @@ class GameScene(BaseScene):
         self.__last_grid_rect = grid_rect.copy()
 
     # Dessin utilitaire
-    @staticmethod
-    def draw_dashed_line(surface, a, b):
+    def draw_dashed_line(self, surface, a, b):
         """
         Trace une ligne pointillée rouge entre les points a et b.
         Utilisée pour matérialiser la ligne restreinte en mode 2 joueurs.
         """
+        cfg = self._ui_config
+        level = self.__gameManager.get_current_level()
+        edge_color = cfg.line_board_color[(level - 1) % len(cfg.line_board_color)]
+
         dx, dy = b[0] - a[0], b[1] - a[1]
         length = (dx * dx + dy * dy) ** 0.5
         if length == 0:
@@ -190,7 +193,7 @@ class GameScene(BaseScene):
             s, e = i * step, i * step + 8
             p1 = (int(a[0] + dx * s), int(a[1] + dy * s))
             p2 = (int(a[0] + dx * min(e, length)), int(a[1] + dy * min(e, length)))
-            pygame.draw.line(surface, (255, 0, 0), p1, p2, 2)
+            pygame.draw.line(surface, edge_color, p1, p2, 2)
 
     def draw_hex_edges(self, surface):
         """
@@ -200,6 +203,8 @@ class GameScene(BaseScene):
         La gestion des cases spéciales ce trouve ici.
         """
         cfg = self._ui_config
+        level = self.__gameManager.get_current_level()
+        edge_color = cfg.line_board_color[(level - 1) % len(cfg.line_board_color)]
 
         tile_set = {(t.get_qrs()[0], t.get_qrs()[1]): t for t in self.__all_tiles}
         drawn = set()
@@ -228,7 +233,7 @@ class GameScene(BaseScene):
                         and self.__n_players == 2):
                     self.draw_dashed_line(surface, (int(pa[0]), int(pa[1])),(int(pb[0]), int(pb[1])))
                 else:
-                    pygame.draw.line(surface, cfg.game_edge_color,
+                    pygame.draw.line(surface, edge_color,
                                      (int(pa[0]), int(pa[1])),
                                      (int(pb[0]), int(pb[1])), 2)
 
@@ -237,7 +242,7 @@ class GameScene(BaseScene):
             q, r, _ = tile.get_qrs()
             pos  = self.px(q, r)
             size = 10 if tile.get_special() else 5
-            pygame.draw.circle(surface, cfg.game_edge_color, (int(pos[0]) + 1, int(pos[1])), size)
+            pygame.draw.circle(surface, edge_color, (int(pos[0]) + 1, int(pos[1])), size)
 
     # Logique de phase
     def process_phase(self, mouse_pos):
@@ -710,7 +715,6 @@ class GameScene(BaseScene):
 
             cfg["winner"] = winner
             cfg["winner_name"] = self.__player_names[winner.get_id()] if winner else "WINNER"
-            cfg["final_board_shot"] = screen.subsurface(grid_rect).copy()
             cfg["final_level"] = self.__gameManager.get_current_level()
             cfg["final_pawn_counts"] = [len(player.get_pawn_list()) for player in self.__gameManager.get_players()]
             cfg["player_list"] = self.__player_names
@@ -1035,9 +1039,7 @@ class GameScene(BaseScene):
             can_pass = self.__gameManager.get_can_pass()
 
             btn_surf = pygame.Surface((pass_btn_w, card_h), pygame.SRCALPHA)
-            pygame.draw.rect(btn_surf, (100, 180, 255) if can_pass else (20, 20, 35, 180), (0, 0, pass_btn_w, card_h),
-                             border_radius=8)
-            border_color = (250, 250, 250)
+            pygame.draw.rect(btn_surf, self._ui_config.game_btn_pass_turn_bg if can_pass else (20, 20, 35, 180), (0, 0, pass_btn_w, card_h), border_radius=8)
             pygame.draw.rect(btn_surf, self._ui_config.game_btn_pass_turn, (0, 0, pass_btn_w, card_h), 2, border_radius=8)
             screen.blit(btn_surf, btn.topleft)
 

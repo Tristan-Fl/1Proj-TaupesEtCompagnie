@@ -87,6 +87,8 @@ class UIConfig:
         self.game_brown = (101, 47, 10)
         self.game_grey = (180, 160, 120)
         self.game_btn_pass_turn = (101, 47, 10)
+        self.game_btn_pass_turn_bg = (235, 215, 175)
+        self.line_board_color = [(235, 215, 175), (101, 47, 10), (235, 215, 175), (235, 215, 175)]
 
         # Bouton color
         self.error = (255, 80, 80)
@@ -181,6 +183,7 @@ class UIConfig:
             self.game_creme = (50, 140, 90)
             self.game_brown = (80, 220, 140)
             self.game_grey = (35, 40, 50)
+            self.game_btn_pass_turn_bg = (50, 140, 90)
             self.PHASE_LABELS['PLACEMENT'] = ("PLACEMENT", (100, 200, 255))
             self.PHASE_LABELS['WAIT_DISK'] = ("WAIT DISK", (255, 200, 80))
             self.PHASE_LABELS['SELECT_PAWN'] = ("SELECT PAWN", (180, 120, 255))
@@ -194,6 +197,7 @@ class UIConfig:
             self.game_creme = (235, 215, 175)
             self.game_brown = (101, 47, 10)
             self.game_grey = (180, 160, 120)
+            self.game_btn_pass_turn_bg = (235, 215, 175)
             self.PHASE_LABELS['PLACEMENT'] = ("PLACEMENT", (101, 47, 10))
             self.PHASE_LABELS['WAIT_DISK'] = ("WAIT DISK", (101, 47, 10))
             self.PHASE_LABELS['SELECT_PAWN'] = ("SELECT PAWN", (101, 47, 10))
