@@ -346,7 +346,7 @@ class GameScene(BaseScene):
                 if tile:
                     if gm.move_pawn(tile):
                         if tile.get_special():
-                            self._director.audio.play_sfx("disk")
+                            self._director.audio.play_sfx("special")
                         elif tile.get_hole():
                             self._director.audio.play_sfx("hole")
                         else:
