@@ -14,25 +14,27 @@ class VictoryScene(BaseScene):
         bg_path = self._utils.get_path(bg_file) if bg_file else None
         self.__background = pygame.image.load(bg_path).convert() if os.path.isfile(bg_path) else None
 
+        if cfg.current_theme == "DEFAULT":
+            png_file = cfg.asset_files.get("win_classic")
+        else:
+            png_file = cfg.asset_files.get("win_spy")
+
+        png_path = self._utils.get_path(png_file) if png_file else None
+        self.__victory_png = pygame.image.load(png_path).convert_alpha() if os.path.isfile(png_path) else None
+
         game_cfg = director.game_config
         self.__winner_name = game_cfg.get("winner_name", "WINNER")
-        self.__final_board_shot = game_cfg.get("final_board_shot")
-        self.__final_level = game_cfg.get("final_level", 1)
-        self.__final_pawn_counts = game_cfg.get("final_pawn_counts", [])
-        self.__player_names = game_cfg.get(
-            "player_list",
-            [f"PLAYER {i + 1}" for i in range(len(self.__final_pawn_counts))]
-        )
 
         self.__title_font = cfg.font_title
         self.__winner_font = pygame.font.Font(None, 54)
         self.__section_font = cfg.font_popup
-        self.__stat_font = cfg.font_ui
         self.__button_font = cfg.font_btn
 
         self.__main_menu_rect = pygame.Rect(0, 0, cfg.btn_w, cfg.btn_h)
         self.__back_offset = 0
         self.__back_surf = self.__button_font.render("MAIN MENU", True, (255, 255, 255))
+
+        self._director.audio.play_sfx("win")
 
     def handle_event(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
@@ -60,48 +62,19 @@ class VictoryScene(BaseScene):
 
         title = self.__title_font.render("VICTORY", True, cfg.error)
         subtitle = self.__winner_font.render(f"{self.__winner_name} WINS!", True, (245, 245, 245))
-        label = self.__section_font.render("Final board", True, (230, 235, 245))
 
         screen.blit(title, (rect.x, rect.y))
         screen.blit(subtitle, (rect.x, rect.y + 95))
         pygame.draw.line(screen, cfg.error, (rect.x, rect.y + 170), (rect.x + 230, rect.y + 170), 4)
-        screen.blit(label, (rect.x, rect.y + 188))
 
-        x = rect.x
-        y = rect.y + 250
-
-        stats_title = self.__section_font.render("Stats", True, (245, 248, 255))
-        screen.blit(stats_title, (x, y))
-        y += 44
-
-        txt = self.__stat_font.render(f"Board reached : {self.__final_level}", True, (220, 230, 245))
-        screen.blit(txt, (x, y))
-        y += 34
-
-        txt = self.__stat_font.render("Pawns remaining :", True, (245, 248, 255))
-        screen.blit(txt, (x, y))
-        y += 34
-
-        for i, count in enumerate(self.__final_pawn_counts):
-            player_name = self.__player_names[i] if i < len(self.__player_names) else f"PLAYER {i + 1}"
-            color = self._ui_config.player_colors[i % len(self._ui_config.player_colors)]
-            txt = self.__stat_font.render(f"{player_name} : {count}", True, color)
-            screen.blit(txt, (x, y))
-            y += 30
-
-    def draw_board_panel(self, screen, rect):
+    def draw_image_panel(self, screen, rect):
         self.draw_panel_box(screen, rect)
 
-        if self.__final_board_shot is None:
-            txt = self.__section_font.render("No final board available", True, (230, 235, 245))
-            screen.blit(txt, txt.get_rect(center=rect.center))
-            return
-
-        img = self.__final_board_shot.convert_alpha()
+        img = self.__victory_png
         iw, ih = img.get_size()
         rw, rh = rect.width - 24, rect.height - 24
 
-        scale = min(rw / iw, rh / ih)
+        scale = min(rw/iw, rh/ih)
         new_size = (max(1, int(iw * scale)), max(1, int(ih * scale)))
         scaled = pygame.transform.smoothscale(img, new_size)
 
@@ -122,13 +95,9 @@ class VictoryScene(BaseScene):
         screen.blit(overlay, (0, 0))
 
         left_rect = pygame.Rect(int(w * 0.05), int(h * 0.08), int(w * 0.26), int(h * 0.80))
-        board_rect = pygame.Rect(int(w * 0.37), int(h * 0.08), int(w * 0.58), int(h * 0.78))
+        image_rect = pygame.Rect(int(w * 0.46), int(h * 0.14), int(w * 0.42), int(h * 0.60))
 
         self.draw_left_panel(screen, left_rect)
-        self.draw_board_panel(screen, board_rect)
+        self.draw_image_panel(screen, image_rect)
 
-        self.__main_menu_rect, _, self.__back_offset = self._utils.display_btn_back(
-            screen,
-            self.__back_offset,
-            self.__back_surf
-        )
+        self.__main_menu_rect, _, self.__back_offset = self._utils.display_btn_back(screen,self.__back_offset,self.__back_surf)

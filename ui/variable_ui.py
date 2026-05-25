@@ -162,6 +162,9 @@ class UIConfig:
             'B3': f'{base}/boards/B3.png',
             'B4': f'{base}/boards/B4.png',
             'custom': f'{base}/boards/custom.png',
+            'win_classic': f'{base}/win_classic.png',
+            'win_spy': f'{base}/win_spy.png',
+
         }
 
     @staticmethod
