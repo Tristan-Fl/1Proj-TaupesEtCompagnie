@@ -6,18 +6,7 @@ from ui.translation import Translation
 class UIConfig:
     def __init__(self):
 
-        self.trad = Translation()
-        # Layout
-        self.header_h = 52
-        self.footer_h = 80
-        self.left_w = 160
-        self.right_w = 150
-
-        # Icons
-        self.icon_size = 34
-
-        # Espace titre
-        self.spaceTilte = 0.22
+        # Font
         self.font_title = pygame.font.Font(None, 90)
 
         self.font_btn = pygame.font.Font(None, 42)
@@ -31,11 +20,98 @@ class UIConfig:
         self.H1 = pygame.font.Font(None, 42)
         self.H2 = pygame.font.Font(None, 38)
         self.H3 = pygame.font.Font(None, 30)
-        self.H3 = pygame.font.Font(None, 28)
+
+        # Layout
+        self.header_h = 52
+        self.footer_h = 80
+        self.left_w = 160
+        self.right_w = 150
+
+        # Icons
+        self.icon_size = 34
+
+        # Espace titre
+        self.spaceTilte = 0.22
+
+        # Settings
+        self.slider_knob_radius = 8
+
+        # Colors bases
+        self.white_color_100 = (255, 255, 255)
+        self.white_color_50 = (255, 255, 255, 50)
+        self.black_color_100 = (0, 0, 0)
+        self.black_color_50 = (0, 0, 0, 50)
+        self.black_color_0 = (0, 0, 0, 0)
+        self.brown_color_100 = (101, 47, 10)
+        self.creme_color_100 = (235, 215, 175)
+        self.grey_color_100 = (180, 160, 120)
+        self.grey_darker_color_100 = (30, 30, 30)
+        self.green_color_100 = (50, 140, 90)
+        self.green_light_color_100 = (80, 220, 140)
+        self.black_grey_color_100 = (35, 40, 50)
+        self.blue_night_color_100 = (20, 20, 38)
+
+        # Couleurs joueurs
+        self.player_colors = [(220, 70, 70), (70, 120, 220), (70, 200, 70), (220, 190, 60)]
+        self.dead_color = (128, 128, 128)
+        self.your_turn_color_on = (255, 210, 50)
+        self.your_turn_color_off = (0, 0, 0)
+        self.eliminated_color = (170, 170, 170)
+
+        # Couleurs game
+        self.game_bg = self.blue_night_color_100
+        self.game_panel_bg = (12, 12, 28, 200)
+        self.game_panel_border = (60, 60, 100, 180)
+        self.game_panel_label = (80, 80, 110)
+        self.game_progress_on = self.brown_color_100
+        self.game_progress_off = (35, 35, 58)
+        self.game_hover_color = (200, 200, 255)
+        self.game_btn_hover = self.white_color_100
+        self.game_btn_normal = (140, 140, 160)
+        self.game_phase_bg = self.blue_night_color_100
+        self.game_card_player = (45, 32, 65)
+        self.game_card_idle = (25, 25, 45)
+        self.game_waiting = (100, 100, 130)
+        self.game_popup_bg = self.blue_night_color_100
+        self.game_popup_border = (80, 80, 140)
+        self.game_confirm_yes = (180, 50, 50)
+        self.game_confirm_no = (50, 130, 50)
+        self.game_disk_active = (255, 210, 80)
+        self.game_edge_color = self.brown_color_100
+        self.game_edge_current = self.creme_color_100
+        self.game_edge_done = self.brown_color_100
+        self.game_edge_next = self.grey_color_100
+        self.game_btn_pass_turn = self.brown_color_100
+        self.game_btn_pass_turn_bg = self.creme_color_100
+        self.text_muted = (180, 180, 200)
+        self.line_board_color = [self.creme_color_100, self.brown_color_100, self.creme_color_100, self.creme_color_100]
+        self.win_color_100 = (245, 245, 245)
+        self.color_success = (80, 255, 120)
+
+        self.trad = Translation()
+
+        # Couleurs des cases hexagonales
+        self.COLORS = {
+            'normal': self.grey_darker_color_100,
+            'hole': self.grey_darker_color_100,
+            'special': (255, 255, 0),
+            'occupied': self.grey_darker_color_100,
+        }
+
+        # Labels et couleurs des phases de jeu
+        self.PHASE_LABELS = {
+            'PLACEMENT': (self.trad.get_ui_word('placement'), self.brown_color_100),
+            'WAIT_DISK': (self.trad.get_ui_word('pick_a_disk'), self.brown_color_100),
+            'SELECT_PAWN': (self.trad.get_ui_word('select_pawn'), self.brown_color_100),
+            'MOVE': (self.trad.get_ui_word('move_pawn'), self.brown_color_100),
+        }
+
+        # Bouton color
+        self.error = (255, 80, 80)
 
         # Boutons
-        self.btn_texts_color = (255, 255, 255)
         self.btn_w, self.btn_h = 320, 60
+        self.btn_texts_color = self.white_color_100
         self.spacing = 18
         self.margin_left = 60
         self.target_offset = 20
@@ -57,63 +133,10 @@ class UIConfig:
         self.game_zoom = 1.0
         self.victory_zoom = 1.45
 
-        # Couleurs joueurs
-        self.player_colors = [(220, 70, 70), (70, 120, 220), (70, 200, 70), (220, 190, 60)]
-        self.dead_color = (128, 128, 128)
-        self.your_turn_color_on = (255, 210, 50)
-        self.your_turn_color_off = (0, 0, 0)
-        self.eliminated_color = (170, 170, 170)
-
-        # Couleurs game
-        self.game_bg = (20, 20, 35)
-        self.game_panel_bg = (12, 12, 28, 200)
-        self.game_panel_border = (60, 60, 100, 180)
-        self.game_panel_label = (80, 80, 110)
-        self.game_progress_on = (101, 47, 10)
-        self.game_progress_off = (35, 35, 58)
-        self.game_btn_hover = (255, 255, 255)
-        self.game_btn_normal = (140, 140, 160)
-        self.game_phase_bg = (20, 20, 38)
-        self.game_card_player = (45, 32, 65)
-        self.game_card_idle = (25, 25, 45)
-        self.game_waiting = (100, 100, 130)
-        self.game_popup_bg = (20, 20, 38)
-        self.game_popup_border = (80, 80, 140)
-        self.game_confirm_yes = (180, 50, 50)
-        self.game_confirm_no = (50, 130, 50)
-        self.game_disk_active = (255, 210, 80)
-        self.game_edge_color = (101, 47, 10)
-        self.game_creme = (235, 215, 175)
-        self.game_brown = (101, 47, 10)
-        self.game_grey = (180, 160, 120)
-        self.game_btn_pass_turn = (101, 47, 10)
-        self.game_btn_pass_turn_bg = (235, 215, 175)
-        self.line_board_color = [(235, 215, 175), (101, 47, 10), (235, 215, 175), (235, 215, 175)]
-
-        # Bouton color
-        self.error = (255, 80, 80)
-
-        # Settings
-        self.slider_knob_radius = 8
-
         self.current_theme = "DEFAULT"
         self.asset_files = self.get_asset_files(self.current_theme)
 
-        # Couleurs des cases hexagonales
-        self.COLORS = {
-            'normal': (30, 30, 30),
-            'hole': (30, 30, 30),
-            'special': (255, 255, 0),
-            'occupied': (30, 30, 30),
-        }
-
-        # Labels et couleurs des phases de jeu
-        self.PHASE_LABELS = {
-            'PLACEMENT': (self.trad.get_ui_word('placement'), (101, 47, 10)),
-            'WAIT_DISK': (self.trad.get_ui_word('pick_a_disk'), (101, 47, 10)),
-            'SELECT_PAWN': (self.trad.get_ui_word('select_pawn'), (101, 47, 10)),
-            'MOVE': (self.trad.get_ui_word('move_pawn'), (101, 47, 10)),
-        }
+        self.trad = Translation()
 
         self.asset_files = self.get_asset_files("DEFAULT")
 
@@ -180,28 +203,28 @@ class UIConfig:
         self.asset_files = self.get_asset_files(theme)
         if theme == "AGENTS":
             self.game_bg = (10, 15, 25)
-            self.game_progress_on = (80, 220, 140)
-            self.game_edge_color = (80, 220, 140)
-            self.game_btn_pass_turn = (80, 220, 140)
-            self.game_creme = (50, 140, 90)
-            self.game_brown = (80, 220, 140)
-            self.game_grey = (35, 40, 50)
-            self.game_btn_pass_turn_bg = (50, 140, 90)
+            self.game_progress_on = self.green_light_color_100
+            self.game_edge_color = self.green_light_color_100
+            self.game_btn_pass_turn = self.green_light_color_100
+            self.game_edge_current = self.green_color_100
+            self.game_edge_done = self.green_light_color_100
+            self.game_edge_next = self.black_grey_color_100
+            self.game_btn_pass_turn_bg = self.green_color_100
             self.PHASE_LABELS['PLACEMENT'] = ("PLACEMENT", (100, 200, 255))
             self.PHASE_LABELS['WAIT_DISK'] = ("WAIT DISK", (255, 200, 80))
             self.PHASE_LABELS['SELECT_PAWN'] = ("SELECT PAWN", (180, 120, 255))
             self.PHASE_LABELS['MOVE'] = ("MOVE", (100, 255, 150))
         # DEFAULT
         else:
-            self.game_bg = (20, 20, 35)
-            self.game_progress_on = (101, 47, 10)
-            self.game_edge_color = (101, 47, 10)
-            self.game_btn_pass_turn = (101, 47, 10)
-            self.game_creme = (235, 215, 175)
-            self.game_brown = (101, 47, 10)
-            self.game_grey = (180, 160, 120)
-            self.game_btn_pass_turn_bg = (235, 215, 175)
-            self.PHASE_LABELS['PLACEMENT'] = ("PLACEMENT", (101, 47, 10))
-            self.PHASE_LABELS['WAIT_DISK'] = ("WAIT DISK", (101, 47, 10))
-            self.PHASE_LABELS['SELECT_PAWN'] = ("SELECT PAWN", (101, 47, 10))
-            self.PHASE_LABELS['MOVE'] = ("MOVE", (101, 47, 10))
+            self.game_bg = self.blue_night_color_100
+            self.game_progress_on = self.brown_color_100
+            self.game_edge_color = self.brown_color_100
+            self.game_btn_pass_turn = self.brown_color_100
+            self.game_edge_current = self.creme_color_100
+            self.game_edge_done = self.brown_color_100
+            self.game_edge_next = self.grey_color_100
+            self.game_btn_pass_turn_bg = self.creme_color_100
+            self.PHASE_LABELS['PLACEMENT'] = ("PLACEMENT", self.brown_color_100)
+            self.PHASE_LABELS['WAIT_DISK'] = ("WAIT DISK", self.brown_color_100)
+            self.PHASE_LABELS['SELECT_PAWN'] = ("SELECT PAWN", self.brown_color_100)
+            self.PHASE_LABELS['MOVE'] = ("MOVE", self.brown_color_100)

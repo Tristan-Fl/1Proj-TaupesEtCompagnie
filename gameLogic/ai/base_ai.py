@@ -44,15 +44,15 @@ class BaseAI:
 
 #a function that return the tile closes to hole
     def get_tiles_close_to_hole(self):
-        close_tiles = set()
+        close_tiles = []
         for row in self.__board:
             for tile in row:
                 if tile.get_hole() and not tile.is_occupied():
                     for neighbor in self.get_neighbors(tile):
-                        close_tiles.add(neighbor)
+                        close_tiles.append(neighbor)
         return close_tiles
 
-#a function that is use in get_tiles_close_to_hole to get the tiles close to a hole, this will browse all the closes position
+    #a function that is use in get_tiles_close_to_hole to get the tiles close to a hole, this will browse all the closes position
     # of the parameter tile
     def get_neighbors(self, tile):
         q, r, s = tile.get_qrs()
@@ -66,22 +66,17 @@ class BaseAI:
         neighbors = []
         for dq, dr, ds in directions:
             neighbor = self.__gameManager.find_tile_by_coords(q + dq, r + dr, s + ds)
-            if neighbor:
+            if neighbor :
                 neighbors.append(neighbor)
         return neighbors
 
 #this will return the list of the tiles appearing the most
     @staticmethod
-    def get_duplicate_tiles(tiles):
-        seen = set()
-        duplicates = set()
-        for tile in tiles:
-            if tile in seen:
-                duplicates.add(tile)
-            else:
-                seen.add(tile)
+    def get_best_tiles_close_to_hole(list_neighbor):
+        counts = Counter(list_neighbor)
 
-        return list(duplicates)
+        return [tile for tile, count in counts.items()
+                if count >= 2]
 
 #this is the function that evaluate every move
     def evaluate_move(self, pawn, tile):

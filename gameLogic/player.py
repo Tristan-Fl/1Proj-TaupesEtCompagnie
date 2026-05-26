@@ -31,13 +31,6 @@ class Player:
     def get_disk_list(self):
         return self.__disk_list
 
-    def get_disk(self, index):
-        return self.__disk_list[index]
-
-    def remove_disk(self, disk):
-        if disk in self.__disk_list:
-            self.__disk_list.remove(disk)
-
     def clear_disks(self):
         self.__disk_list.clear()
 

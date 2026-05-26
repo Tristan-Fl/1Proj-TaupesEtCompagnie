@@ -49,11 +49,11 @@ class Director:
         pygame.display.set_caption("Taupes et Compagnies")
 
         # ---- instances partagées (une seule fois pour tout le programme)
+        self.trad = Translation()
         self.ui_config = UIConfig()
         self.utils = Utils(self)
         self.audio = AudioManager(self)
 
-        self.trad = Translation()
 
         self.__clock = pygame.time.Clock()
         self.__scene = None

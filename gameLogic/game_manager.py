@@ -9,7 +9,7 @@ import time
 class GameManager:
     def __init__(self, game_mode, n_players, n_boards, version, level):
         self.__hexGrid = HexGrid(game_mode,n_boards)
-        self.__board = None
+        self.__board = self.__hexGrid.initialisationComplete()
         self.__n_players = n_players
         self.__players = []
         self.__current_player_index = 0
@@ -22,7 +22,6 @@ class GameManager:
         self.__ai_best_pawn = None
 
         self.__disk_manager = DiskManager(game_mode)
-        self.__disk_see = 1
         self.__rules = None
 
         self.__phase = "PLACEMENT"
@@ -39,11 +38,8 @@ class GameManager:
         self.__current_disk = None
         self.__return_disk = False
 
-        self.init_board()
         self.init_players()
 
-    def init_board(self):
-        self.__board = self.__hexGrid.initialisationComplete()
 
     def init_players(self):
         for i in range(self.__n_players):
@@ -230,12 +226,6 @@ class GameManager:
                             self.end_turn()
 #---------------------------------------------------util function-------------------------------------------------------#
 
-    @staticmethod
-    def rotate_coords(q, r, steps):
-        for _ in range(steps%6):
-            q, r =-r, q+r
-        return q, r
-
     def check_and_reset(self, player):
         hidden_disks = [d for d in player.get_disk_list() if d.is_hidden()]
         if not hidden_disks:
@@ -256,8 +246,6 @@ class GameManager:
 
             for pawn in pawns_to_remove:
                 tile = pawn.get_tile()
-                if tile:
-                    tile.remove_pawn()
                 player.remove_pawn(pawn)
             player.check_elimination()
         return True
@@ -348,9 +336,6 @@ class GameManager:
 
 #---------------------------------------------------getter/setter------------------------------------------------------#
 
-    def get_board(self):
-        return self.__board
-
     def get_n_boards(self):
         return self.__n_boards
 
@@ -380,9 +365,6 @@ class GameManager:
 
     def set_current_player_index(self, index):
         self.__current_player_index = index
-
-    def is_game_over(self):
-        return self.__game_over
 
     def get_winner(self):
         return self.__winner

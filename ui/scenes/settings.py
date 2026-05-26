@@ -6,15 +6,16 @@ class SettingsScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
 
-        self.__btn_labels = [self._director.trad.get_ui_word('fullscreen'), self._director.trad.get_ui_word('langage')]
+        cfg_ui_config = self._director.ui_config
+
+        self.__btn_labels = [self._director.trad.get_ui_word('fullscreen')]
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * len(self.__btn_labels)
 
         self.__music_volume = self._director.audio.get_music_volume()
         self.__sfx_volume = self._director.audio.get_sfx_volume()
-
-        self.__music_slider_rect = pygame.Rect(0, 0, 0, 0)
-        self.__sfx_slider_rect = pygame.Rect(0, 0, 0, 0)
+        self.__music_slider_rect = pygame.Rect(cfg_ui_config.black_color_0)
+        self.__sfx_slider_rect = pygame.Rect(cfg_ui_config.black_color_0)
 
         self.__drag_music = False
         self.__drag_sfx = False
@@ -24,7 +25,8 @@ class SettingsScene(BaseScene):
         self.__music_hovered = False
         self.__sfx_hovered = False
 
-    def set_slider_value(self, slider_rect, mouse_x):
+    @staticmethod
+    def set_slider_value(slider_rect, mouse_x):
         value = (mouse_x - slider_rect.x) / slider_rect.width
         return max(0.0, min(1.0, value))
 
@@ -42,7 +44,7 @@ class SettingsScene(BaseScene):
                     self._director.audio.play_sfx("click")
                     if i == 0:
                         self._utils.toggle_fullscreen()
-                    if i == 1:
+                    if i == 1 and not self._director.get_start():
                         self._director.next_language()
 
             if self.__music_slider_rect.collidepoint(event.pos):
@@ -78,7 +80,12 @@ class SettingsScene(BaseScene):
             self.go_back()
 
     def draw(self, screen):
-        self.__btn_labels[1] = self._director.trad.get_next_language_name()
+        if not self._director.get_start():
+            self.__btn_labels = [self._director.trad.get_ui_word('fullscreen'), self._director.trad.get_next_language_name()]
+            self.__btn_offsets = [0.0] * len(self.__btn_labels)
+        else :
+            self.__btn_labels = [self._director.trad.get_ui_word('fullscreen')]
+            self.__btn_offsets = [0.0] * len(self.__btn_labels)
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, self._director.trad.get_ui_word('settings'))
 
@@ -97,19 +104,27 @@ class SettingsScene(BaseScene):
         track_offset = label_h + 8
         block_h = track_offset + slider_h // 2 + knob_r
 
-        last_btn = self.__btn_rects[1]
-        music_y = last_btn.bottom + 40
-        sfx_y = music_y + self._ui_config.btn_h + self._ui_config.spacing
+        if not self._director.get_start():
+            last_btn = self.__btn_rects[1]
+            music_y = last_btn.bottom + 40
+            sfx_y = music_y + self._ui_config.btn_h + self._ui_config.spacing
 
-        mx = base_x + self.__music_offset
-        sx = base_x + self.__sfx_offset
+            mx = base_x + self.__music_offset
+            sx = base_x + self.__sfx_offset
 
-        self.__music_slider_rect = pygame.Rect(mx + 20, music_y + track_offset, slider_w, slider_h)
-        self.__sfx_slider_rect = pygame.Rect(sx + 20, sfx_y + track_offset, slider_w, slider_h)
+            self.__music_slider_rect = pygame.Rect(mx + 20, music_y + track_offset, slider_w, slider_h)
+            self.__sfx_slider_rect = pygame.Rect(sx + 20, sfx_y + track_offset, slider_w, slider_h)
+        else :
+            start_y = int(h * cfg.spaceTilte)
+            step = cfg.btn_h + cfg.spacing
 
-        track_color = (90, 90, 120)
-        fill_color = (255, 255, 255)
-        knob_color = (255, 255, 255)
+            music_y = start_y + step
+            sfx_y = music_y + step
+
+            mx = base_x + self.__music_offset
+            sx = base_x + self.__sfx_offset
+            self.__music_slider_rect = pygame.Rect(mx + 20, music_y + track_offset, slider_w, slider_h)
+            self.__sfx_slider_rect = pygame.Rect(sx + 20, sfx_y + track_offset, slider_w, slider_h)
 
         mouse_pos = pygame.mouse.get_pos()
         anim = cfg.anim_speed
@@ -141,7 +156,7 @@ class SettingsScene(BaseScene):
         mx = base_x + self.__music_offset
         sx = base_x + self.__sfx_offset
 
-        slider_colors = (track_color, fill_color, knob_color)
+        slider_colors = (cfg.game_waiting, cfg.white_color_100, cfg.white_color_100)
 
         self.__music_slider_rect = pygame.Rect(mx + 20, music_y + track_offset, slider_w, slider_h)
         self.__draw_slider(screen, cfg, self._director.trad.get_ui_word('music'), self.__music_volume,
@@ -154,7 +169,7 @@ class SettingsScene(BaseScene):
         self.draw_back_btn(screen)
 
     def __draw_slider(self, screen, cfg, label, volume, slider_rect, hovered, offset_x, colors):
-        track_color, fill_color, knob_color = colors
+        cfg.game_waiting, cfg.white_color_100, cfg.white_color_100 = colors
         knob_r = cfg.slider_knob_radius
         slider_h = slider_rect.height
         slider_w = slider_rect.width
@@ -170,10 +185,10 @@ class SettingsScene(BaseScene):
         screen.blit(text, (x, label_y))
 
         if hovered:
-            pygame.draw.rect(screen, (255, 255, 255),
+            pygame.draw.rect(screen, self._director.ui_config.white_color_100,
                              pygame.Rect(offset_x + 10, y - 50, slider_w + 20, slider_h + 70), 2, border_radius=10)
 
-        pygame.draw.rect(screen, track_color, slider_rect, border_radius=8)
+        pygame.draw.rect(screen, cfg.game_waiting, slider_rect, border_radius=8)
         fill_w = int(slider_w * volume)
-        pygame.draw.rect(screen, fill_color, (x, y, fill_w, slider_h), border_radius=8)
-        pygame.draw.circle(screen, knob_color, (x + fill_w, slider_rect.centery), knob_r)
+        pygame.draw.rect(screen, cfg.white_color_100, (x, y, fill_w, slider_h), border_radius=8)
+        pygame.draw.circle(screen, cfg.white_color_100, (x + fill_w, slider_rect.centery), knob_r)

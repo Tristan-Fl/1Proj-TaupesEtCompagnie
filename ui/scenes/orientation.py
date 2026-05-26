@@ -8,6 +8,8 @@ class OrientationScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
 
+        cfg_ui_config = self._director.ui_config
+
         self.__network = NetworkScene(director)
 
         self.__font_val = pygame.font.Font(None, 36)
@@ -22,8 +24,8 @@ class OrientationScene(BaseScene):
 
         self.__btn_left_rects = []
         self.__btn_right_rects = []
-        self.__play_rect = pygame.Rect(0, 0, 0, 0)
-        self.__random_rect = pygame.Rect(0, 0, 0, 0)
+        self.__play_rect = pygame.Rect(cfg_ui_config.black_color_0)
+        self.__random_rect = pygame.Rect(cfg_ui_config.black_color_0)
 
         self.__board_images = self.load_board_images()
 
@@ -128,10 +130,10 @@ class OrientationScene(BaseScene):
 
             self.draw_board_preview(screen, cx, cy - 20, hex_size, self.__rotations[i], i)
 
-            lbl = self.__font_label.render(f"{self._director.trad.get_ui_word('board')} {i + 1}", True, (255, 255, 255))
+            lbl = self.__font_label.render(f"{self._director.trad.get_ui_word('board')} {i + 1}", True, cfg.white_color_100)
             screen.blit(lbl, lbl.get_rect(centerx=cx, top=cy + hex_size - 10))
 
-            val = self.__font_val.render(f"{self.__rotations[i] * 60}°", True, (255, 255, 255))
+            val = self.__font_val.render(f"{self.__rotations[i] * 60}°", True, cfg.white_color_100)
             screen.blit(val, val.get_rect(centerx=cx, top=cy + hex_size + 14))
 
             left_rect  = pygame.Rect(cx - hex_size - arrow_w, cy - 40, arrow_w, 40)
@@ -140,11 +142,11 @@ class OrientationScene(BaseScene):
             self.__btn_right_rects.append(right_rect)
 
             if left_rect.collidepoint(mouse):
-                pygame.draw.rect(screen, (255, 255, 255), left_rect, 2, border_radius=6)
-            arrow = self._ui_config.font_btn.render("<", True, (255, 255, 255))
+                pygame.draw.rect(screen, cfg.white_color_100, left_rect, 2, border_radius=6)
+            arrow = self._ui_config.font_btn.render("<", True, cfg.white_color_100)
             screen.blit(arrow, arrow.get_rect(center=left_rect.center))
 
             if right_rect.collidepoint(mouse):
-                pygame.draw.rect(screen, (255, 255, 255), right_rect, 2, border_radius=6)
-            arrow = self._ui_config.font_btn.render(">", True, (255, 255, 255))
+                pygame.draw.rect(screen, cfg.white_color_100, right_rect, 2, border_radius=6)
+            arrow = self._ui_config.font_btn.render(">", True, cfg.white_color_100)
             screen.blit(arrow, arrow.get_rect(center=right_rect.center))

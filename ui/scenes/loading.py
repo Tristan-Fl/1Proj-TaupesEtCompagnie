@@ -7,8 +7,6 @@ from ui.scenes.base_scene import BaseScene
 class LoadingScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
-        self.__font = pygame.font.Font(None, 42)
-
         self.__timer = 0
         self.__phase = "zoom"
         self.__black_alpha = 0
@@ -49,5 +47,5 @@ class LoadingScene(BaseScene):
 
 
         if self.__phase == "wait":
-            text_surf = self.__font.render(f"{self._director.trad.get_ui_word('loading')} {'.' * self.__dot_count}", True, (180, 180, 200))
+            text_surf = self.__font.render(f"{self._director.trad.get_ui_word('loading')} {'.' * self.__dot_count}", True, self._ui_config.text_muted)
             screen.blit(text_surf, text_surf.get_rect(bottomright=(w - 50, h - 25)))

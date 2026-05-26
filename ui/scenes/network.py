@@ -10,6 +10,7 @@ from ui.scenes.base_scene import BaseScene
 class NetworkScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
+        cfg = self._ui_config
 
         self.__mode = "menu"
         self.__input_code = ""
@@ -26,24 +27,24 @@ class NetworkScene(BaseScene):
                              self._director.trad.get_ui_word('join'), self._director.trad.get_ui_word('host')]
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * 4
-        self.__btn_colors = [(255, 255, 255)] * 4
+        self.__btn_colors = [cfg.white_color_100] * 4
 
-        self.__play_rect = pygame.Rect(0, 0, 0, 0)
-        self.__name_rect = pygame.Rect(0, 0, 0, 0)
-        self.__btn_host_rect = pygame.Rect(0, 0, 0, 0)
-        self.__btn_code_rect = pygame.Rect(0, 0, 0, 0)
-        self.__btn_join_rect = pygame.Rect(0, 0, 0, 0)
-        self.__player_btn_rect = pygame.Rect(0, 0, 0, 0)
+        self.__play_rect = pygame.Rect(cfg.black_color_0)
+        self.__name_rect = pygame.Rect(cfg.black_color_0)
+        self.__btn_host_rect = pygame.Rect(cfg.black_color_0)
+        self.__btn_code_rect = pygame.Rect(cfg.black_color_0)
+        self.__btn_join_rect = pygame.Rect(cfg.black_color_0)
+        self.__player_btn_rect = pygame.Rect(cfg.black_color_0)
 
         self.__btn_error_timer = {}
 
         self.__lobby_tab = "players"
         self.__lobby_btn_offsets = [0.0]
-        self.__lobby_btn_colors = [(255, 255, 255)]
-        self.__tab_rect = pygame.Rect(0, 0, 0, 0)
+        self.__lobby_btn_colors = [cfg.white_color_100]
+        self.__tab_rect = pygame.Rect(cfg.black_color_0)
         self.__tab_btn_labels = ["SETTINGS" if self.__lobby_tab == "players" else "PLAYERS"]
         self.__tab_btn_offsets = [0.0]
-        self.__tab_btn_colors = [(255, 255, 255)]
+        self.__tab_btn_colors = [cfg.white_color_100]
 
         self.__pawn_images = {}
         pawn_keys = {0: 'Red', 1: 'Blue', 2: 'Green', 3: 'Yellow'}
@@ -64,7 +65,7 @@ class NetworkScene(BaseScene):
                     self._director.audio.play_sfx("click")
                     name = self.__input_name.strip()
                     if not name:
-                        self.__btn_labels[0] = "NAME : REQUIRED !"
+                        self.__btn_labels[0] = self._director.trad.get_ui_word('name_required')
                         self.__btn_colors[0] = self._ui_config.error
                         self.__btn_error_timer[0] = pygame.time.get_ticks()
                         self.__input_active = "name"
@@ -81,7 +82,7 @@ class NetworkScene(BaseScene):
                         self.__input_active = "code"
                         self.__error_msg = None
                     else:
-                        self.__btn_labels[0] = "NAME : REQUIRED !"
+                        self.__btn_labels[0] = self._director.trad.get_ui_word('name_required')
                         self.__btn_colors[0] = self._ui_config.error
                         self.__btn_error_timer[0] = pygame.time.get_ticks()
                         self.__input_active = "name"
@@ -94,7 +95,7 @@ class NetworkScene(BaseScene):
                         self.__client.start_game({
                             "mode": cfg.get("mode", "classic"),
                             "boards": cfg.get("boards", 4),
-                            "rotations": cfg.get("rotations", [0, 0, 0, 0])
+                            "rotations": cfg.get("rotations", [cfg.black_color_0])
                         })
                     else:
                         self.__error_msg = "not enough players"
@@ -114,18 +115,18 @@ class NetworkScene(BaseScene):
                     self.__client.start_game({
                         "mode": cfg.get("mode", "classic"),
                         "boards": cfg.get("boards", 4),
-                        "rotations": cfg.get("rotations", [0, 0, 0, 0])
+                        "rotations": cfg.get("rotations", [cfg.black_color_0])
                     })
 
             if self.__btn_join_rect.collidepoint(event.pos):
                 self._director.audio.play_sfx("click")
                 if not self.__input_name.strip():
-                    self.__btn_labels[0] = "NAME : REQUIRED !"
+                    self.__btn_labels[0] = self._director.trad.get_ui_word('name_required')
                     self.__btn_colors[0] = self._ui_config.error
                     self.__btn_error_timer[0] = pygame.time.get_ticks()
                     self.__input_active = "name"
                 elif not self.__input_code.strip():
-                    self.__btn_labels[1] = "CODE : REQUIRED !"
+                    self.__btn_labels[1] = self._director.trad.get_ui_word('code_wrong')
                     self.__btn_colors[1] = self._ui_config.error
                     self.__btn_error_timer[1] = pygame.time.get_ticks()
                     self.__input_active = "code"
@@ -160,8 +161,8 @@ class NetworkScene(BaseScene):
                     self.__input_active = None
                 elif len(self.__input_name) < 9 and event.unicode.isprintable():
                     self.__input_name += event.unicode
-                self.__btn_labels[0] = f"NAME : {self.__input_name}"
-                self.__btn_colors[0] = (255, 255, 255)
+                self.__btn_labels[0] = f"{self._director.trad.get_ui_word('name')} : {self.__input_name}"
+                self.__btn_colors[0] = self._director.ui_config.white_color_100
                 self.__btn_error_timer.pop(0, None)
 
             elif self.__input_active == "code":
@@ -172,17 +173,17 @@ class NetworkScene(BaseScene):
                     self.start_join()
                 elif event.unicode.isdigit() and len(self.__input_code) < 10:
                     self.__input_code += event.unicode
-                self.__btn_labels[1] = f"CODE : {self.__input_code}"
+                self.__btn_labels[1] = f"{self._director.trad.get_ui_word('code')} : {self.__input_code}"
 
     def update(self):
         now = pygame.time.get_ticks()
         for idx, t in list(self.__btn_error_timer.items()):
             if now - t > 2500:
                 if idx == 0:
-                    self.__btn_labels[0] = f"{'name'} : {self.__input_name}"
+                    self.__btn_labels[0] = f"{self._director.trad.get_ui_word('name')} : {self.__input_name}"
                 elif idx == 1:
-                    self.__btn_labels[1] = f"{'code'} : {self.__input_code}"
-                self.__btn_colors[idx] = (255, 255, 255)
+                    self.__btn_labels[1] = f"{self._director.trad.get_ui_word('code')} : {self.__input_code}"
+                self.__btn_colors[idx] = self._director.ui_config.white_color_100
                 del self.__btn_error_timer[idx]
 
         if self._director.get_host() and self.__mode == "menu" and self.__client is None:
@@ -201,7 +202,7 @@ class NetworkScene(BaseScene):
                 "players": len(payload["players"]),
                 "mode": payload.get("mode", "classic"),
                 "boards": payload.get("boards", 4),
-                "rotations": payload.get("rotations", [0, 0, 0, 0]),
+                "rotations": payload.get("rotations", [cfg.black_color_0]),
                 "player_list": payload["players"],
                 "client": self.__client,
                 "network": True
@@ -262,7 +263,7 @@ class NetworkScene(BaseScene):
 
             if not client.is_connected():
                 self.__input_code = ""
-                self.__btn_labels[1] = "CODE : WRONG CODE !"
+                self.__btn_labels[1] = self._director.trad.get_ui_word('code_wrong')
                 self.__btn_colors[1] = self._ui_config.error
                 self.__btn_error_timer[1] = pygame.time.get_ticks()
                 self.__input_active = "code"
@@ -271,7 +272,7 @@ class NetworkScene(BaseScene):
             self.__client = client
             self.__mode = "lobby"
         except Exception as e:
-            self.__btn_labels[1] = "CODE : WRONG CODE !"
+            self.__btn_labels[1] = self._director.trad.get_ui_word('code_wrong')
             self.__btn_colors[1] = self._ui_config.error
             self.__btn_error_timer[1] = pygame.time.get_ticks()
             self.__input_active = "code"
@@ -300,13 +301,13 @@ class NetworkScene(BaseScene):
 
             if is_full and self._director.get_host():
                 main_label = self._director.trad.get_ui_word('play')
-                main_color = (80, 255, 120)
+                main_color = self._ui_config.color_success
             elif self.__lobby_tab != "players":
                 main_label = self._director.trad.get_ui_word('settings')
-                main_color = (255, 255, 255)
+                main_color = self._director.ui_config.white_color_100
             else:
                 main_label = f"{self._director.trad.get_ui_word('players')}  {len(players)} / {max_p}"
-                main_color = (255, 255, 255)
+                main_color = self._director.ui_config.white_color_100
 
             if self.__lobby_tab == "players":
                 sub_labels = [f"  {name}" for name in players]
@@ -316,7 +317,7 @@ class NetworkScene(BaseScene):
                     f"{self._director.trad.get_ui_word('game_mode')} : {cfg.get('mode', 'classic').upper()}",
                     f"{self._director.trad.get_ui_word('boards')} : {cfg.get('boards', 4)}"
                 ]
-                sub_colors = [(255, 255, 255)] * len(sub_labels)
+                sub_colors = [self._director.ui_config.white_color_100] * len(sub_labels)
 
             all_labels = [main_label] + sub_labels
             all_colors = [main_color] + sub_colors
@@ -348,7 +349,7 @@ class NetworkScene(BaseScene):
                 self.__tab_rect = tab_rects[0]
 
         if self.__error_msg:
-            err = self._ui_config.font_ui.render(self.__error_msg, True, (255, 80, 80))
+            err = self._ui_config.font_ui.render(self.__error_msg, True, self._ui_config.error)
             screen.blit(err, err.get_rect(centerx=screen.get_width() // 2, top=420))
 
         self.draw_back_btn(screen, self._director.trad.get_ui_word('leaved') if self.__mode == "lobby" else self._director.trad.get_ui_word('back'))

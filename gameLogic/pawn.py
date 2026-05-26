@@ -19,9 +19,3 @@ class Pawn:
 
         if new_position:
             new_position.set_pawn(self)
-
-#remove pawn
-    def remove_pawn_from_board(self):
-        if self.__tile is not None:
-            self.__tile.remove_pawn()
-            self.__tile = None

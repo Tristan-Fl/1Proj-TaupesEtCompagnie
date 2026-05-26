@@ -3,6 +3,8 @@ import pygame
 
 
 class HexRenderer:
+    def __init__(self, director):
+        self.__director = director
 
     @staticmethod
     def rotate_coords(q, r, steps):
@@ -50,8 +52,7 @@ class HexRenderer:
         offset_y = cy - bbox_cy
         return hex_size, offset_x, offset_y
 
-    @staticmethod
-    def draw_hexagon(surface, color, center, hex_size,opacity=120, border_color=None, border_width=2):
+    def draw_hexagon(self, surface, color, center, hex_size,opacity=120, border_color=None, border_width=2):
         temp = pygame.Surface((hex_size * 2, hex_size * 2), pygame.SRCALPHA)
         points = [
             (hex_size + hex_size * math.cos(math.radians(60 * i - 30)),
@@ -59,7 +60,7 @@ class HexRenderer:
             for i in range(6)
         ]
         pygame.draw.polygon(temp, (*color, opacity), points)
-        bc = (*border_color, 255) if border_color else (255, 255, 255, 50)
+        bc = (*border_color, 255) if border_color else self.__director.ui_config.white_color_100
         if border_width > 0:
             pygame.draw.polygon(temp, bc, points, border_width)
         surface.blit(temp, (center[0] - hex_size, center[1] - hex_size))

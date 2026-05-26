@@ -32,7 +32,7 @@ class VictoryScene(BaseScene):
 
         self.__main_menu_rect = pygame.Rect(0, 0, cfg.btn_w, cfg.btn_h)
         self.__back_offset = 0
-        self.__back_surf = self.__button_font.render("MAIN MENU", True, (255, 255, 255))
+        self.__back_surf = self.__button_font.render("MAIN MENU", True, cfg.white_color_100)
 
         self._director.audio.play_sfx("win")
 
@@ -61,7 +61,7 @@ class VictoryScene(BaseScene):
         cfg = self._ui_config
 
         title = self.__title_font.render("VICTORY", True, cfg.error)
-        subtitle = self.__winner_font.render(f"{self.__winner_name} WINS!", True, (245, 245, 245))
+        subtitle = self.__winner_font.render(f"{self.__winner_name} WINS!", True, cfg.win_color_100)
 
         screen.blit(title, (rect.x, rect.y))
         screen.blit(subtitle, (rect.x, rect.y + 95))

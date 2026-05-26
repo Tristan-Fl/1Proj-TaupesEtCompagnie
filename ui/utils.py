@@ -21,7 +21,7 @@ class Utils:
         cfg = self.__director.ui_config
         w, h = screen.get_size()
         if color is None:
-            color = (255, 255, 255)
+            color = cfg.white_color_100
         title_surf = cfg.font_title.render(text, True, color)
         screen.blit(title_surf, (cfg.margin_left, int(h * 0.08)))
 
@@ -82,7 +82,7 @@ class Utils:
             else:
                 display_label = label
 
-            text_color = colors[i] if (colors and i < len(colors)) else (255, 255, 255)
+            text_color = colors[i] if (colors and i < len(colors)) else cfg.white_color_100
 
             text_surf = font_btn.render(display_label, True, text_color)
             btn_w = max(cfg.btn_w, text_surf.get_width() + 40)
@@ -116,7 +116,7 @@ class Utils:
             screen.blit(text_surf, text_surf.get_rect(midleft=(x + 20 + img_offset, rect.centery)))
 
             if hovered:
-                hover_color = colors[i] if (colors and i < len(colors)) else (255, 255, 255)
+                hover_color = colors[i] if (colors and i < len(colors)) else cfg.white_color_100
                 pygame.draw.rect(screen, hover_color, rect, 2, border_radius=10)
 
         self.__hovered_menu_buttons = current_hovered
@@ -148,7 +148,7 @@ class Utils:
                     exit_surf.get_rect(midleft=(exit_x + 20, exit_y + cfg.btn_h // 2)))
 
         if hovered:
-            pygame.draw.rect(screen, (255, 255, 255),
+            pygame.draw.rect(screen, cfg.white_color_100,
                              pygame.Rect(exit_x, exit_y, cfg.btn_w, cfg.btn_h),
                              2, border_radius=10)
 
