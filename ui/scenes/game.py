@@ -1,6 +1,8 @@
 import math
 import os
 import pygame
+
+from ui.game_drawers.board_renderer import BoardRenderer
 from ui.scenes.base_scene import BaseScene
 from ui.hex_render import HexRenderer
 from gameLogic.game_manager import GameManager
@@ -38,7 +40,7 @@ class GameScene(BaseScene):
         self.__n_players = cfg.get("players")
         self.__game_mode = cfg.get("mode")
         self.__n_boards = cfg.get("boards") or 4
-        self.__rotations = cfg.get("rotations", [cfg.black_color_0])
+        self.__rotations = cfg.get("rotations", [self._director.ui_config.black_color_0])
         self.__version = cfg.get("version")
         self.__level_ai = cfg.get("ai")
         self.__ai_timer = 0
@@ -70,14 +72,13 @@ class GameScene(BaseScene):
         # Assets graphiques
         self.__IMAGES_ORIG = {}
         self.__IMAGES = {}
-        self.load_assets(35)
 
         # État UI
         self.__disk_rects = [] # Liste de (Rect, index) pour la détection de clic sur les disques
-        self.__pass_turn_rect = pygame.Rect(cfg.black_color_0) # Bouton PASS TURN (positionné au draw)
+        self.__pass_turn_rect = pygame.Rect(self._director.ui_config.black_color_0) # Bouton PASS TURN (positionné au draw)
         self.__show_quit_confirm = False # Affiche ou non la popup de confirmation de quitte
-        self.__confirm_yes_rect = pygame.Rect(cfg.black_color_0)
-        self.__confirm_no_rect = pygame.Rect(cfg.black_color_0)
+        self.__confirm_yes_rect = pygame.Rect(self._director.ui_config.black_color_0)
+        self.__confirm_no_rect = pygame.Rect(self._director.ui_config.black_color_0)
 
         # "Your turn" alternative
         self.__blink_timer = 0
@@ -95,6 +96,16 @@ class GameScene(BaseScene):
             self.__icon_settings,
             self.__player_names,
             self.__n_boards
+        )
+        self.__board_renderer = BoardRenderer(
+            director = self._director,
+            game_manager = self.__gameManager,
+            hex_renderer = self.__hex,
+            all_tiles = self.__all_tiles,
+            images = self.__IMAGES,
+            images_orig = self.__IMAGES_ORIG,
+            rotations = self.__rotations,
+            n_players = self.__n_players
         )
 
     # Logique de phase
@@ -236,7 +247,7 @@ class GameScene(BaseScene):
         best, closest = 10 ** 18, None
         for tile in self.__all_tiles:
             q, r, _ = tile.get_qrs()
-            cx, cy = self.px(q, r)
+            cx, cy = self.__board_renderer.px(q, r)
             d = self._utils.dist2(mouse_pos, (cx, cy))
             if d < best:
                 best, closest = d, tile
@@ -473,7 +484,7 @@ class GameScene(BaseScene):
             screen.fill(cfg.black_color_100)
 
         if self.__last_grid_rect != grid_rect:
-            self.compute_grid_layout(grid_rect)
+            self.__board_renderer.compute_grid_layout(grid_rect)
 
         self.__ui.draw_header(screen, header_rect, mouse)
         self.__ui.draw_left_panel(screen, left_rect)
@@ -483,7 +494,7 @@ class GameScene(BaseScene):
         if self.__bg_hex_image:
             screen.blit(self.__bg_hex_image, self.__bg_hex_pos)
 
-        self.draw_hex_edges(screen)
+        self.__board_renderer.draw_hex_edges(screen)
 
         phase = self.__gameManager.get_phase()
         current_player_id = self.__gameManager.get_current_player().get_id()
@@ -501,7 +512,7 @@ class GameScene(BaseScene):
             self.__hex.draw_hexagon(
                 screen,
                 cfg.get_tile_color(tile),
-                self.px(q, r),
+                self.__board_renderer.px(q, r),
                 self.__hex_size,
                 opacity=0,
                 border_color=pawn_color if is_selectable else None,
@@ -517,7 +528,7 @@ class GameScene(BaseScene):
             self.__hex.draw_hexagon(
                 screen,
                 color,
-                self.px(q, r),
+                self.__board_renderer.px(q, r),
                 self.__hex_size,
                 opacity=180,
                 border_color=color,
@@ -533,7 +544,7 @@ class GameScene(BaseScene):
             self.__hex.draw_hexagon(
                 screen,
                 col,
-                self.px(q, r),
+                self.__board_renderer.px(q, r),
                 self.__hex_size,
                 opacity=60 if col != cfg.white_color_100 else 100
             )
@@ -545,7 +556,7 @@ class GameScene(BaseScene):
                 if hole_key in self.__IMAGES:
                     q, r, _ = tile.get_qrs()
                     img = self.__IMAGES[hole_key]
-                    screen.blit(img, img.get_rect(center=self.px(q, r)))
+                    screen.blit(img, img.get_rect(center=self.__board_renderer.px(q, r)))
 
         # PAWNS
         pawn_keys = {0: 'Red', 1: 'Blue', 2: 'Green', 3: 'Yellow'}
@@ -556,13 +567,13 @@ class GameScene(BaseScene):
 
                 if key in self.__IMAGES:
                     img = self.__IMAGES[key]
-                    screen.blit(img, img.get_rect(center=self.px(q, r)))
+                    screen.blit(img, img.get_rect(center=self.__board_renderer.px(q, r)))
 
         # POSSIBLE MOVES
         if phase == "MOVE" and self.__gameManager.get_selected_pawn():
             for tile in self.__gameManager.get_list_possible_move():
                 q, r, _ = tile.get_qrs()
-                pos = self.px(q, r)
+                pos = self.__board_renderer.px(q, r)
                 color = "yellow" if tile.get_special() else "grey"
                 pygame.draw.circle(
                     screen,

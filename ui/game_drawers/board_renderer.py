@@ -1,3 +1,7 @@
+import math
+import os
+import pygame
+
 class BoardRenderer:
 
     def __init__(self, director, game_manager, hex_renderer, all_tiles, images, images_orig, rotations, n_players):
@@ -10,8 +14,8 @@ class BoardRenderer:
 
         self.__all_tiles = all_tiles
 
-        self.__images = images
-        self.__images_orig = images_orig
+        self.__IMAGES = images
+        self.__IMAGES_ORIG = images_orig
 
         self.__rotations = rotations
         self.__n_players = n_players

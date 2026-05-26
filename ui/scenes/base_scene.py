@@ -9,7 +9,7 @@ class BaseScene:
 
         # Bouton BACK/EXIT
         self._back_offset = 0.0
-        self._back_rect   = pygame.Rect(0, 0, 0, 0)
+        self._back_rect   = pygame.Rect(self._ui_config.black_color_0)
 
         self._selected_index = -1
 

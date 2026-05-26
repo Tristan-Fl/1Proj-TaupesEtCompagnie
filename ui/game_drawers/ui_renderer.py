@@ -1,10 +1,15 @@
+import pygame
+import math
+
 class UIRenderer:
     def __init__(self, director, game_manager, images, bg_widgets, bg_player, icon_quit, icon_settings, player_names, n_boards):
         self._director = director
+        self._ui_config = director.ui_config
 
         self.__gameManager = game_manager
-
         self.__IMAGES = images
+
+        cfg = self._ui_config
 
         self.__bg_widgets = bg_widgets
         self.__bg_player = bg_player
@@ -17,14 +22,17 @@ class UIRenderer:
 
         self.__disk_rects = []
 
-        self.__pass_turn_rect = pygame.Rect(0, 0, 0, 0)
+        self.__pass_turn_rect = pygame.Rect(cfg.black_color_0)
 
-        self.__confirm_yes_rect = pygame.Rect(0, 0, 0, 0)
-        self.__confirm_no_rect = pygame.Rect(0, 0, 0, 0)
+        self.__confirm_yes_rect = pygame.Rect(cfg.black_color_0)
+        self.__confirm_no_rect = pygame.Rect(cfg.black_color_0)
+
+        self.__quit_rect = pygame.Rect(6, (cfg.header_h - 36) // 2, 36, 36)
+        self.__set_rect = pygame.Rect(50, (cfg.header_h - 36) // 2, 36, 36)
 
         self.__blink_visible = True
 
-        self.__lbl = pygame.font.Font(None, 20).render(self._director.trad.get_ui_word('board'), True, self._director.ui_config.game_progress_on)
+        self.__lbl = pygame.font.Font(None, 20).render(self._director.trad.get_ui_word('board'), True, cfg.game_progress_on)
 
     def draw_icon_btn(self, screen, icon, rect, mouse):
         if icon:
@@ -32,7 +40,7 @@ class UIRenderer:
             img.fill(self._director.ui_config.white_color_100, special_flags=pygame.BLEND_RGB_MAX)
             screen.blit(img, rect.topleft)
         else:
-            col = self._director.ui_config.white_color_100 if rect.collidepoint(mouse) else (140, 140, 160)
+            col = self._director.ui_config.white_color_100 if rect.collidepoint(mouse) else self._director.ui_config.game_btn_normal
             pygame.draw.rect(screen, (20, 20, 35), rect, border_radius=6)
             pygame.draw.rect(screen, col, rect, 2, border_radius=6)
 

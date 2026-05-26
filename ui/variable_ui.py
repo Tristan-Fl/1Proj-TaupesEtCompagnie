@@ -30,7 +30,7 @@ class UIConfig:
         # Icons
         self.icon_size = 34
 
-        # Espace titre
+        # Space title
         self.spaceTilte = 0.22
 
         # Settings
@@ -51,14 +51,14 @@ class UIConfig:
         self.black_grey_color_100 = (35, 40, 50)
         self.blue_night_color_100 = (20, 20, 38)
 
-        # Couleurs joueurs
+        # Color playeurs
         self.player_colors = [(220, 70, 70), (70, 120, 220), (70, 200, 70), (220, 190, 60)]
         self.dead_color = (128, 128, 128)
         self.your_turn_color_on = (255, 210, 50)
         self.your_turn_color_off = (0, 0, 0)
         self.eliminated_color = (170, 170, 170)
 
-        # Couleurs game
+        # Color game
         self.game_bg = self.blue_night_color_100
         self.game_panel_bg = (12, 12, 28, 200)
         self.game_panel_border = (60, 60, 100, 180)
@@ -83,7 +83,15 @@ class UIConfig:
         self.game_edge_next = self.grey_color_100
         self.game_btn_pass_turn = self.brown_color_100
         self.game_btn_pass_turn_bg = self.creme_color_100
+
+        # Color credits
+        self.text_secondary = (160, 160, 190)
+        self.text_dim = (100, 100, 130)
+        self.color_accent = (100, 180, 255)
+        self.color_gold = (220, 190, 60)
+
         self.text_muted = (180, 180, 200)
+
         self.line_board_color = [self.creme_color_100, self.brown_color_100, self.creme_color_100, self.creme_color_100]
         self.win_color_100 = (245, 245, 245)
         self.color_success = (80, 255, 120)
