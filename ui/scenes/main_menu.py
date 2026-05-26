@@ -7,12 +7,12 @@ class MainMenuScene(BaseScene):
         super().__init__(director)
 
         self.__btn_texts = [self._director.trad.get_ui_word("play"), self._director.trad.get_ui_word("themes"),
-                            self._director.trad.get_ui_word("settings"), self._director.trad.get_ui_word("credits")]
+                            self._director.trad.get_ui_word("settings"), self._director.trad.get_ui_word("credits"), "GUIDE"]
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * len(self.__btn_texts)
 
     def activate(self, i):
-        scenes = ["version", "themes", "settings", "credits"]
+        scenes = ["version", "themes", "settings", "credits", "guide"]
         if 0 <= i < len(scenes):
             self._director.change_scene(scenes[i])
 
@@ -33,6 +33,10 @@ class MainMenuScene(BaseScene):
                     elif i == 3:
                         self._director.audio.play_sfx("click")
                         self._director.change_scene("credits")
+                    elif i == 4:
+                        self._director.audio.play_sfx("click")
+                        self._director.change_scene("guide")
+
             if self._back_rect.collidepoint(mouse_pos):
                 self._director.audio.play_sfx("click")
                 self._director.set_running_f()

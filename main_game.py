@@ -17,6 +17,7 @@ from ui.scenes.themes import ThemeScene
 from ui.scenes.network import NetworkScene
 from ui.scenes.settings_ia import LevelAI
 from ui.scenes.credits import CreditsScene
+from ui.scenes.guide import GuideScene
 from ui.variable_ui import UIConfig
 from ui.utils import Utils
 from ui.translation import Translation
@@ -38,6 +39,7 @@ class Director:
         "themes": ThemeScene,
         "network": NetworkScene,
         "credits" : CreditsScene,
+        "guide": GuideScene,
         "ai": LevelAI
     }
 
