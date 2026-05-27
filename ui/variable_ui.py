@@ -50,6 +50,11 @@ class UIConfig:
         self.green_light_color_100 = (80, 220, 140)
         self.black_grey_color_100 = (35, 40, 50)
         self.blue_night_color_100 = (20, 20, 38)
+        self.blue_light_color_100 = (102, 255, 255)
+        self.red_color_100 = (255, 28, 28)
+        self.blue_green_100 = (27, 254, 182)
+        self.blue_grey_100 = (143, 204, 255)
+        self.yellow_color_100 = (228, 255, 71)
 
         # Color playeurs
         self.player_colors = [(220, 70, 70), (70, 120, 220), (70, 200, 70), (220, 190, 60)]
@@ -92,7 +97,7 @@ class UIConfig:
 
         self.text_muted = (180, 180, 200)
 
-        self.line_board_color = [self.creme_color_100, self.brown_color_100, self.creme_color_100, self.creme_color_100]
+        self.line_board_color = [self.brown_color_100, self.red_color_100, self.creme_color_100,self.blue_grey_100]
         self.win_color_100 = (245, 245, 245)
         self.color_success = (80, 255, 120)
 
@@ -218,6 +223,7 @@ class UIConfig:
             self.game_edge_done = self.green_light_color_100
             self.game_edge_next = self.black_grey_color_100
             self.game_btn_pass_turn_bg = self.green_color_100
+            self.line_board_color = [self.green_light_color_100, self.blue_light_color_100, self.creme_color_100,self.yellow_color_100]
             self.PHASE_LABELS['PLACEMENT'] = ("PLACEMENT", (100, 200, 255))
             self.PHASE_LABELS['WAIT_DISK'] = ("WAIT DISK", (255, 200, 80))
             self.PHASE_LABELS['SELECT_PAWN'] = ("SELECT PAWN", (180, 120, 255))
@@ -232,6 +238,7 @@ class UIConfig:
             self.game_edge_done = self.brown_color_100
             self.game_edge_next = self.grey_color_100
             self.game_btn_pass_turn_bg = self.creme_color_100
+            self.line_board_color = [self.brown_color_100, self.red_color_100, self.creme_color_100,self.blue_grey_100]
             self.PHASE_LABELS['PLACEMENT'] = ("PLACEMENT", self.brown_color_100)
             self.PHASE_LABELS['WAIT_DISK'] = ("WAIT DISK", self.brown_color_100)
             self.PHASE_LABELS['SELECT_PAWN'] = ("SELECT PAWN", self.brown_color_100)
