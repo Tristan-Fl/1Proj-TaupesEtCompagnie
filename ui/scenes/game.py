@@ -743,7 +743,20 @@ class GameScene(BaseScene):
 
         # Bannière de phase centrée
         phase = self.__gameManager.get_phase()
-        label, color = self._ui_config.PHASE_LABELS.get(phase, (phase, (200, 200, 200)))
+        PHASE_KEY_MAP = {
+            "PLACEMENT": "placement",
+            "WAIT_DISK": "pick_a_disk",
+            "SELECT_PAWN": "select_pawn",
+            "MOVE": "move_pawn",
+        }
+
+        phase = self.__gameManager.get_phase()
+        trad_key = PHASE_KEY_MAP.get(phase)
+        if trad_key:
+            label = self._director.trad.get_ui_word(trad_key)
+            _, color = self._ui_config.PHASE_LABELS.get(phase, (phase, (200, 200, 200)))
+        else:
+            label, color = self._ui_config.PHASE_LABELS.get(phase, (phase, (200, 200, 200)))
         bw, bh = 440, 44
         box = pygame.Rect(0, 0, bw, bh)
         box.center = (screen.get_width() // 2, rect.centery)

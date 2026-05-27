@@ -147,11 +147,11 @@ class Translation:
 
                 # Game Phase
                 "placement": "PLACEMENT",
-                "pick_a_disk": "DRAW A CARD",
-                "select_pawn": "SELECT A PAWN",
+                "pick_a_disk": "PICK A DISK",
+                "select_pawn": "SELECT PAWN",
                 "move_pawn": "MOVE PAWN",
                 "pass_turn": "PASS TURN",
-                "your_turn": "Your turn",
+                "your_turn": "YOUR TURN",
                 "waiting": "Waiting",
                 "eliminated": "Eliminated",
 
