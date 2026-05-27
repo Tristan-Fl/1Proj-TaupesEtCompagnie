@@ -9,6 +9,7 @@ class Translation:
                 "TPC": "TAUPE ET COMPAGNIE",
                 "back": "RETOUR",
                 "quit": "MENU",
+                "main_menu" :"MENU PRINCIPAL",
                 "exit": "QUITTER",
                 "yes": "OUI",
                 "no": "NON",
@@ -73,7 +74,11 @@ class Translation:
                 "pass_turn": "PASSER TOUR",
                 "your_turn": "Ton tour",
                 "waiting": "En attente",
-                "eliminated" : "Éliminer"
+                "eliminated" : "Éliminer",
+
+                #Victory
+                "victory" : "Victoire",
+                "wins" : "A GAGNÉ"
             },
 
             "en": {
@@ -83,6 +88,7 @@ class Translation:
                 "TPC": "TAUPE AND COMPANY",
                 "back": "BACK",
                 "quit": "MENU",
+                "main_menu": "MAIN MENU",
                 "exit": "EXIT",
                 "yes": "YES",
                 "no": "NO",
@@ -147,7 +153,12 @@ class Translation:
                 "pass_turn": "PASS TURN",
                 "your_turn": "Your turn",
                 "waiting": "Waiting",
-                "eliminated": "Eliminated"
+                "eliminated": "Eliminated",
+
+                # Victory
+                "victory": "Victoiry",
+                "wins": "WINS"
+
             },
         }
 

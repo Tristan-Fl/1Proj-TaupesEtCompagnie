@@ -112,15 +112,20 @@ class BaseAI:
         Returns:
             int: Score of the movement (the higher it is, the more interesting the move).
         """
+        tiles_holes, far_tiles = self.get_tiles_close_to_hole()
+        best_tile_holes = self.get_best_tiles_close_to_hole(tiles_holes)
 
-        tiles_holes = self.get_tiles_close_to_hole()
         score = 0
         if tile.get_hole():
             score += 10
-        if tile.get_special() and self.__level in ("medium", "hard"):
+        if tile.get_special() :
             score += 5
-        if tile in tiles_holes and self.__level == "hard":
+        if tile in tiles_holes and self.__level in ("medium", "hard"):
             score += 2
+        if tile in far_tiles and self.__level == "hard":
+            score += 1
+        if tile in best_tile_holes and self.__level == "hard":
+            score +=4
         if pawn.get_tile().get_hole():
             score -= 10
         return score
@@ -165,19 +170,23 @@ class BaseAI:
         free hole, using get_neighbors().
         """
         close_tiles = []
+        far_tiles = []
         for row in self.__board:
             for tile in row:
                 if tile.get_hole() and not tile.is_occupied():
-                    for neighbor in self.get_neighbors(tile):
+                    neighbors, far_neighbors = self.get_neighbors(tile)
+                    for neighbor in neighbors:
                         close_tiles.append(neighbor)
-        return close_tiles
+                    for far_neighbor in far_neighbors:
+                        far_tiles.append(far_neighbor)
+        return close_tiles, far_tiles
 
     def get_neighbors(self, tile):
         """
         Returns the direct neighboring tiles of a given tile.
 
         Uses the six axial directions of the hexagonal grid
-        and queries the game manager to find each neighbor.
+        and queries the game manager to find each neighbor from 1 and 2 distances.
         """
         q, r, s = tile.get_qrs()
 
@@ -190,11 +199,15 @@ class BaseAI:
             (-1, 0, 1),
             (0, -1, 1)]
         neighbors = []
+        far_neighbor = []
         for dq, dr, ds in directions:
-            neighbor = self.__gameManager.find_tile_by_coords(q + dq, r + dr, s + ds)
-            if neighbor :
-                neighbors.append(neighbor)
-        return neighbors
+            for distance in [1,2]:
+                neighbor = self.__gameManager.find_tile_by_coords(q + distance * dq, r + distance* dr, s + distance * ds)
+                if neighbor and distance == 1:
+                    neighbors.append(neighbor)
+                elif neighbor and distance == 2 :
+                    far_neighbor.append(neighbor)
+        return neighbors, far_neighbor
 
     @staticmethod
     def get_best_tiles_close_to_hole(list_neighbor):
@@ -205,5 +218,4 @@ class BaseAI:
         which makes it a strategic priority.
         """
         counts = Counter(list_neighbor)
-
         return [tile for tile, count in counts.items() if count >= 2]
