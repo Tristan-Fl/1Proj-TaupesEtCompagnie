@@ -95,57 +95,6 @@ class BaseAI:
             return None
         return random.choice(valid_indexes)
 
-    def get_tiles_close_to_hole(self):
-        """
-        Returns all tiles next to an unoccupied hole.
-
-        Walk around the board and collect the direct neighbors of each one
-        free hole, using get_neighbors().
-        """
-        close_tiles = []
-        for row in self.__board:
-            for tile in row:
-                if tile.get_hole() and not tile.is_occupied():
-                    for neighbor in self.get_neighbors(tile):
-                        close_tiles.append(neighbor)
-        return close_tiles
-
-    def get_neighbors(self, tile):
-        """
-        Returns the direct neighboring tiles of a given tile.
-
-        Uses the six axial directions of the hexagonal grid
-        and queries the game manager to find each neighbor.
-        """
-        q, r, s = tile.get_qrs()
-
-        # Les six directions axiales d'une grille hexagonale
-        directions = [
-            (1, -1, 0),
-            (1, 0, -1),
-            (0, 1, -1),
-            (-1, 1, 0),
-            (-1, 0, 1),
-            (0, -1, 1)]
-        neighbors = []
-        for dq, dr, ds in directions:
-            neighbor = self.__gameManager.find_tile_by_coords(q + dq, r + dr, s + ds)
-            if neighbor :
-                neighbors.append(neighbor)
-        return neighbors
-
-    @staticmethod
-    def get_best_tiles_close_to_hole(list_neighbor):
-        """
-        Filters tiles that appear at least twice in the list.
-
-        A tile that is present several times is adjacent to several holes,
-        which makes it a strategic priority.
-        """
-        counts = Counter(list_neighbor)
-
-        return [tile for tile, count in counts.items() if count >= 2]
-
     def evaluate_move(self, pawn, tile):
         """
         Calculates the score of a movement according to the target tile and the AI level.
@@ -207,3 +156,54 @@ class BaseAI:
             return None,None
 
         return best_pawn, best_tile
+
+    def get_tiles_close_to_hole(self):
+        """
+        Returns all tiles next to an unoccupied hole.
+
+        Walk around the board and collect the direct neighbors of each one
+        free hole, using get_neighbors().
+        """
+        close_tiles = []
+        for row in self.__board:
+            for tile in row:
+                if tile.get_hole() and not tile.is_occupied():
+                    for neighbor in self.get_neighbors(tile):
+                        close_tiles.append(neighbor)
+        return close_tiles
+
+    def get_neighbors(self, tile):
+        """
+        Returns the direct neighboring tiles of a given tile.
+
+        Uses the six axial directions of the hexagonal grid
+        and queries the game manager to find each neighbor.
+        """
+        q, r, s = tile.get_qrs()
+
+        # Les six directions axiales d'une grille hexagonale
+        directions = [
+            (1, -1, 0),
+            (1, 0, -1),
+            (0, 1, -1),
+            (-1, 1, 0),
+            (-1, 0, 1),
+            (0, -1, 1)]
+        neighbors = []
+        for dq, dr, ds in directions:
+            neighbor = self.__gameManager.find_tile_by_coords(q + dq, r + dr, s + ds)
+            if neighbor :
+                neighbors.append(neighbor)
+        return neighbors
+
+    @staticmethod
+    def get_best_tiles_close_to_hole(list_neighbor):
+        """
+        Filters tiles that appear at least twice in the list.
+
+        A tile that is present several times is adjacent to several holes,
+        which makes it a strategic priority.
+        """
+        counts = Counter(list_neighbor)
+
+        return [tile for tile, count in counts.items() if count >= 2]

@@ -14,6 +14,13 @@ documentation for details.
 .. toctree::
    :maxdepth: 2
 
-   game_scene
+   .. ALGO
+
    hex_render
    game_manager
+   base_ai
+
+   .. UI
+
+   game_scene
+   

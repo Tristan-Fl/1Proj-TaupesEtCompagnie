@@ -13,7 +13,15 @@ documentation for details.
 
 .. toctree::
    :maxdepth: 2
+   :caption: Algo
 
-   game_scene
-   hex_render
-   game_manager
+   algo/hex_render
+   algo/game_manager
+   algo/base_ai
+   algo/pawn
+
+.. toctree::
+   :maxdepth: 2
+   :caption: UI
+
+   ui/game_scene

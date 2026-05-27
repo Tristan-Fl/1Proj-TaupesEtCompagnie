@@ -63,7 +63,22 @@ class ActionRules:
         return True
 
     def possible_moves(self, start_tile, disk_value):
+        """
+       Calculates the list of all tiles accessible from a starting tile.
 
+       For each hexagonal direction, move forward step by step at a distance
+       equal to disk_value. A movement is invalid if the path exits from the board,
+       crosses an occupied tile, or if entry into a hole is prohibited
+       (restricted case crossed in 2-player mode and on the last board).
+
+       Args:
+           start_tile (Tile): The starting tile of the pawn.
+           disk_value (int): Number of cells to go through (disc value played).
+
+       Returns:
+           list: List of reachable tiles. Empty if disk_value is 0
+           or if no movement is possible.
+       """
         q, r, s = start_tile.get_qrs()
         possible_tiles = []
         if disk_value == 0:
@@ -77,6 +92,7 @@ class ActionRules:
 
             valid = True
             next_tile = None
+            # Indique si une case restreinte a été traversée
             crossed_restricted = False
 
             for step in range(disk_value):
@@ -88,10 +104,12 @@ class ActionRules:
                 next_tile = self.get_tile(current_q, current_r, current_s)
 
                 if next_tile is None:
+                    # La trajectoire sort du plateau
                     valid = False
                     break
 
                 if next_tile.is_occupied():
+                    # Un pion bloque le chemin
                     valid = False
                     break
 
@@ -103,16 +121,20 @@ class ActionRules:
 
         return possible_tiles
 
-
-    def selectPawn(self, pawn, player, disk_value):
-        if pawn.get_player() != player.get_id():
-            return False
-
-        moves = len(self.possible_moves(pawn.get_tile(), disk_value))
-        return moves > 0
-
-
     def must_pass_turn(self, player, disk_value):
+        """
+        Determines whether the player is forced to skip his turn.
+
+        A player must pass their turn if none of their pieces have
+        a possible movement with the current disk value.
+
+        Args:
+            player: The player whose game possibilities are checked.
+            disk_value (int): Value of the disk played this turn.
+
+        Returns:
+            bool: True if the player has to pass, False if he can play.
+        """
         for pawn in player.get_pawn_list():
             tile = pawn.get_tile()
             if tile and self.possible_moves(tile, disk_value):
@@ -121,6 +143,17 @@ class ActionRules:
 
     @staticmethod
     def all_in_holes(player):
+        """
+        Check if all the pieces of a player are in holes.
+
+        Used to detect if he can skip his turn.
+
+        Args:
+            player: The player whose pieces we check.
+
+        Returns:
+            bool: True if all pieces are on holes, False otherwise.
+        """
         for pawn in player.get_pawn_list():
             tile = pawn.get_tile()
             if tile and not tile.get_hole():
