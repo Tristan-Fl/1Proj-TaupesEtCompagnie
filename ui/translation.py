@@ -110,7 +110,7 @@ class Translation:
                 "music": "MUSIC",
 
                 # Network
-                "local": "SOLO",
+                "local": "LOCAL",
                 "network": "NETWORK",
                 "name": "NAME",
                 "name_required": "Name : required",
