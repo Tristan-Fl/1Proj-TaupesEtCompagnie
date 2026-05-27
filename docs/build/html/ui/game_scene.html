@@ -1,0 +1,277 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameScene &mdash; Documentation 1Proj Taupes Et Compagnie v1.0.0-rc.1</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b121d8b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="prev" title="Player" href="../algo/player.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            1Proj Taupes Et Compagnie
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Algo</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/base_ai.html">BaseAI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/pawn.html">Pawn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/player.html">Player</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">UI</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">GameScene</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ui.scenes.game.GameScene"><code class="docutils literal notranslate"><span class="pre">GameScene</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.compute_grid_layout"><code class="docutils literal notranslate"><span class="pre">GameScene.compute_grid_layout()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.draw"><code class="docutils literal notranslate"><span class="pre">GameScene.draw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.draw_dashed_line"><code class="docutils literal notranslate"><span class="pre">GameScene.draw_dashed_line()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.draw_footer"><code class="docutils literal notranslate"><span class="pre">GameScene.draw_footer()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.draw_header"><code class="docutils literal notranslate"><span class="pre">GameScene.draw_header()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.draw_hex_edges"><code class="docutils literal notranslate"><span class="pre">GameScene.draw_hex_edges()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.draw_hex_step"><code class="docutils literal notranslate"><span class="pre">GameScene.draw_hex_step()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.draw_icon_btn"><code class="docutils literal notranslate"><span class="pre">GameScene.draw_icon_btn()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.draw_left_panel"><code class="docutils literal notranslate"><span class="pre">GameScene.draw_left_panel()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.draw_quit_popup"><code class="docutils literal notranslate"><span class="pre">GameScene.draw_quit_popup()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.draw_right_panel"><code class="docutils literal notranslate"><span class="pre">GameScene.draw_right_panel()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.get_click_tile"><code class="docutils literal notranslate"><span class="pre">GameScene.get_click_tile()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.handle_disk_click"><code class="docutils literal notranslate"><span class="pre">GameScene.handle_disk_click()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.handle_event"><code class="docutils literal notranslate"><span class="pre">GameScene.handle_event()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.load_assets"><code class="docutils literal notranslate"><span class="pre">GameScene.load_assets()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.on_resume"><code class="docutils literal notranslate"><span class="pre">GameScene.on_resume()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.process_phase"><code class="docutils literal notranslate"><span class="pre">GameScene.process_phase()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.px"><code class="docutils literal notranslate"><span class="pre">GameScene.px()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.game.GameScene.update"><code class="docutils literal notranslate"><span class="pre">GameScene.update()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">1Proj Taupes Et Compagnie</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">GameScene</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/ui/game_scene.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-ui.scenes.game">
+<span id="gamescene"></span><h1>GameScene<a class="headerlink" href="#module-ui.scenes.game" title="Lien vers cette rubrique"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ui.scenes.game.</span></span><span class="sig-name descname"><span class="pre">GameScene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">director</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene" title="Lien vers cette définition"></a></dt>
+<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseScene</span></code></p>
+<p>Scène principale du jeu qui gère le rendu de la grille hexagonale,
+les interactions des joueurs, les phases de jeu et l’UI latérale.
+Hérite de BaseScene pour accéder au director, à la config UI et aux utilitaires.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.compute_grid_layout">
+<span class="sig-name descname"><span class="pre">compute_grid_layout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid_rect</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.compute_grid_layout" title="Lien vers cette définition"></a></dt>
+<dd><p>Recalcule des hexagones et les offsets pour que la grille
+tienne dans le grid_rect.
+Charge et oriente aussi l’image de fond du plateau.
+Ce calcul n’est déclenché que si grid_rect a changé depuis le dernier frame.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.draw" title="Lien vers cette définition"></a></dt>
+<dd><p>Rendu complet de la scène :
+- header
+- grille hexagonale
+- panneau latéral (joueurs, phase, disques, plateau, pass-turn)
++ popup de confirmation de quitte si active.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.draw_dashed_line">
+<span class="sig-name descname"><span class="pre">draw_dashed_line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">surface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.draw_dashed_line" title="Lien vers cette définition"></a></dt>
+<dd><p>Trace une ligne pointillée rouge entre les points a et b.
+Utilisée pour matérialiser la ligne restreinte en mode 2 joueurs.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.draw_footer">
+<span class="sig-name descname"><span class="pre">draw_footer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rect</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.draw_footer" title="Lien vers cette définition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.draw_header">
+<span class="sig-name descname"><span class="pre">draw_header</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rect</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mouse</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.draw_header" title="Lien vers cette définition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.draw_hex_edges">
+<span class="sig-name descname"><span class="pre">draw_hex_edges</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">surface</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.draw_hex_edges" title="Lien vers cette définition"></a></dt>
+<dd><p>Dessine les arêtes entre tuiles adjacentes et un rond sur chaque tuile.
+Les arêtes entre une case centrale (0,0) et une case restreinte (7) sont en pointillés
+(seulement en mode 2 joueurs pour délimiter les territoires).
+La gestion des cases spéciales ce trouve ici.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.draw_hex_step">
+<span class="sig-name descname"><span class="pre">draw_hex_step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">surface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">number</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">font</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.draw_hex_step" title="Lien vers cette définition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.draw_icon_btn">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">draw_icon_btn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">icon</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rect</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mouse</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.draw_icon_btn" title="Lien vers cette définition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.draw_left_panel">
+<span class="sig-name descname"><span class="pre">draw_left_panel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rect</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.draw_left_panel" title="Lien vers cette définition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.draw_quit_popup">
+<span class="sig-name descname"><span class="pre">draw_quit_popup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.draw_quit_popup" title="Lien vers cette définition"></a></dt>
+<dd><p>Affiche une popup de confirmation de quitte par-dessus la scène (overlay semi-opaque).
+Les rects YES/NO sont mis à jour ici pour la détection de clic dans handle_event.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.draw_right_panel">
+<span class="sig-name descname"><span class="pre">draw_right_panel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rect</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.draw_right_panel" title="Lien vers cette définition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.get_click_tile">
+<span class="sig-name descname"><span class="pre">get_click_tile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mouse_pos</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.get_click_tile" title="Lien vers cette définition"></a></dt>
+<dd><p>Retourne la tuile la plus proche du clic, si elle est dans le rayon d’un hexagone.
+Algorithme distance euclidienne au carré vers chaque centre de tuile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.handle_disk_click">
+<span class="sig-name descname"><span class="pre">handle_disk_click</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mouse_pos</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.handle_disk_click" title="Lien vers cette définition"></a></dt>
+<dd><p>Retourne le disque cliqué par le joueur dans le panneau latéral,
+ou None si aucun disque n’est sous la souris.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.handle_event">
+<span class="sig-name descname"><span class="pre">handle_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.handle_event" title="Lien vers cette définition"></a></dt>
+<dd><p>Gestion des interactions pour les clics de souris et la touche Échap.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.load_assets">
+<span class="sig-name descname"><span class="pre">load_assets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.load_assets" title="Lien vers cette définition"></a></dt>
+<dd><p>Charge et met à l’échelle depuis la config UI.
+Chaque image est dans un carré calculé à partir du diamètre interne
+de l’hexagone (size) avec un facteur d’échelle différent selon le type.
+Appelé à l’init puis à chaque recalcul de layout pour que la taille des hexa change.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.on_resume">
+<span class="sig-name descname"><span class="pre">on_resume</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.on_resume" title="Lien vers cette définition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.process_phase">
+<span class="sig-name descname"><span class="pre">process_phase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mouse_pos</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.process_phase" title="Lien vers cette définition"></a></dt>
+<dd><p>Autorise le clic de la souris à l’action correspondant à la phase de jeu.
+Chaque phase a sa propre logique d’interaction avec la grille ou les disques.
+(Penser à faire le lien avec les placement pour que la doc soit plus sympa)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.px">
+<span class="sig-name descname"><span class="pre">px</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.px" title="Lien vers cette définition"></a></dt>
+<dd><p>Convertit des coordonnées axiales (q, r) en pixels à l’écran,
+en tenant compte de la taille des hexa, des offsets et de la rotation du plateau courant.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.game.GameScene.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.game.GameScene.update" title="Lien vers cette définition"></a></dt>
+<dd><p>Appelé chaque frame avant le draw.
+Détecte les transitions de phase critiques :
+- GAME_OVER : passage à la scène de victoire
+- GRID_OVER : changement de plateau et réinitialisation du layout</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="../algo/player.html" class="btn btn-neutral float-left" title="Player" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Droits d'auteur 2026, Tours Groupe 1.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

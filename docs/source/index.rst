@@ -6,22 +6,21 @@
 1Proj-TaupesEtCompagnie documentation
 =====================================
 
-Add your content using ``reStructuredText`` syntax. See the
-`reStructuredText <https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_
-documentation for details.
+Projet de jeu de plateau hexagonal en Python/Pygame, SUPINFO Tours Groupe 1.
 
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
    :caption: Algo
 
    algo/hex_render
    algo/game_manager
    algo/base_ai
    algo/pawn
+   algo/player
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
    :caption: UI
 
    ui/game_scene

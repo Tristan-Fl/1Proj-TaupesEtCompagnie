@@ -1,7 +1,7 @@
-Disk
+Pawn
 ======
 
-.. automodule:: gameLogic.core.disk
+.. automodule:: gameLogic.pawn
    :members:
    :undoc-members:
    :show-inheritance:

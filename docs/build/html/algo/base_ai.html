@@ -1,0 +1,306 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BaseAI &mdash; Documentation 1Proj Taupes Et Compagnie v1.0.0-rc.1</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b121d8b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Pawn" href="pawn.html" />
+    <link rel="prev" title="1Proj-TaupesEtCompagnie documentation" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            1Proj Taupes Et Compagnie
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Algo</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">BaseAI</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#gameLogic.ai.base_ai.BaseAI"><code class="docutils literal notranslate"><span class="pre">BaseAI</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.ai.base_ai.BaseAI.__player"><code class="docutils literal notranslate"><span class="pre">BaseAI.__player</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.ai.base_ai.BaseAI.__board"><code class="docutils literal notranslate"><span class="pre">BaseAI.__board</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.ai.base_ai.BaseAI.__rules"><code class="docutils literal notranslate"><span class="pre">BaseAI.__rules</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.ai.base_ai.BaseAI.__disk_value"><code class="docutils literal notranslate"><span class="pre">BaseAI.__disk_value</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.ai.base_ai.BaseAI.__level"><code class="docutils literal notranslate"><span class="pre">BaseAI.__level</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.ai.base_ai.BaseAI.__gameManager"><code class="docutils literal notranslate"><span class="pre">BaseAI.__gameManager</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.ai.base_ai.BaseAI.choose_best_pawn_and_tile_by_move"><code class="docutils literal notranslate"><span class="pre">BaseAI.choose_best_pawn_and_tile_by_move()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.ai.base_ai.BaseAI.choose_disk"><code class="docutils literal notranslate"><span class="pre">BaseAI.choose_disk()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.ai.base_ai.BaseAI.choose_placement_tile"><code class="docutils literal notranslate"><span class="pre">BaseAI.choose_placement_tile()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.ai.base_ai.BaseAI.evaluate_move"><code class="docutils literal notranslate"><span class="pre">BaseAI.evaluate_move()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.ai.base_ai.BaseAI.get_best_tiles_close_to_hole"><code class="docutils literal notranslate"><span class="pre">BaseAI.get_best_tiles_close_to_hole()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.ai.base_ai.BaseAI.get_neighbors"><code class="docutils literal notranslate"><span class="pre">BaseAI.get_neighbors()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.ai.base_ai.BaseAI.get_tiles_close_to_hole"><code class="docutils literal notranslate"><span class="pre">BaseAI.get_tiles_close_to_hole()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.ai.base_ai.BaseAI.init"><code class="docutils literal notranslate"><span class="pre">BaseAI.init()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="pawn.html">Pawn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="player.html">Player</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">UI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ui/game_scene.html">GameScene</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">1Proj Taupes Et Compagnie</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">BaseAI</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/algo/base_ai.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-gameLogic.ai.base_ai">
+<span id="baseai"></span><h1>BaseAI<a class="headerlink" href="#module-gameLogic.ai.base_ai" title="Lien vers cette rubrique"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="gameLogic.ai.base_ai.BaseAI">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gameLogic.ai.base_ai.</span></span><span class="sig-name descname"><span class="pre">BaseAI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">game_manager</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.ai.base_ai.BaseAI" title="Lien vers cette définition"></a></dt>
+<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Basic artificial intelligence for the game.</p>
+<p>Provides common behaviors for all levels of AI:
+random placement of pieces, choice of disk, and evaluation
+movements according to the level of difficulty.</p>
+<p>The level of difficulty affects the score assigned to the boxes
+special (« medium », « hard ») and near the holes (« hard »).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gameLogic.ai.base_ai.BaseAI.__player">
+<span class="sig-name descname"><span class="pre">__player</span></span><a class="headerlink" href="#gameLogic.ai.base_ai.BaseAI.__player" title="Lien vers cette définition"></a></dt>
+<dd><p>The AI-controlled player.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gameLogic.ai.base_ai.BaseAI.__board">
+<span class="sig-name descname"><span class="pre">__board</span></span><a class="headerlink" href="#gameLogic.ai.base_ai.BaseAI.__board" title="Lien vers cette définition"></a></dt>
+<dd><p>The game board.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gameLogic.ai.base_ai.BaseAI.__rules">
+<span class="sig-name descname"><span class="pre">__rules</span></span><a class="headerlink" href="#gameLogic.ai.base_ai.BaseAI.__rules" title="Lien vers cette définition"></a></dt>
+<dd><p>The rules of the game, used to calculate possible moves.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gameLogic.ai.base_ai.BaseAI.__disk_value">
+<span class="sig-name descname"><span class="pre">__disk_value</span></span><a class="headerlink" href="#gameLogic.ai.base_ai.BaseAI.__disk_value" title="Lien vers cette définition"></a></dt>
+<dd><p>The value of the disc currently being played.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gameLogic.ai.base_ai.BaseAI.__level">
+<span class="sig-name descname"><span class="pre">__level</span></span><a class="headerlink" href="#gameLogic.ai.base_ai.BaseAI.__level" title="Lien vers cette définition"></a></dt>
+<dd><p>Difficulty level (« easy », « medium » or « hard »).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gameLogic.ai.base_ai.BaseAI.__gameManager">
+<span class="sig-name descname"><span class="pre">__gameManager</span></span><a class="headerlink" href="#gameLogic.ai.base_ai.BaseAI.__gameManager" title="Lien vers cette définition"></a></dt>
+<dd><p>The game manager, used to find tiles by coordinates.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.ai.base_ai.BaseAI.choose_best_pawn_and_tile_by_move">
+<span class="sig-name descname"><span class="pre">choose_best_pawn_and_tile_by_move</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.ai.base_ai.BaseAI.choose_best_pawn_and_tile_by_move" title="Lien vers cette définition"></a></dt>
+<dd><p>Selects the target pawn and tile with the highest movement score.</p>
+<p>Go through all the player’s pieces and their possible movements,
+evaluates each move via evaluate_move() and returns the best combination.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Renvoie<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The best pawn and its target tile,
+or (None, None) if no movement is possible.</p>
+</dd>
+<dt class="field-even">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-even"><p>tuple[<a class="reference internal" href="pawn.html#gameLogic.pawn.Pawn" title="gameLogic.pawn.Pawn">Pawn</a>, Tile]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.ai.base_ai.BaseAI.choose_disk">
+<span class="sig-name descname"><span class="pre">choose_disk</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.ai.base_ai.BaseAI.choose_disk" title="Lien vers cette définition"></a></dt>
+<dd><p>Randomly choose a hidden disc from the player’s list.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Renvoie<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The index of a hidden disk chosen at random,
+or None if all the disks are already revealed.</p>
+</dd>
+<dt class="field-even">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-even"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.ai.base_ai.BaseAI.choose_placement_tile">
+<span class="sig-name descname"><span class="pre">choose_placement_tile</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.ai.base_ai.BaseAI.choose_placement_tile" title="Lien vers cette définition"></a></dt>
+<dd><p>Randomly chooses a valid tile for the placement phase.</p>
+<p>A tile is valid if it is neither a hole nor a special box,
+nor already occupied by a pawn.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Renvoie<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A valid tile chosen at random,
+or None if no tiles are available.</p>
+</dd>
+<dt class="field-even">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tile</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.ai.base_ai.BaseAI.evaluate_move">
+<span class="sig-name descname"><span class="pre">evaluate_move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pawn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tile</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.ai.base_ai.BaseAI.evaluate_move" title="Lien vers cette définition"></a></dt>
+<dd><p>Calculates the score of a movement according to the target tile and the AI level.</p>
+<dl class="simple">
+<dt>Scoring criteria:</dt><dd><p>+10: the target tile is a hole.
++5  : the tile is special (medium or hard level only).
++2 : the tile is next to a hole (« hard » level only).
+-10: the current tile of the pawn is already a hole (defensive movement priority).</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pawn</strong> – The piece to move.</p></li>
+<li><p><strong>tile</strong> (<em>Tile</em>) – The movement’s target tile.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Renvoie<span class="colon">:</span></dt>
+<dd class="field-even"><p>Score of the movement (the higher it is, the more interesting the move).</p>
+</dd>
+<dt class="field-odd">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.ai.base_ai.BaseAI.get_best_tiles_close_to_hole">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_best_tiles_close_to_hole</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">list_neighbor</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.ai.base_ai.BaseAI.get_best_tiles_close_to_hole" title="Lien vers cette définition"></a></dt>
+<dd><p>Filters tiles that appear at least twice in the list.</p>
+<p>A tile that is present several times is adjacent to several holes,
+which makes it a strategic priority.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.ai.base_ai.BaseAI.get_neighbors">
+<span class="sig-name descname"><span class="pre">get_neighbors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tile</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.ai.base_ai.BaseAI.get_neighbors" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the direct neighboring tiles of a given tile.</p>
+<p>Uses the six axial directions of the hexagonal grid
+and queries the game manager to find each neighbor.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.ai.base_ai.BaseAI.get_tiles_close_to_hole">
+<span class="sig-name descname"><span class="pre">get_tiles_close_to_hole</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.ai.base_ai.BaseAI.get_tiles_close_to_hole" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns all tiles next to an unoccupied hole.</p>
+<p>Walk around the board and collect the direct neighbors of each one
+free hole, using get_neighbors().</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.ai.base_ai.BaseAI.init">
+<span class="sig-name descname"><span class="pre">init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">board</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">player</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rules</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">disk_value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.ai.base_ai.BaseAI.init" title="Lien vers cette définition"></a></dt>
+<dd><p>Initializes context variables before each game turn.</p>
+<p>Must be called at the beginning of each round to update
+the state of the board, the player, the rules, and the active disc.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>board</strong> – The current game board.</p></li>
+<li><p><strong>player</strong> – The AI-controlled player for this round.</p></li>
+<li><p><strong>rules</strong> – The current game rules.</p></li>
+<li><p><strong>disk_value</strong> – The value of the disk to play this turn.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="../index.html" class="btn btn-neutral float-left" title="1Proj-TaupesEtCompagnie documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="pawn.html" class="btn btn-neutral float-right" title="Pawn" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Droits d'auteur 2026, Tours Groupe 1.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

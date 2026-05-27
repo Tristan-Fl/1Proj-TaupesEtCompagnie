@@ -1,0 +1,276 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Player &mdash; Documentation 1Proj Taupes Et Compagnie v1.0.0-rc.1</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b121d8b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="GameScene" href="../ui/game_scene.html" />
+    <link rel="prev" title="Pawn" href="pawn.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            1Proj Taupes Et Compagnie
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Algo</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="base_ai.html">BaseAI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pawn.html">Pawn</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Player</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#gameLogic.player.Player"><code class="docutils literal notranslate"><span class="pre">Player</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.__id"><code class="docutils literal notranslate"><span class="pre">Player.__id</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.__is_ai"><code class="docutils literal notranslate"><span class="pre">Player.__is_ai</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.__pawn_list"><code class="docutils literal notranslate"><span class="pre">Player.__pawn_list</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.__disk_list"><code class="docutils literal notranslate"><span class="pre">Player.__disk_list</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.__dead"><code class="docutils literal notranslate"><span class="pre">Player.__dead</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.check_elimination"><code class="docutils literal notranslate"><span class="pre">Player.check_elimination()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.clear_disks"><code class="docutils literal notranslate"><span class="pre">Player.clear_disks()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.clear_pawns"><code class="docutils literal notranslate"><span class="pre">Player.clear_pawns()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.eliminate"><code class="docutils literal notranslate"><span class="pre">Player.eliminate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.get_disk_list"><code class="docutils literal notranslate"><span class="pre">Player.get_disk_list()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.get_id"><code class="docutils literal notranslate"><span class="pre">Player.get_id()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.get_is_ai"><code class="docutils literal notranslate"><span class="pre">Player.get_is_ai()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.get_pawn_list"><code class="docutils literal notranslate"><span class="pre">Player.get_pawn_list()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.is_eliminated"><code class="docutils literal notranslate"><span class="pre">Player.is_eliminated()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.remove_pawn"><code class="docutils literal notranslate"><span class="pre">Player.remove_pawn()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.set_disk"><code class="docutils literal notranslate"><span class="pre">Player.set_disk()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.set_is_ai"><code class="docutils literal notranslate"><span class="pre">Player.set_is_ai()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gameLogic.player.Player.set_pawn"><code class="docutils literal notranslate"><span class="pre">Player.set_pawn()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">UI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ui/game_scene.html">GameScene</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">1Proj Taupes Et Compagnie</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Player</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/algo/player.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-gameLogic.player">
+<span id="player"></span><h1>Player<a class="headerlink" href="#module-gameLogic.player" title="Lien vers cette rubrique"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="gameLogic.player.Player">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gameLogic.player.</span></span><span class="sig-name descname"><span class="pre">Player</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idPlayer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.player.Player" title="Lien vers cette définition"></a></dt>
+<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Represents a player in the game.</p>
+<p>Manages all the player’s pieces and disks, as well as
+its state (active or eliminated) and type (human or AI).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gameLogic.player.Player.__id">
+<span class="sig-name descname"><span class="pre">__id</span></span><a class="headerlink" href="#gameLogic.player.Player.__id" title="Lien vers cette définition"></a></dt>
+<dd><p>Unique identifier of the player.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gameLogic.player.Player.__is_ai">
+<span class="sig-name descname"><span class="pre">__is_ai</span></span><a class="headerlink" href="#gameLogic.player.Player.__is_ai" title="Lien vers cette définition"></a></dt>
+<dd><p>True if the player is AI controlled.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gameLogic.player.Player.__pawn_list">
+<span class="sig-name descname"><span class="pre">__pawn_list</span></span><a class="headerlink" href="#gameLogic.player.Player.__pawn_list" title="Lien vers cette définition"></a></dt>
+<dd><p>List of the player’s pieces still in play.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gameLogic.player.Player.__disk_list">
+<span class="sig-name descname"><span class="pre">__disk_list</span></span><a class="headerlink" href="#gameLogic.player.Player.__disk_list" title="Lien vers cette définition"></a></dt>
+<dd><p>A list of the player’s disks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gameLogic.player.Player.__dead">
+<span class="sig-name descname"><span class="pre">__dead</span></span><a class="headerlink" href="#gameLogic.player.Player.__dead" title="Lien vers cette définition"></a></dt>
+<dd><p>True if the player was eliminated from the game.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.player.Player.check_elimination">
+<span class="sig-name descname"><span class="pre">check_elimination</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.player.Player.check_elimination" title="Lien vers cette définition"></a></dt>
+<dd><p>Élimine automatiquement le joueur s’il n’a plus aucun pion.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.player.Player.clear_disks">
+<span class="sig-name descname"><span class="pre">clear_disks</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.player.Player.clear_disks" title="Lien vers cette définition"></a></dt>
+<dd><p>Completely empties the player’s list of disks.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.player.Player.clear_pawns">
+<span class="sig-name descname"><span class="pre">clear_pawns</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.player.Player.clear_pawns" title="Lien vers cette définition"></a></dt>
+<dd><p>Completely empties the player’s list of pawns.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.player.Player.eliminate">
+<span class="sig-name descname"><span class="pre">eliminate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.player.Player.eliminate" title="Lien vers cette définition"></a></dt>
+<dd><p>Eliminates the player immediately, regardless of their condition.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.player.Player.get_disk_list">
+<span class="sig-name descname"><span class="pre">get_disk_list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.player.Player.get_disk_list" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the player’s list of disks.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.player.Player.get_id">
+<span class="sig-name descname"><span class="pre">get_id</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.player.Player.get_id" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the player’s unique identifier.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.player.Player.get_is_ai">
+<span class="sig-name descname"><span class="pre">get_is_ai</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.player.Player.get_is_ai" title="Lien vers cette définition"></a></dt>
+<dd><p>Indicates whether the player is AI-controlled.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.player.Player.get_pawn_list">
+<span class="sig-name descname"><span class="pre">get_pawn_list</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.player.Player.get_pawn_list" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the list of the player’s pawns.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.player.Player.is_eliminated">
+<span class="sig-name descname"><span class="pre">is_eliminated</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.player.Player.is_eliminated" title="Lien vers cette définition"></a></dt>
+<dd><p>Indicates whether the player has been eliminated from the game.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.player.Player.remove_pawn">
+<span class="sig-name descname"><span class="pre">remove_pawn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pawn</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.player.Player.remove_pawn" title="Lien vers cette définition"></a></dt>
+<dd><p>Remove a token from the player’s list if it is present there.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.player.Player.set_disk">
+<span class="sig-name descname"><span class="pre">set_disk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">disk</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.player.Player.set_disk" title="Lien vers cette définition"></a></dt>
+<dd><p>Add a disk to the player list.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.player.Player.set_is_ai">
+<span class="sig-name descname"><span class="pre">set_is_ai</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.player.Player.set_is_ai" title="Lien vers cette définition"></a></dt>
+<dd><p>Mark the player as AI-controlled.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.player.Player.set_pawn">
+<span class="sig-name descname"><span class="pre">set_pawn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pawn</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.player.Player.set_pawn" title="Lien vers cette définition"></a></dt>
+<dd><p>Add a pawn to the player’s list.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="pawn.html" class="btn btn-neutral float-left" title="Pawn" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="../ui/game_scene.html" class="btn btn-neutral float-right" title="GameScene" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Droits d'auteur 2026, Tours Groupe 1.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

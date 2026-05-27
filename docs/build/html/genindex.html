@@ -40,9 +40,15 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
-<li class="toctree-l1"><a class="reference internal" href="base_ai.html">BaseAI</a></li>
-<li class="toctree-l1"><a class="reference internal" href="game_scene.html">GameScene</a></li>
+              <p class="caption" role="heading"><span class="caption-text">Algo</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="algo/base_ai.html">BaseAI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/pawn.html">Pawn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/player.html">Player</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">UI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ui/game_scene.html">GameScene</a></li>
 </ul>
 
         </div>
@@ -84,25 +90,41 @@
  | <a href="#M"><strong>M</strong></a>
  | <a href="#O"><strong>O</strong></a>
  | <a href="#P"><strong>P</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
  | <a href="#U"><strong>U</strong></a>
  
 </div>
 <h2 id="_">_</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="base_ai.html#gameLogic.ai.base_ai.BaseAI.__board">__board (attribut gameLogic.ai.base_ai.BaseAI)</a>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.__board">__board (attribut gameLogic.ai.base_ai.BaseAI)</a>
 </li>
-      <li><a href="base_ai.html#gameLogic.ai.base_ai.BaseAI.__disk_value">__disk_value (attribut gameLogic.ai.base_ai.BaseAI)</a>
+      <li><a href="algo/player.html#gameLogic.player.Player.__dead">__dead (attribut gameLogic.player.Player)</a>
 </li>
-      <li><a href="base_ai.html#gameLogic.ai.base_ai.BaseAI.__gameManager">__gameManager (attribut gameLogic.ai.base_ai.BaseAI)</a>
+      <li><a href="algo/player.html#gameLogic.player.Player.__disk_list">__disk_list (attribut gameLogic.player.Player)</a>
+</li>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.__disk_value">__disk_value (attribut gameLogic.ai.base_ai.BaseAI)</a>
+</li>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.__gameManager">__gameManager (attribut gameLogic.ai.base_ai.BaseAI)</a>
+</li>
+      <li><a href="algo/player.html#gameLogic.player.Player.__id">__id (attribut gameLogic.player.Player)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="base_ai.html#gameLogic.ai.base_ai.BaseAI.__level">__level (attribut gameLogic.ai.base_ai.BaseAI)</a>
+      <li><a href="algo/player.html#gameLogic.player.Player.__is_ai">__is_ai (attribut gameLogic.player.Player)</a>
 </li>
-      <li><a href="base_ai.html#gameLogic.ai.base_ai.BaseAI.__player">__player (attribut gameLogic.ai.base_ai.BaseAI)</a>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.__level">__level (attribut gameLogic.ai.base_ai.BaseAI)</a>
 </li>
-      <li><a href="base_ai.html#gameLogic.ai.base_ai.BaseAI.__rules">__rules (attribut gameLogic.ai.base_ai.BaseAI)</a>
+      <li><a href="algo/player.html#gameLogic.player.Player.__pawn_list">__pawn_list (attribut gameLogic.player.Player)</a>
+</li>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.__player">__player (attribut gameLogic.ai.base_ai.BaseAI)</a>
+</li>
+      <li><a href="algo/pawn.html#gameLogic.pawn.Pawn.__player_id">__player_id (attribut gameLogic.pawn.Pawn)</a>
+</li>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.__rules">__rules (attribut gameLogic.ai.base_ai.BaseAI)</a>
+</li>
+      <li><a href="algo/pawn.html#gameLogic.pawn.Pawn.__tile">__tile (attribut gameLogic.pawn.Pawn)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -110,7 +132,7 @@
 <h2 id="B">B</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="base_ai.html#gameLogic.ai.base_ai.BaseAI">BaseAI (classe dans gameLogic.ai.base_ai)</a>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI">BaseAI (classe dans gameLogic.ai.base_ai)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -118,15 +140,21 @@
 <h2 id="C">C</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="base_ai.html#gameLogic.ai.base_ai.BaseAI.choose_best_pawn_and_tile_by_move">choose_best_pawn_and_tile_by_move() (méthode gameLogic.ai.base_ai.BaseAI)</a>
+      <li><a href="algo/player.html#gameLogic.player.Player.check_elimination">check_elimination() (méthode gameLogic.player.Player)</a>
 </li>
-      <li><a href="base_ai.html#gameLogic.ai.base_ai.BaseAI.choose_disk">choose_disk() (méthode gameLogic.ai.base_ai.BaseAI)</a>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.choose_best_pawn_and_tile_by_move">choose_best_pawn_and_tile_by_move() (méthode gameLogic.ai.base_ai.BaseAI)</a>
+</li>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.choose_disk">choose_disk() (méthode gameLogic.ai.base_ai.BaseAI)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="base_ai.html#gameLogic.ai.base_ai.BaseAI.choose_placement_tile">choose_placement_tile() (méthode gameLogic.ai.base_ai.BaseAI)</a>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.choose_placement_tile">choose_placement_tile() (méthode gameLogic.ai.base_ai.BaseAI)</a>
 </li>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.compute_grid_layout">compute_grid_layout() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="algo/player.html#gameLogic.player.Player.clear_disks">clear_disks() (méthode gameLogic.player.Player)</a>
+</li>
+      <li><a href="algo/player.html#gameLogic.player.Player.clear_pawns">clear_pawns() (méthode gameLogic.player.Player)</a>
+</li>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.compute_grid_layout">compute_grid_layout() (méthode ui.scenes.game.GameScene)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -134,27 +162,27 @@
 <h2 id="D">D</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.draw">draw() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.draw">draw() (méthode ui.scenes.game.GameScene)</a>
 </li>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.draw_dashed_line">draw_dashed_line() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.draw_dashed_line">draw_dashed_line() (méthode ui.scenes.game.GameScene)</a>
 </li>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.draw_footer">draw_footer() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.draw_footer">draw_footer() (méthode ui.scenes.game.GameScene)</a>
 </li>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.draw_header">draw_header() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.draw_header">draw_header() (méthode ui.scenes.game.GameScene)</a>
 </li>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.draw_hex_edges">draw_hex_edges() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.draw_hex_edges">draw_hex_edges() (méthode ui.scenes.game.GameScene)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.draw_hex_step">draw_hex_step() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.draw_hex_step">draw_hex_step() (méthode ui.scenes.game.GameScene)</a>
 </li>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.draw_icon_btn">draw_icon_btn() (méthode statique ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.draw_icon_btn">draw_icon_btn() (méthode statique ui.scenes.game.GameScene)</a>
 </li>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.draw_left_panel">draw_left_panel() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.draw_left_panel">draw_left_panel() (méthode ui.scenes.game.GameScene)</a>
 </li>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.draw_quit_popup">draw_quit_popup() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.draw_quit_popup">draw_quit_popup() (méthode ui.scenes.game.GameScene)</a>
 </li>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.draw_right_panel">draw_right_panel() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.draw_right_panel">draw_right_panel() (méthode ui.scenes.game.GameScene)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -162,7 +190,11 @@
 <h2 id="E">E</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="base_ai.html#gameLogic.ai.base_ai.BaseAI.evaluate_move">evaluate_move() (méthode gameLogic.ai.base_ai.BaseAI)</a>
+      <li><a href="algo/player.html#gameLogic.player.Player.eliminate">eliminate() (méthode gameLogic.player.Player)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.evaluate_move">evaluate_move() (méthode gameLogic.ai.base_ai.BaseAI)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -174,20 +206,46 @@
     gameLogic.ai.base_ai
 
       <ul>
-        <li><a href="base_ai.html#module-gameLogic.ai.base_ai">module</a>
+        <li><a href="algo/base_ai.html#module-gameLogic.ai.base_ai">module</a>
 </li>
       </ul></li>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene">GameScene (classe dans ui.scenes.game)</a>
+      <li>
+    gameLogic.pawn
+
+      <ul>
+        <li><a href="algo/pawn.html#module-gameLogic.pawn">module</a>
+</li>
+      </ul></li>
+      <li>
+    gameLogic.player
+
+      <ul>
+        <li><a href="algo/player.html#module-gameLogic.player">module</a>
+</li>
+      </ul></li>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene">GameScene (classe dans ui.scenes.game)</a>
+</li>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.get_best_tiles_close_to_hole">get_best_tiles_close_to_hole() (méthode statique gameLogic.ai.base_ai.BaseAI)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="base_ai.html#gameLogic.ai.base_ai.BaseAI.get_best_tiles_close_to_hole">get_best_tiles_close_to_hole() (méthode statique gameLogic.ai.base_ai.BaseAI)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.get_click_tile">get_click_tile() (méthode ui.scenes.game.GameScene)</a>
 </li>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.get_click_tile">get_click_tile() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="algo/player.html#gameLogic.player.Player.get_disk_list">get_disk_list() (méthode gameLogic.player.Player)</a>
 </li>
-      <li><a href="base_ai.html#gameLogic.ai.base_ai.BaseAI.get_neighbors">get_neighbors() (méthode gameLogic.ai.base_ai.BaseAI)</a>
+      <li><a href="algo/player.html#gameLogic.player.Player.get_id">get_id() (méthode gameLogic.player.Player)</a>
 </li>
-      <li><a href="base_ai.html#gameLogic.ai.base_ai.BaseAI.get_tiles_close_to_hole">get_tiles_close_to_hole() (méthode gameLogic.ai.base_ai.BaseAI)</a>
+      <li><a href="algo/player.html#gameLogic.player.Player.get_is_ai">get_is_ai() (méthode gameLogic.player.Player)</a>
+</li>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.get_neighbors">get_neighbors() (méthode gameLogic.ai.base_ai.BaseAI)</a>
+</li>
+      <li><a href="algo/player.html#gameLogic.player.Player.get_pawn_list">get_pawn_list() (méthode gameLogic.player.Player)</a>
+</li>
+      <li><a href="algo/pawn.html#gameLogic.pawn.Pawn.get_player">get_player() (méthode gameLogic.pawn.Pawn)</a>
+</li>
+      <li><a href="algo/pawn.html#gameLogic.pawn.Pawn.get_tile">get_tile() (méthode gameLogic.pawn.Pawn)</a>
+</li>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.get_tiles_close_to_hole">get_tiles_close_to_hole() (méthode gameLogic.ai.base_ai.BaseAI)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -195,11 +253,11 @@
 <h2 id="H">H</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.handle_disk_click">handle_disk_click() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.handle_disk_click">handle_disk_click() (méthode ui.scenes.game.GameScene)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.handle_event">handle_event() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.handle_event">handle_event() (méthode ui.scenes.game.GameScene)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -207,7 +265,11 @@
 <h2 id="I">I</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="base_ai.html#gameLogic.ai.base_ai.BaseAI.init">init() (méthode gameLogic.ai.base_ai.BaseAI)</a>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.init">init() (méthode gameLogic.ai.base_ai.BaseAI)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="algo/player.html#gameLogic.player.Player.is_eliminated">is_eliminated() (méthode gameLogic.player.Player)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -215,7 +277,7 @@
 <h2 id="L">L</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.load_assets">load_assets() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.load_assets">load_assets() (méthode ui.scenes.game.GameScene)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -227,9 +289,13 @@
     module
 
       <ul>
-        <li><a href="base_ai.html#module-gameLogic.ai.base_ai">gameLogic.ai.base_ai</a>
+        <li><a href="algo/base_ai.html#module-gameLogic.ai.base_ai">gameLogic.ai.base_ai</a>
 </li>
-        <li><a href="game_scene.html#module-ui.scenes.game">ui.scenes.game</a>
+        <li><a href="algo/pawn.html#module-gameLogic.pawn">gameLogic.pawn</a>
+</li>
+        <li><a href="algo/player.html#module-gameLogic.player">gameLogic.player</a>
+</li>
+        <li><a href="ui/game_scene.html#module-ui.scenes.game">ui.scenes.game</a>
 </li>
       </ul></li>
   </ul></td>
@@ -238,7 +304,7 @@
 <h2 id="O">O</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.on_resume">on_resume() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.on_resume">on_resume() (méthode ui.scenes.game.GameScene)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -246,11 +312,39 @@
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.process_phase">process_phase() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="algo/pawn.html#gameLogic.pawn.Pawn">Pawn (classe dans gameLogic.pawn)</a>
+</li>
+      <li><a href="algo/player.html#gameLogic.player.Player">Player (classe dans gameLogic.player)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.px">px() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.process_phase">process_phase() (méthode ui.scenes.game.GameScene)</a>
+</li>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.px">px() (méthode ui.scenes.game.GameScene)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="algo/player.html#gameLogic.player.Player.remove_pawn">remove_pawn() (méthode gameLogic.player.Player)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="algo/player.html#gameLogic.player.Player.set_disk">set_disk() (méthode gameLogic.player.Player)</a>
+</li>
+      <li><a href="algo/player.html#gameLogic.player.Player.set_is_ai">set_is_ai() (méthode gameLogic.player.Player)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="algo/player.html#gameLogic.player.Player.set_pawn">set_pawn() (méthode gameLogic.player.Player)</a>
+</li>
+      <li><a href="algo/pawn.html#gameLogic.pawn.Pawn.set_tile">set_tile() (méthode gameLogic.pawn.Pawn)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -262,12 +356,12 @@
     ui.scenes.game
 
       <ul>
-        <li><a href="game_scene.html#module-ui.scenes.game">module</a>
+        <li><a href="ui/game_scene.html#module-ui.scenes.game">module</a>
 </li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="game_scene.html#ui.scenes.game.GameScene.update">update() (méthode ui.scenes.game.GameScene)</a>
+      <li><a href="ui/game_scene.html#ui.scenes.game.GameScene.update">update() (méthode ui.scenes.game.GameScene)</a>
 </li>
   </ul></td>
 </tr></table>
