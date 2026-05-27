@@ -1,28 +1,67 @@
 class ActionRules:
+    """
+    Defines the rules for moving tokens on the hexagonal grid.
+
+    Manages the calculation of possible movements from a tile, by keeping
+    counting the value of the disc played, restricted spaces, holes
+    and the number of players.
+
+    Attributes:
+        __board (list): The current game board.
+        __player_count (int): Number of players in the game.
+        __directions (list): The six hexagonal axial directions.
+    """
     def __init__(self, board, player_count):
+        """
+        Initializes the rules with the board and the number of players.
+
+        Args:
+            board (list): The game board.
+            player_count (int): Number of players.
+        """
         self.__board = board
         self.__player_count = player_count
+
+        # The six axial directions of a hexagonal grid
         self.__directions = [
             (+1, -1, 0), (+1, 0, -1), (0, +1, -1),
             (-1, +1, 0), (-1, 0, +1), (0, -1, +1)
         ]
 
-    # Obtien la tile de board et vérifie si elle est dans la liste
     def get_tile(self,q,r,s):
+        """
+        Find and return the tile corresponding to the given axial coordinates.
+
+        Args:
+            q (int): Axial coordinate q.
+            r (int): Axial coordinate r.
+            s (int): Axial coordinate s.
+        """
         for row in self.__board:
             for tile in row:
                 if tile.get_qrs() == (q, r, s):
                     return tile
         return None
 
-    # Vérifie si le mouvement vers le trou est autorisé
     def can_enter_hole(self, target_tile, crossed_restricted):
+        """
+        Vérifie si un pion est autorisé à entrer dans un trou.
+
+        En mode 2 joueurs, un pion ne peut pas entrer dans un trou
+        si son chemin a traversé une case restreinte.
+
+        Args:
+            target_tile (Tile): La tuile cible du mouvement.
+            crossed_restricted (bool): True si le chemin a croisé une case restreinte.
+
+        Returns:
+            bool: True if entry into the hole is allowed, False otherwise.
+        """
         if self.__player_count == 2:
             if target_tile.get_hole() and crossed_restricted:
                 return False
         return True
 
-    # Mets dans une liste tous les moves faisable par le pion
     def possible_moves(self, start_tile, disk_value):
 
         q, r, s = start_tile.get_qrs()
@@ -65,7 +104,6 @@ class ActionRules:
         return possible_tiles
 
 
-    # Vérifie si le pion peut être choisi par le joueur
     def selectPawn(self, pawn, player, disk_value):
         if pawn.get_player() != player.get_id():
             return False
@@ -74,7 +112,6 @@ class ActionRules:
         return moves > 0
 
 
-    # Vérifie si le joueur peut passer son tour
     def must_pass_turn(self, player, disk_value):
         for pawn in player.get_pawn_list():
             tile = pawn.get_tile()

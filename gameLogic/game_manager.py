@@ -4,7 +4,6 @@ from gameLogic.player import Player
 from gameLogic.core.action_rules import ActionRules
 from gameLogic.pawn import Pawn
 from gameLogic.ai.base_ai import BaseAI
-import time
 
 class GameManager:
     def __init__(self, game_mode, n_players, n_boards, version, level):
