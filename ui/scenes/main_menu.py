@@ -3,7 +3,26 @@ from ui.scenes.base_scene import BaseScene
 
 
 class MainMenuScene(BaseScene):
+    """
+    Main menu scene of the game.
+
+    Displays the main navigation buttons: play, themes, settings,
+    credits and guide. Each button redirects to its corresponding scene.
+
+    The back button exits the game.
+
+    Attributes:
+        __btn_texts (list): Translated labels for the menu buttons.
+        __btn_rects (list): Button collision rectangles.
+        __btn_offsets (list): Animation offsets for each button.
+    """
     def __init__(self, director):
+        """
+        Initializes the main menu scene with its navigation buttons.
+
+        Args:
+            director: The director managing the navigation between scenes.
+        """
         super().__init__(director)
 
         self.__btn_texts = [self._director.trad.get_ui_word("play"), self._director.trad.get_ui_word("themes"),
@@ -12,11 +31,28 @@ class MainMenuScene(BaseScene):
         self.__btn_offsets = [0.0] * len(self.__btn_texts)
 
     def activate(self, i):
+        """
+        Activates the menu button at the given index.
+
+        Args:
+            i (int): Index of the button in __btn_texts.
+        """
         scenes = ["version", "themes", "settings", "credits", "guide"]
         if 0 <= i < len(scenes):
             self._director.change_scene(scenes[i])
 
     def handle_event(self, event):
+        """
+        Handles mouse and keyboard interactions on the main menu.
+
+        Left click: activates the selected menu button or exits the game
+        with the back button.
+        Keyboard navigation uses nav_key() and activate().
+        Escape exits the game.
+
+        Args:
+            event (pygame.event): Pygame event to process.
+        """
         if event.type == pygame.MOUSEBUTTONDOWN:
             mouse_pos = event.pos
             for i, rect in enumerate(self.__btn_rects):
@@ -49,6 +85,15 @@ class MainMenuScene(BaseScene):
             self._director.set_running_f()
 
     def draw(self, screen):
+        """
+        Draw the main menu scene.
+
+        Displays the animated background, the title, all menu buttons
+        and the exit button.
+
+        Args:
+            screen (pygame.Surface): Main rendering surface.
+        """
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, "MENU")
 

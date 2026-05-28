@@ -5,7 +5,27 @@ from ui.scenes.base_scene import BaseScene
 
 
 class LoadingScene(BaseScene):
+    """
+    Loading transition scene before launching the game.
+
+    Displays a short animated transition with a background zoom,
+    a black fade effect and a loading text animation before
+    redirecting to the main game scene.
+
+    Attributes:
+        __timer (int): Global timer used for scene transitions.
+        __phase (str): Current loading phase ("zoom", "black", "wait", "launch").
+        __black_alpha (int): Alpha value of the black fade overlay.
+        __dot_timer (int): Timer controlling the loading dots animation.
+        __dot_count (int): Current number of animated loading dots.
+    """
     def __init__(self, director):
+        """
+        Initializes the loading scene and its animation variables.
+
+        Args:
+            director: The director managing the navigation between scenes.
+        """
         super().__init__(director)
         self.__timer = 0
         self.__phase = "zoom"
@@ -14,9 +34,24 @@ class LoadingScene(BaseScene):
         self.__dot_count = 0
 
     def handle_event(self, event):
+        """
+        No interaction is available during the loading scene.
+
+        Args:
+            event (pygame.event): Pygame event to process.
+        """
         pass
 
     def update(self):
+        """
+        Updates the loading animation phases and transitions.
+
+        Phase sequence:
+            - "zoom": animated background zoom
+            - "black": progressive black fade overlay
+            - "wait": loading text animation
+            - "launch": starts the game scene
+        """
         self.__timer += 1
 
         if self.__phase == "zoom":
@@ -42,6 +77,15 @@ class LoadingScene(BaseScene):
             self._director.change_scene("game")
 
     def draw(self, screen):
+        """
+        Draw the loading transition scene.
+
+        Displays the animated background and the loading text
+        during the waiting phase.
+
+        Args:
+            screen (pygame.Surface): Main rendering surface.
+        """
         w, h = screen.get_size()
         self._utils.zoom_in_background(screen, "BG_cover")
 

@@ -3,13 +3,46 @@ from ui.scenes.base_scene import BaseScene
 
 
 class CreditsScene(BaseScene):
+    """
+    Credits scene of the game.
+
+    Displays the project credits, contributors, technical stack,
+    graphical themes and acknowledgements in a scrollable interface.
+
+    The player can scroll using the mouse wheel or keyboard arrows.
+    The back button returns to the main menu.
+
+    Attributes:
+        __scroll_y (int): Current vertical scroll offset.
+        __content (list): Formatted credits content displayed on screen.
+        __max_scroll (int): Maximum scrollable height.
+    """
     def __init__(self, director):
+        """
+        Initializes the credits scene and builds the credits content.
+
+        Args:
+            director: The director managing the navigation between scenes.
+        """
         super().__init__(director)
         self.__scroll_y   = 0
-        self.__content  = self.__build_content()
+        self.__content  = self.build_content()
         self.__max_scroll = 0
 
-    def __build_content(self):
+    def build_content(self):
+        """
+        Builds the formatted credits content list.
+
+        Each entry contains:
+            - font
+            - displayed text
+            - text color
+            - top margin
+            - left margin
+
+        Returns:
+            list: Formatted credits entries.
+        """
         cfg = self._ui_config
 
         white = cfg.white_color_100
@@ -18,7 +51,7 @@ class CreditsScene(BaseScene):
         gold = cfg.color_gold
         dim = cfg.text_dim
 
-        # (font, texte, couleur, margin_top, margin_left)
+        # (font, text, color, margin_top, margin_left)
         return [
             (cfg.font_btn, self._director.trad.get_credit_trans('original_game'), gold, 0, 0),
             (cfg.font_phase, self._director.trad.get_credit_trans('tpc'), white, 8, 0),
@@ -101,6 +134,15 @@ class CreditsScene(BaseScene):
         ]
 
     def handle_event(self, event):
+        """
+        Handles mouse and keyboard interactions on the credits scene.
+
+        Mouse wheel or arrow keys scroll the credits vertically.
+        The back button and Escape key return to the main menu.
+
+        Args:
+            event (pygame.event): Pygame event to process.
+        """
         if event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 4:
                 self.__scroll_y = max(0, self.__scroll_y - 24)
@@ -122,6 +164,15 @@ class CreditsScene(BaseScene):
                 self._director.change_scene("main")
 
     def draw(self, screen):
+        """
+        Draw the credits' scene.
+
+        Displays the animated background, title, scrollable credits content,
+        a scroll indicator and the back button.
+
+        Args:
+            screen (pygame.Surface): Main rendering surface.
+        """
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, "CREDITS")
 
@@ -141,13 +192,13 @@ class CreditsScene(BaseScene):
             screen.blit(surf, surf.get_rect(topleft=(cx + ml, y)))
             y += surf.get_height() + 4
 
-        # Hauteur totale scrollable
+        # Total scrollable height
         content_bottom = y + self.__scroll_y
         self.__max_scroll = max(0, content_bottom - bottom)
 
         screen.set_clip(None)
 
-        # Indicateur de scroll si contenu tronqué
+        # Scroll indicator
         if self.__max_scroll > 0:
             pct = self.__scroll_y / self.__max_scroll
             bh = max(40, int((bottom - top) * (bottom - top) / (content_bottom - top)))

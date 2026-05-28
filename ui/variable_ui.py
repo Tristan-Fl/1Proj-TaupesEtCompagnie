@@ -191,15 +191,14 @@ class UIConfig:
             'BG_game': f'{base}/backgrounds/game.png',
             'BG_player': f'{base}/backgrounds/player.png',
             'BG_sad': f'{base}/backgrounds/sad.png',
+            "BG_win": f'{base}/backgrounds/win.png',
             'quit': f'ui/assets/arrow-right-from-bracket-solid.png',
             'set': f'ui/assets/gear-solid.png',
             'B1': f'{base}/boards/B1.png',
             'B2': f'{base}/boards/B2.png',
             'B3': f'{base}/boards/B3.png',
             'B4': f'{base}/boards/B4.png',
-            'custom': f'{base}/boards/custom.png',
-            'win_classic': f'{base}/win_classic.png',
-            'win_spy': f'{base}/win_spy.png',
+            'custom': f'{base}/boards/custom.png'
 
         }
 
