@@ -9,13 +9,14 @@ class OrientationScene(BaseScene):
         super().__init__(director)
 
         cfg_ui_config = self._director.ui_config
+        cfg = director.game_config
 
         self.__network = NetworkScene(director)
 
         self.__font_val = pygame.font.Font(None, 36)
         self.__font_label = pygame.font.Font(None, 30)
 
-        self.__n_boards = 4
+        self.__n_boards = cfg.get("boards")
         self.__rotations = [0] * self.__n_boards
 
         self.__btn_labels = [self._director.trad.get_ui_word('play'), self._director.trad.get_ui_word('randomize')]
@@ -32,7 +33,15 @@ class OrientationScene(BaseScene):
     def load_board_images(self):
         images = []
         for i in range(1, self.__n_boards + 1):
-            path = self._director.ui_config.asset_files[f'B{i}']
+            if self.__n_boards > 4:
+                if i > 4:
+                    y = random.randrange(1,4)
+                    path = self._director.ui_config.asset_files[f'B{y}']
+                else :
+                    path = self._director.ui_config.asset_files[f'B{i}']
+
+            else :
+                path = self._director.ui_config.asset_files[f'B{i}']
             if os.path.isfile(path):
                 images.append(pygame.image.load(path).convert_alpha())
             else:
@@ -96,7 +105,13 @@ class OrientationScene(BaseScene):
         cfg = self._ui_config
         w, h = screen.get_size()
         mouse = pygame.mouse.get_pos()
-        arrow_w = 44
+
+        # Met à jour le nombre de plateaux si la config a changé
+        current_n_boards = self._director.game_config.get("boards")
+        if current_n_boards != self.__n_boards:
+            self.__n_boards = current_n_boards
+            self.__rotations = [0] * self.__n_boards
+            self.__board_images = self.load_board_images()
 
         self._utils.display_title(screen, self._director.trad.get_ui_word('orientation'))
 
@@ -112,41 +127,88 @@ class OrientationScene(BaseScene):
         self.draw_back_btn(screen)
 
         # Zone des plateaux : commence sous les boutons
-        start_y = int(h * cfg.spaceTilte)
         buttons_h = len(self.__btn_labels) * (cfg.btn_h + cfg.spacing)
-        boards_top = start_y + buttons_h + cfg.spacing * 2
+        boards_top = int(h * cfg.spaceTilte) + buttons_h + cfg.spacing * 2
         back_y = h - cfg.btn_h - 30
-        available_w = w - cfg.margin_left - 20
-        cell_w = available_w // self.__n_boards
         available_h = back_y - boards_top - cfg.spacing
-        hex_size = max(min(cell_w // 2 - arrow_w - 16, available_h // 2 - 40), 10)
 
-        self.__btn_left_rects  = []
+        if self.__n_boards >= 5:
+            cols, rows = 3, 2
+            grid_w = int(w * 0.70)
+            grid_x = int(w * 0.25)
+            row_gap = 100
+        else:
+            cols, rows = self.__n_boards, 1
+            grid_w = w - cfg.margin_left - 20
+            grid_x = cfg.margin_left
+            row_gap = 0
+
+        cell_w = grid_w // cols
+        cell_h = available_h // rows
+
+        self.__btn_left_rects = []
         self.__btn_right_rects = []
 
         for i in range(self.__n_boards):
-            cx = cfg.margin_left + i * cell_w + cell_w // 2
-            cy = boards_top + available_h // 2
+            row = i // cols
+            col = i % cols
 
-            self.draw_board_preview(screen, cx, cy - 20, hex_size, self.__rotations[i], i)
+            cx = int(grid_x + col * cell_w + cell_w // 2)
+            block_y_offset = -60
+            cy = int(boards_top + row * cell_h + cell_h // 2 + row * row_gap + block_y_offset)
 
-            lbl = self.__font_label.render(f"{self._director.trad.get_ui_word('board')} {i + 1}", True, cfg.white_color_100)
-            screen.blit(lbl, lbl.get_rect(centerx=cx, top=cy + hex_size - 10))
+            arrow_w = 44
+            # Ajuste la taille et le placement pour le mode sur 2 lignes
+            if rows == 2:
+                hex_size = max(min(cell_w // 2 - 26, cell_h // 2 - 22), 10)
+                preview_size = int(hex_size * 1.80)
 
-            val = self.__font_val.render(f"{self.__rotations[i] * 60}°", True, cfg.white_color_100)
-            screen.blit(val, val.get_rect(centerx=cx, top=cy + hex_size + 14))
+                preview_y = cy - 30
+                label_y = preview_y + preview_size + 6
+                value_y = label_y + 34
 
-            left_rect  = pygame.Rect(cx - hex_size - arrow_w, cy - 40, arrow_w, 40)
-            right_rect = pygame.Rect(cx + hex_size, cy - 40, arrow_w, 40)
+                left_rect = pygame.Rect(int(cx - preview_size - arrow_w + 8), int(preview_y - 18), arrow_w, 40)
+                right_rect = pygame.Rect(int(cx + preview_size - 8), int(preview_y - 18), arrow_w, 40)
+            else:
+                hex_size = max(min(cell_w // 2 - arrow_w - 16, cell_h // 2 - 45), 10)
+                preview_size = hex_size
+
+                preview_y = cy - 20
+                label_y = cy + hex_size - 10
+                value_y = cy + hex_size + 14
+
+                left_rect = pygame.Rect(int(cx - hex_size - arrow_w), int(cy - 40), arrow_w, 40)
+                right_rect = pygame.Rect(int(cx + hex_size), int(cy - 40), arrow_w, 40)
+            # Dessin du plateau
+            self.draw_board_preview(screen, cx, preview_y, preview_size, self.__rotations[i], i)
+
+            # Texte du nom du plateau
+            lbl = self.__font_label.render(
+                f"{self._director.trad.get_ui_word('board')} {i + 1}",
+                True,
+                cfg.white_color_100
+            )
+            screen.blit(lbl, lbl.get_rect(centerx=cx, top=int(label_y)))
+
+            # Texte de la rotation
+            val = self.__font_val.render(
+                f"{self.__rotations[i] * 60}°",
+                True,
+                cfg.white_color_100
+            )
+            screen.blit(val, val.get_rect(centerx=cx, top=int(value_y)))
+
             self.__btn_left_rects.append(left_rect)
             self.__btn_right_rects.append(right_rect)
 
+            # Flèche gauche
             if left_rect.collidepoint(mouse):
                 pygame.draw.rect(screen, cfg.white_color_100, left_rect, 2, border_radius=6)
-            arrow = self._ui_config.font_btn.render("<", True, cfg.white_color_100)
-            screen.blit(arrow, arrow.get_rect(center=left_rect.center))
+            arrow_left = self._ui_config.font_btn.render("<", True, cfg.white_color_100)
+            screen.blit(arrow_left, arrow_left.get_rect(center=left_rect.center))
 
+            # Flèche droite
             if right_rect.collidepoint(mouse):
                 pygame.draw.rect(screen, cfg.white_color_100, right_rect, 2, border_radius=6)
-            arrow = self._ui_config.font_btn.render(">", True, cfg.white_color_100)
-            screen.blit(arrow, arrow.get_rect(center=right_rect.center))
+            arrow_right = self._ui_config.font_btn.render(">", True, cfg.white_color_100)
+            screen.blit(arrow_right, arrow_right.get_rect(center=right_rect.center))
