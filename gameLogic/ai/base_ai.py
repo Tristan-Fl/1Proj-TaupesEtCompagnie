@@ -117,7 +117,7 @@ class BaseAI:
 
         score = 0
         if tile.get_hole():
-            score += 1000
+            score += 10000
         if tile.get_special() :
             score += 5
         if tile in tiles_holes and self.__level in ("medium", "hard"):
