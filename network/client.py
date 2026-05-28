@@ -11,7 +11,7 @@ class LobbyClient:
     via a dedicated thread, and maintains the status of the lobby and the current game.
 
     Communication with the server uses JSON messages delimited by
-    line breaks ('\n').
+    line breaks (``'\\n'``).
 
     Attributes:
         __host (str): IP address or hostname of the server.
@@ -159,10 +159,11 @@ class LobbyClient:
        Processes a JSON message received from the server and updates the state of the client.
 
        Managed message types:
-           ``lobby`` : Updates the player list and lobby state.
-           ``player_assignment`` : Saves the index assigned to this client.
-           ``game_state``: Updates the current game state and last known state.
-           ``kicked` : Marks the customer as expelled and disconnects.
+
+        - ``lobby``: Updates the player list and lobby state.
+        - ``player_assignment``: Saves the index assigned to this client.
+        - ``game_state``: Updates the current game state and last known state.
+        - ``kicked``: Marks the customer as expelled and disconnects.
 
        Args:
            msg (dict): Deserialized JSON message received from server.

@@ -1,0 +1,323 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audio Manager &mdash; Documentation 1Proj Taupes Et Compagnie v1.0.0-rc.1</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=3b121d8b"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=e6b791cb"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Recherche" href="search.html" />
+    <link rel="next" title="Hex render" href="hex.html" />
+    <link rel="prev" title="Welcome" href="ui/welcome.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            1Proj Taupes Et Compagnie
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Algo</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="algo/base_ai.html">BaseAI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/pawn.html">Pawn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/player.html">Player</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/tile.html">Tile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algo/game_manager.html">Game Manager</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Network</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="network/client.html">Client Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="network/server.html">Server Network</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">UI</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ui/base_scene.html">Base Scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/credits.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/custom.html">Custom</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/game.html">Game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/game_scene.html">GameScene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/guide.html">Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/loding.html">Loading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/main_menu.html">Main menu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/mode.html">Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/network.html">Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/orientation.html">Orientation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/players.html">Players</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/settings_ia.html">Settings IA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/themes.html">Themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/version.html">Version</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/victory.html">Victory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ui/welcome.html">Welcome</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Audio Manager</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ui.audio_manager.AudioManager"><code class="docutils literal notranslate"><span class="pre">AudioManager</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ui.audio_manager.AudioManager.__director"><code class="docutils literal notranslate"><span class="pre">AudioManager.__director</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.audio_manager.AudioManager.__utils"><code class="docutils literal notranslate"><span class="pre">AudioManager.__utils</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.audio_manager.AudioManager.__music_volume"><code class="docutils literal notranslate"><span class="pre">AudioManager.__music_volume</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.audio_manager.AudioManager.__sfx_volume"><code class="docutils literal notranslate"><span class="pre">AudioManager.__sfx_volume</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.audio_manager.AudioManager.__current_music"><code class="docutils literal notranslate"><span class="pre">AudioManager.__current_music</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.audio_manager.AudioManager.__sounds"><code class="docutils literal notranslate"><span class="pre">AudioManager.__sounds</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.audio_manager.AudioManager.get_music_volume"><code class="docutils literal notranslate"><span class="pre">AudioManager.get_music_volume()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.audio_manager.AudioManager.get_sfx_volume"><code class="docutils literal notranslate"><span class="pre">AudioManager.get_sfx_volume()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.audio_manager.AudioManager.load_sounds"><code class="docutils literal notranslate"><span class="pre">AudioManager.load_sounds()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.audio_manager.AudioManager.play_music"><code class="docutils literal notranslate"><span class="pre">AudioManager.play_music()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.audio_manager.AudioManager.play_sfx"><code class="docutils literal notranslate"><span class="pre">AudioManager.play_sfx()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.audio_manager.AudioManager.set_music_volume"><code class="docutils literal notranslate"><span class="pre">AudioManager.set_music_volume()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.audio_manager.AudioManager.set_sfx_volume"><code class="docutils literal notranslate"><span class="pre">AudioManager.set_sfx_volume()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.audio_manager.AudioManager.stop_music"><code class="docutils literal notranslate"><span class="pre">AudioManager.stop_music()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="hex.html">Hex render</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">1Proj Taupes Et Compagnie</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Audio Manager</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/audio.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-ui.audio_manager">
+<span id="audio-manager"></span><h1>Audio Manager<a class="headerlink" href="#module-ui.audio_manager" title="Lien vers cette rubrique"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="ui.audio_manager.AudioManager">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ui.audio_manager.</span></span><span class="sig-name descname"><span class="pre">AudioManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">director</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.audio_manager.AudioManager" title="Lien vers cette définition"></a></dt>
+<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Audio manager of the game.</p>
+<p>Handles background music, sound effects,
+audio loading and volume management.</p>
+<p>Sound effects are automatically loaded during initialization
+and can be played by name.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.audio_manager.AudioManager.__director">
+<span class="sig-name descname"><span class="pre">__director</span></span><a class="headerlink" href="#ui.audio_manager.AudioManager.__director" title="Lien vers cette définition"></a></dt>
+<dd><p>Reference to the main director.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.audio_manager.AudioManager.__utils">
+<span class="sig-name descname"><span class="pre">__utils</span></span><a class="headerlink" href="#ui.audio_manager.AudioManager.__utils" title="Lien vers cette définition"></a></dt>
+<dd><p>Utility manager used for asset paths.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.audio_manager.AudioManager.__music_volume">
+<span class="sig-name descname"><span class="pre">__music_volume</span></span><a class="headerlink" href="#ui.audio_manager.AudioManager.__music_volume" title="Lien vers cette définition"></a></dt>
+<dd><p>Current background music volume.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.audio_manager.AudioManager.__sfx_volume">
+<span class="sig-name descname"><span class="pre">__sfx_volume</span></span><a class="headerlink" href="#ui.audio_manager.AudioManager.__sfx_volume" title="Lien vers cette définition"></a></dt>
+<dd><p>Current sound effects volume.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.audio_manager.AudioManager.__current_music">
+<span class="sig-name descname"><span class="pre">__current_music</span></span><a class="headerlink" href="#ui.audio_manager.AudioManager.__current_music" title="Lien vers cette définition"></a></dt>
+<dd><p>Currently playing music path.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.audio_manager.AudioManager.__sounds">
+<span class="sig-name descname"><span class="pre">__sounds</span></span><a class="headerlink" href="#ui.audio_manager.AudioManager.__sounds" title="Lien vers cette définition"></a></dt>
+<dd><p>Loaded sound effects indexed by name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.audio_manager.AudioManager.get_music_volume">
+<span class="sig-name descname"><span class="pre">get_music_volume</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ui.audio_manager.AudioManager.get_music_volume" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the current music volume.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Renvoie<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Current music volume.</p>
+</dd>
+<dt class="field-even">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.audio_manager.AudioManager.get_sfx_volume">
+<span class="sig-name descname"><span class="pre">get_sfx_volume</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ui.audio_manager.AudioManager.get_sfx_volume" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the current sound effects volume.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Renvoie<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Current sound effects volume.</p>
+</dd>
+<dt class="field-even">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.audio_manager.AudioManager.load_sounds">
+<span class="sig-name descname"><span class="pre">load_sounds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ui.audio_manager.AudioManager.load_sounds" title="Lien vers cette définition"></a></dt>
+<dd><p>Loads all sound effects used by the game.</p>
+<p>Each sound is loaded from the assets folder,
+assigned its default volume and stored in __sounds.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.audio_manager.AudioManager.play_music">
+<span class="sig-name descname"><span class="pre">play_music</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rel_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loops</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.audio_manager.AudioManager.play_music" title="Lien vers cette définition"></a></dt>
+<dd><p>Plays background music from the given relative path.</p>
+<p>Prevents restarting the same music if it is already playing.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>rel_path</strong> (<em>str</em>) – Relative path of the music file.</p></li>
+<li><p><strong>loops</strong> (<em>int</em>) – Number of playback loops (-1 for infinite loop).</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.audio_manager.AudioManager.play_sfx">
+<span class="sig-name descname"><span class="pre">play_sfx</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.audio_manager.AudioManager.play_sfx" title="Lien vers cette définition"></a></dt>
+<dd><p>Plays a sound effect by name.</p>
+<p>Sound effects are disabled during multiplayer network scenes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<em>str</em>) – Name of the sound effect to play.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.audio_manager.AudioManager.set_music_volume">
+<span class="sig-name descname"><span class="pre">set_music_volume</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">volume</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.audio_manager.AudioManager.set_music_volume" title="Lien vers cette définition"></a></dt>
+<dd><p>Updates the background music volume.</p>
+<p>The volume value is automatically clamped
+between 0.0 and 1.0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>volume</strong> (<em>float</em>) – New music volume.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.audio_manager.AudioManager.set_sfx_volume">
+<span class="sig-name descname"><span class="pre">set_sfx_volume</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">volume</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.audio_manager.AudioManager.set_sfx_volume" title="Lien vers cette définition"></a></dt>
+<dd><p>Updates the sound effects volume.</p>
+<p>The volume value is automatically clamped
+between 0.0 and 1.0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>volume</strong> (<em>float</em>) – New sound effects volume.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.audio_manager.AudioManager.stop_music">
+<span class="sig-name descname"><span class="pre">stop_music</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ui.audio_manager.AudioManager.stop_music" title="Lien vers cette définition"></a></dt>
+<dd><p>Stops the currently playing background music.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="ui/welcome.html" class="btn btn-neutral float-left" title="Welcome" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="hex.html" class="btn btn-neutral float-right" title="Hex render" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Droits d'auteur 2026, Tours Groupe 1.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

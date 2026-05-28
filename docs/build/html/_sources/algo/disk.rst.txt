@@ -1,7 +1,7 @@
 Disk
-======
+====
 
-.. automodule:: gameLogic.core.disk
+.. automodule:: gameLogic.disk
    :members:
    :undoc-members:
    :show-inheritance:

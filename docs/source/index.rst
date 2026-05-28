@@ -8,20 +8,78 @@
 
 Projet de jeu de plateau hexagonal en Python/Pygame, SUPINFO Tours Groupe 1.
 
+.. toctree::
+   :maxdepth: 1
+   :caption: Introduction
+
+   intro/choix_techniques
+   intro/installation
 
 .. toctree::
    :maxdepth: 1
-   :caption: Algo
+   :caption: Manuel du jeu
 
-   algo/hex_render
-   algo/game_manager
-   algo/base_ai
+   manual/regles
+   manual/lancer
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Architecture (UML)
+
+   uml/architecture
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Modèle de données
+
+   algo/tile
    algo/pawn
+   algo/disk
    algo/player
+   algo/game_manager
 
 .. toctree::
    :maxdepth: 1
-   :caption: UI
+   :caption: Moteur de jeu
 
-   ui/game_scene
+   hex
+   algo/base_ai
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Réseau
+
+   network/server
+   network/client
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Interface graphique
+
+   variable_ui
+   utils
    ui/base_scene
+   ui/welcome
+   ui/main_menu
+   ui/mode
+   ui/version
+   ui/players
+   ui/orientation
+   ui/custom
+   ui/network
+   ui/settings
+   ui/settings_ia
+   ui/themes
+   ui/game_scene
+   ui/game
+   ui/victory
+   ui/guide
+   ui/credits
+   ui/loding
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Bonus
+
+   audio
+   translation

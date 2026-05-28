@@ -1,0 +1,291 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victory &mdash; Documentation 1Proj Taupes Et Compagnie v1.0.0-rc.1</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b121d8b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Welcome" href="welcome.html" />
+    <link rel="prev" title="Version" href="version.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            1Proj Taupes Et Compagnie
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Algo</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/base_ai.html">BaseAI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/pawn.html">Pawn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/player.html">Player</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/tile.html">Tile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/game_manager.html">Game Manager</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Network</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../network/client.html">Client Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../network/server.html">Server Network</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">UI</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="base_scene.html">Base Scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom.html">Custom</a></li>
+<li class="toctree-l1"><a class="reference internal" href="game.html">Game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="game_scene.html">GameScene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html">Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loding.html">Loading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_menu.html">Main menu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mode.html">Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="network.html">Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="orientation.html">Orientation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="players.html">Players</a></li>
+<li class="toctree-l1"><a class="reference internal" href="settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="settings_ia.html">Settings IA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="themes.html">Themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Victory</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ui.scenes.victory.VictoryScene"><code class="docutils literal notranslate"><span class="pre">VictoryScene</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.victory.VictoryScene.__background"><code class="docutils literal notranslate"><span class="pre">VictoryScene.__background</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.victory.VictoryScene.__winner_name"><code class="docutils literal notranslate"><span class="pre">VictoryScene.__winner_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.victory.VictoryScene.__winner_font"><code class="docutils literal notranslate"><span class="pre">VictoryScene.__winner_font</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.victory.VictoryScene.__button_font"><code class="docutils literal notranslate"><span class="pre">VictoryScene.__button_font</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.victory.VictoryScene.__main_menu_rect"><code class="docutils literal notranslate"><span class="pre">VictoryScene.__main_menu_rect</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.victory.VictoryScene.__back_offset"><code class="docutils literal notranslate"><span class="pre">VictoryScene.__back_offset</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.victory.VictoryScene.__back_surf"><code class="docutils literal notranslate"><span class="pre">VictoryScene.__back_surf</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.victory.VictoryScene.draw"><code class="docutils literal notranslate"><span class="pre">VictoryScene.draw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.victory.VictoryScene.draw_winner_text"><code class="docutils literal notranslate"><span class="pre">VictoryScene.draw_winner_text()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.victory.VictoryScene.handle_event"><code class="docutils literal notranslate"><span class="pre">VictoryScene.handle_event()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.victory.VictoryScene.update"><code class="docutils literal notranslate"><span class="pre">VictoryScene.update()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="welcome.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">Audio Manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hex.html">Hex render</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">1Proj Taupes Et Compagnie</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Victory</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/ui/victory.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-ui.scenes.victory">
+<span id="victory"></span><h1>Victory<a class="headerlink" href="#module-ui.scenes.victory" title="Lien vers cette rubrique"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="ui.scenes.victory.VictoryScene">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ui.scenes.victory.</span></span><span class="sig-name descname"><span class="pre">VictoryScene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">director</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.victory.VictoryScene" title="Lien vers cette définition"></a></dt>
+<dd><p>Bases : <a class="reference internal" href="base_scene.html#ui.scenes.base_scene.BaseScene" title="ui.scenes.base_scene.BaseScene"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseScene</span></code></a></p>
+<p>Scene displayed at the end of the game to celebrate the winner.</p>
+<p>Displays the winner’s name, a victory image adapted to the theme
+current, and a button to return to the main menu.
+The victory sound is played automatically during initialization.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.victory.VictoryScene.__background">
+<span class="sig-name descname"><span class="pre">__background</span></span><a class="headerlink" href="#ui.scenes.victory.VictoryScene.__background" title="Lien vers cette définition"></a></dt>
+<dd><p>Background image of the game board,
+or None if the file is not found.
+or None if the file is not found.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.Surface</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.victory.VictoryScene.__winner_name">
+<span class="sig-name descname"><span class="pre">__winner_name</span></span><a class="headerlink" href="#ui.scenes.victory.VictoryScene.__winner_name" title="Lien vers cette définition"></a></dt>
+<dd><p>The winning player’s name displayed on the screen.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.victory.VictoryScene.__winner_font">
+<span class="sig-name descname"><span class="pre">__winner_font</span></span><a class="headerlink" href="#ui.scenes.victory.VictoryScene.__winner_font" title="Lien vers cette définition"></a></dt>
+<dd><p>Font for the winner’s name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.font</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.victory.VictoryScene.__button_font">
+<span class="sig-name descname"><span class="pre">__button_font</span></span><a class="headerlink" href="#ui.scenes.victory.VictoryScene.__button_font" title="Lien vers cette définition"></a></dt>
+<dd><p>Font of the back menu button.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.font</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.victory.VictoryScene.__main_menu_rect">
+<span class="sig-name descname"><span class="pre">__main_menu_rect</span></span><a class="headerlink" href="#ui.scenes.victory.VictoryScene.__main_menu_rect" title="Lien vers cette définition"></a></dt>
+<dd><p>Main menu button collision rectangle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.Rect</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.victory.VictoryScene.__back_offset">
+<span class="sig-name descname"><span class="pre">__back_offset</span></span><a class="headerlink" href="#ui.scenes.victory.VictoryScene.__back_offset" title="Lien vers cette définition"></a></dt>
+<dd><p>Animated offset of the return button.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.victory.VictoryScene.__back_surf">
+<span class="sig-name descname"><span class="pre">__back_surf</span></span><a class="headerlink" href="#ui.scenes.victory.VictoryScene.__back_surf" title="Lien vers cette définition"></a></dt>
+<dd><p>The rendered surface of the return button text.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.Surface</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.victory.VictoryScene.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.victory.VictoryScene.draw" title="Lien vers cette définition"></a></dt>
+<dd><p>Draw the entire victory scene.</p>
+<p>Compose the background, a dark overlay, the left panel with the name
+of the winner, the victory image panel and the main menu button.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>screen</strong> (<em>pygame.Surface</em>) – Main rendering surface.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.victory.VictoryScene.draw_winner_text">
+<span class="sig-name descname"><span class="pre">draw_winner_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.victory.VictoryScene.draw_winner_text" title="Lien vers cette définition"></a></dt>
+<dd><p>Draw the centered winner text on the victory screen.</p>
+<p>Displays the winner’s name followed by the translated
+“wins !” text near the top of the screen.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>screen</strong> (<em>pygame.Surface</em>) – Main rendering surface.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.victory.VictoryScene.handle_event">
+<span class="sig-name descname"><span class="pre">handle_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.victory.VictoryScene.handle_event" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns to the main menu by clicking or pressing a button.</p>
+<p>Keys accepted: Enter, Space, Esc.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> (<em>pygame.event</em>) – Pygame event to process.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.victory.VictoryScene.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.victory.VictoryScene.update" title="Lien vers cette définition"></a></dt>
+<dd><p>No update logic for this scene.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="version.html" class="btn btn-neutral float-left" title="Version" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="welcome.html" class="btn btn-neutral float-right" title="Welcome" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Droits d'auteur 2026, Tours Groupe 1.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

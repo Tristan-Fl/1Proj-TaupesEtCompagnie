@@ -1,5 +1,5 @@
 Pawn
-======
+====
 
 .. automodule:: gameLogic.pawn
    :members:

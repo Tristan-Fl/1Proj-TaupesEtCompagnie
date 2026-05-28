@@ -1,0 +1,553 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Network &mdash; Documentation 1Proj Taupes Et Compagnie v1.0.0-rc.1</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b121d8b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Server Network" href="server.html" />
+    <link rel="prev" title="Game Manager" href="../algo/game_manager.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            1Proj Taupes Et Compagnie
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Algo</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/base_ai.html">BaseAI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/pawn.html">Pawn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/player.html">Player</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/tile.html">Tile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/disk.html">Disk</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/game_manager.html">Game Manager</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Network</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Client Network</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#network.client.LobbyClient"><code class="docutils literal notranslate"><span class="pre">LobbyClient</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__host"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__host</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__port"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__port</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__name"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__socket"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__socket</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__running"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__running</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__players"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__players</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__max_players"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__max_players</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__can_play"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__can_play</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__player_index"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__player_index</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__kicked"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__kicked</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__game_started"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__game_started</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__start_payload"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__start_payload</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__game_state"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__game_state</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__last_known_state"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__last_known_state</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__connected"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__connected</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__error"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__error</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.__lock"><code class="docutils literal notranslate"><span class="pre">LobbyClient.__lock</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.can_play"><code class="docutils literal notranslate"><span class="pre">LobbyClient.can_play()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.connect"><code class="docutils literal notranslate"><span class="pre">LobbyClient.connect()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.disconnect"><code class="docutils literal notranslate"><span class="pre">LobbyClient.disconnect()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.get_error"><code class="docutils literal notranslate"><span class="pre">LobbyClient.get_error()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.get_game_state"><code class="docutils literal notranslate"><span class="pre">LobbyClient.get_game_state()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.get_last_known_state"><code class="docutils literal notranslate"><span class="pre">LobbyClient.get_last_known_state()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.get_max_players"><code class="docutils literal notranslate"><span class="pre">LobbyClient.get_max_players()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.get_name"><code class="docutils literal notranslate"><span class="pre">LobbyClient.get_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.get_player_index"><code class="docutils literal notranslate"><span class="pre">LobbyClient.get_player_index()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.get_players"><code class="docutils literal notranslate"><span class="pre">LobbyClient.get_players()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.get_start_payload"><code class="docutils literal notranslate"><span class="pre">LobbyClient.get_start_payload()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.handle_message"><code class="docutils literal notranslate"><span class="pre">LobbyClient.handle_message()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.is_connected"><code class="docutils literal notranslate"><span class="pre">LobbyClient.is_connected()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.is_game_started"><code class="docutils literal notranslate"><span class="pre">LobbyClient.is_game_started()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.is_kicked"><code class="docutils literal notranslate"><span class="pre">LobbyClient.is_kicked()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.listen"><code class="docutils literal notranslate"><span class="pre">LobbyClient.listen()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.send"><code class="docutils literal notranslate"><span class="pre">LobbyClient.send()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.send_action"><code class="docutils literal notranslate"><span class="pre">LobbyClient.send_action()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.set_game_state"><code class="docutils literal notranslate"><span class="pre">LobbyClient.set_game_state()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#network.client.LobbyClient.start_game"><code class="docutils literal notranslate"><span class="pre">LobbyClient.start_game()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="server.html">Server Network</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">UI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ui/base_scene.html">Base Scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/credits.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/custom.html">Custom</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/game.html">Game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/game_scene.html">GameScene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/guide.html">Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/loding.html">Loading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/main_menu.html">Main menu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/mode.html">Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/network.html">Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/orientation.html">Orientation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/players.html">Players</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/settings_ia.html">Settings IA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/themes.html">Themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/version.html">Version</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/victory.html">Victory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/welcome.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">Audio Manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hex.html">Hex render</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">Utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../variable_ui.html">Variable UI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation.html">Translation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">1Proj Taupes Et Compagnie</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Client Network</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/network/client.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-network.client">
+<span id="client-network"></span><h1>Client Network<a class="headerlink" href="#module-network.client" title="Lien vers cette rubrique"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="network.client.LobbyClient">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">network.client.</span></span><span class="sig-name descname"><span class="pre">LobbyClient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">host</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient" title="Lien vers cette définition"></a></dt>
+<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Network client to join and interact with a game lobby.</p>
+<p>Manages the TCP connection to the server, receiving messages in the background
+via a dedicated thread, and maintains the status of the lobby and the current game.</p>
+<p>Communication with the server uses JSON messages delimited by
+line breaks (<code class="docutils literal notranslate"><span class="pre">'\n'</span></code>).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__host">
+<span class="sig-name descname"><span class="pre">__host</span></span><a class="headerlink" href="#network.client.LobbyClient.__host" title="Lien vers cette définition"></a></dt>
+<dd><p>IP address or hostname of the server.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__port">
+<span class="sig-name descname"><span class="pre">__port</span></span><a class="headerlink" href="#network.client.LobbyClient.__port" title="Lien vers cette définition"></a></dt>
+<dd><p>Port to connect to the server.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__name">
+<span class="sig-name descname"><span class="pre">__name</span></span><a class="headerlink" href="#network.client.LobbyClient.__name" title="Lien vers cette définition"></a></dt>
+<dd><p>Player’s name in the lobby.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__socket">
+<span class="sig-name descname"><span class="pre">__socket</span></span><a class="headerlink" href="#network.client.LobbyClient.__socket" title="Lien vers cette définition"></a></dt>
+<dd><p>Active TCP socket, or None if not connected.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>socket</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__running">
+<span class="sig-name descname"><span class="pre">__running</span></span><a class="headerlink" href="#network.client.LobbyClient.__running" title="Lien vers cette définition"></a></dt>
+<dd><p>True as long as the listener thread is active.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__players">
+<span class="sig-name descname"><span class="pre">__players</span></span><a class="headerlink" href="#network.client.LobbyClient.__players" title="Lien vers cette définition"></a></dt>
+<dd><p>List of players currently in the lobby.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__max_players">
+<span class="sig-name descname"><span class="pre">__max_players</span></span><a class="headerlink" href="#network.client.LobbyClient.__max_players" title="Lien vers cette définition"></a></dt>
+<dd><p>Maximum number of players allowed in the lobby.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__can_play">
+<span class="sig-name descname"><span class="pre">__can_play</span></span><a class="headerlink" href="#network.client.LobbyClient.__can_play" title="Lien vers cette définition"></a></dt>
+<dd><p>True if the game can be started.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__player_index">
+<span class="sig-name descname"><span class="pre">__player_index</span></span><a class="headerlink" href="#network.client.LobbyClient.__player_index" title="Lien vers cette définition"></a></dt>
+<dd><p>Index assigned to this client by the server.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__kicked">
+<span class="sig-name descname"><span class="pre">__kicked</span></span><a class="headerlink" href="#network.client.LobbyClient.__kicked" title="Lien vers cette définition"></a></dt>
+<dd><p>True if the customer was kicked out of the lobby.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__game_started">
+<span class="sig-name descname"><span class="pre">__game_started</span></span><a class="headerlink" href="#network.client.LobbyClient.__game_started" title="Lien vers cette définition"></a></dt>
+<dd><p>True if the game has started.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__start_payload">
+<span class="sig-name descname"><span class="pre">__start_payload</span></span><a class="headerlink" href="#network.client.LobbyClient.__start_payload" title="Lien vers cette définition"></a></dt>
+<dd><p>Configuration data received at launch.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__game_state">
+<span class="sig-name descname"><span class="pre">__game_state</span></span><a class="headerlink" href="#network.client.LobbyClient.__game_state" title="Lien vers cette définition"></a></dt>
+<dd><p>Last game state received from the server.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__last_known_state">
+<span class="sig-name descname"><span class="pre">__last_known_state</span></span><a class="headerlink" href="#network.client.LobbyClient.__last_known_state" title="Lien vers cette définition"></a></dt>
+<dd><p>Last known game state (retained after reset).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__connected">
+<span class="sig-name descname"><span class="pre">__connected</span></span><a class="headerlink" href="#network.client.LobbyClient.__connected" title="Lien vers cette définition"></a></dt>
+<dd><p>True if the server connection is active.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__error">
+<span class="sig-name descname"><span class="pre">__error</span></span><a class="headerlink" href="#network.client.LobbyClient.__error" title="Lien vers cette définition"></a></dt>
+<dd><p>Error message in case of connection problem.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="network.client.LobbyClient.__lock">
+<span class="sig-name descname"><span class="pre">__lock</span></span><a class="headerlink" href="#network.client.LobbyClient.__lock" title="Lien vers cette définition"></a></dt>
+<dd><p>A lock protecting concurrent access to shared attributes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>threading.Lock</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.can_play">
+<span class="sig-name descname"><span class="pre">can_play</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.can_play" title="Lien vers cette définition"></a></dt>
+<dd><p>Indicates whether the game can be started from the lobby.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.connect">
+<span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.connect" title="Lien vers cette définition"></a></dt>
+<dd><p>Establishes the TCP connection to the server and starts the listener thread.</p>
+<p>Automatically sends a message <a href="#id1"><span class="problematic" id="id2">``</span></a>join` with the player’s name
+Once logged in. If that fails, the error is accessible via get_error().</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>timeout</strong> (<em>int</em>) – Maximum connection time in seconds (default: 5).</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.disconnect">
+<span class="sig-name descname"><span class="pre">disconnect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.disconnect" title="Lien vers cette définition"></a></dt>
+<dd><p>Ferme proprement la connexion au serveur.</p>
+<p>Arrête le thread d’écoute et ferme le socket. Ne lève pas d’exception
+si la fermeture échoue.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.get_error">
+<span class="sig-name descname"><span class="pre">get_error</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.get_error" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the last network error message, or None if none.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.get_game_state">
+<span class="sig-name descname"><span class="pre">get_game_state</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.get_game_state" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the last game state received from the server.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.get_last_known_state">
+<span class="sig-name descname"><span class="pre">get_last_known_state</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.get_last_known_state" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the last known game state, even after resetting game_state.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.get_max_players">
+<span class="sig-name descname"><span class="pre">get_max_players</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.get_max_players" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the maximum number of players allowed in the lobby.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.get_name">
+<span class="sig-name descname"><span class="pre">get_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.get_name" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the player’s name in the lobby.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.get_player_index">
+<span class="sig-name descname"><span class="pre">get_player_index</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.get_player_index" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the index assigned to this client by the server.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.get_players">
+<span class="sig-name descname"><span class="pre">get_players</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.get_players" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the list of players currently in the lobby.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.get_start_payload">
+<span class="sig-name descname"><span class="pre">get_start_payload</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.get_start_payload" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the configuration data received at the start of the game.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.handle_message">
+<span class="sig-name descname"><span class="pre">handle_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.handle_message" title="Lien vers cette définition"></a></dt>
+<dd><p>Processes a JSON message received from the server and updates the state of the client.</p>
+<p>Managed message types:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">lobby</span></code>: Updates the player list and lobby state.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">player_assignment</span></code>: Saves the index assigned to this client.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">game_state</span></code>: Updates the current game state and last known state.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kicked</span></code>: Marks the customer as expelled and disconnects.</p></li>
+</ul>
+</div></blockquote>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>msg</strong> (<em>dict</em>) – Deserialized JSON message received from server.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.is_connected">
+<span class="sig-name descname"><span class="pre">is_connected</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.is_connected" title="Lien vers cette définition"></a></dt>
+<dd><p>Indicates whether the client is currently connected to the server.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.is_game_started">
+<span class="sig-name descname"><span class="pre">is_game_started</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.is_game_started" title="Lien vers cette définition"></a></dt>
+<dd><p>Indicates whether the game has started.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.is_kicked">
+<span class="sig-name descname"><span class="pre">is_kicked</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.is_kicked" title="Lien vers cette définition"></a></dt>
+<dd><p>Indicates whether the customer was kicked out of the lobby.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.listen">
+<span class="sig-name descname"><span class="pre">listen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.listen" title="Lien vers cette définition"></a></dt>
+<dd><p>Listens continuously to incoming messages from the server (executed in a dedicated thread).</p>
+<p>Uses a buffer to potentially piece together JSON messages
+fragmented. Each message is delimited by a line feed and transmitted
+to handle_message(). Stops the thread in case of a logout or network error.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.send">
+<span class="sig-name descname"><span class="pre">send</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.send" title="Lien vers cette définition"></a></dt>
+<dd><p>Sérialise et envoie un message JSON au serveur.</p>
+<p>Chaque message est suivi d’un saut de ligne comme délimiteur.
+Ignore l’envoi si le client n’est pas connecté, sauf pour le message <code class="docutils literal notranslate"><span class="pre">join</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<em>dict</em>) – Données à envoyer, sérialisées en JSON.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.send_action">
+<span class="sig-name descname"><span class="pre">send_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">action</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.send_action" title="Lien vers cette définition"></a></dt>
+<dd><p>Sends a game action to the server.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>action</strong> (<em>str</em>) – Identifier of the action (e.g. « place_pawn », « pick_disk »).</p></li>
+<li><p><strong>data</strong> (<em>dict</em>) – Data related to the action. Empty by default.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.set_game_state">
+<span class="sig-name descname"><span class="pre">set_game_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.set_game_state" title="Lien vers cette définition"></a></dt>
+<dd><p>Overrides the current game state manually.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="network.client.LobbyClient.start_game">
+<span class="sig-name descname"><span class="pre">start_game</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">game_config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#network.client.LobbyClient.start_game" title="Lien vers cette définition"></a></dt>
+<dd><p>Sends a game launch request to the server.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>game_config</strong> (<em>dict</em>) – Configuration of the game to be transmitted.
+A blank dictionary is sent if None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="../algo/game_manager.html" class="btn btn-neutral float-left" title="Game Manager" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="server.html" class="btn btn-neutral float-right" title="Server Network" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Droits d'auteur 2026, Tours Groupe 1.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

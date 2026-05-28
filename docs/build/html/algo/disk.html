@@ -46,10 +46,36 @@
 <li class="toctree-l1"><a class="reference internal" href="base_ai.html">BaseAI</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pawn.html">Pawn</a></li>
 <li class="toctree-l1"><a class="reference internal" href="player.html">Player</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tile.html">Tile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="game_manager.html">Game Manager</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Network</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../network/client.html">Client Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../network/server.html">Server Network</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">UI</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../ui/base_scene.html">Base Scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/credits.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/custom.html">Custom</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/game.html">Game</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ui/game_scene.html">GameScene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/guide.html">Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/loding.html">Loading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/main_menu.html">Main menu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/mode.html">Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/network.html">Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/orientation.html">Orientation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/players.html">Players</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/settings_ia.html">Settings IA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/themes.html">Themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/version.html">Version</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/victory.html">Victory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/welcome.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">Audio Manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hex.html">Hex render</a></li>
 </ul>
 
         </div>
@@ -76,8 +102,64 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="disk">
-<h1>Disk<a class="headerlink" href="#disk" title="Lien vers cette rubrique"></a></h1>
+  <section id="module-gameLogic.disk">
+<span id="disk"></span><h1>Disk<a class="headerlink" href="#module-gameLogic.disk" title="Lien vers cette rubrique"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="gameLogic.disk.Disk">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gameLogic.disk.</span></span><span class="sig-name descname"><span class="pre">Disk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.disk.Disk" title="Lien vers cette définition"></a></dt>
+<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Represents a movement disc belonging to a player.</p>
+<p>A disk has a value that determines the number of cells
+that a pawn can move during a turn. It can be hidden
+(not yet played) or revealed (already used this cycle).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gameLogic.disk.Disk._value">
+<span class="sig-name descname"><span class="pre">_value</span></span><a class="headerlink" href="#gameLogic.disk.Disk._value" title="Lien vers cette définition"></a></dt>
+<dd><p>Disk value (number of move cells).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gameLogic.disk.Disk.__hide">
+<span class="sig-name descname"><span class="pre">__hide</span></span><a class="headerlink" href="#gameLogic.disk.Disk.__hide" title="Lien vers cette définition"></a></dt>
+<dd><p>True if the disk is hidden, False if it is revealed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.disk.Disk.get_value">
+<span class="sig-name descname"><span class="pre">get_value</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.disk.Disk.get_value" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the value of the disk.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.disk.Disk.hide">
+<span class="sig-name descname"><span class="pre">hide</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.disk.Disk.hide" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the disk to hidden state (during a reset of the cycle).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.disk.Disk.is_hidden">
+<span class="sig-name descname"><span class="pre">is_hidden</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.disk.Disk.is_hidden" title="Lien vers cette définition"></a></dt>
+<dd><p>Indicates whether the disk is still hidden.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gameLogic.disk.Disk.reveal">
+<span class="sig-name descname"><span class="pre">reveal</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.disk.Disk.reveal" title="Lien vers cette définition"></a></dt>
+<dd><p>Reveals the disc to indicate that it has been played this cycle.</p>
+</dd></dl>
+
+</dd></dl>
+
 </section>
 
 

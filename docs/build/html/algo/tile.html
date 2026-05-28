@@ -1,0 +1,334 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tile &mdash; Documentation 1Proj Taupes Et Compagnie v1.0.0-rc.1</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b121d8b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Game Manager" href="game_manager.html" />
+    <link rel="prev" title="Player" href="player.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            1Proj Taupes Et Compagnie
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Algo</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="base_ai.html">BaseAI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pawn.html">Pawn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="player.html">Player</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Tile</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#board.tile.Tile"><code class="docutils literal notranslate"><span class="pre">Tile</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.__q"><code class="docutils literal notranslate"><span class="pre">Tile.__q</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.__r"><code class="docutils literal notranslate"><span class="pre">Tile.__r</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.__s"><code class="docutils literal notranslate"><span class="pre">Tile.__s</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.__pawn"><code class="docutils literal notranslate"><span class="pre">Tile.__pawn</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.__hole"><code class="docutils literal notranslate"><span class="pre">Tile.__hole</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.__special"><code class="docutils literal notranslate"><span class="pre">Tile.__special</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.__restricted"><code class="docutils literal notranslate"><span class="pre">Tile.__restricted</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.get_hole"><code class="docutils literal notranslate"><span class="pre">Tile.get_hole()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.get_pawn"><code class="docutils literal notranslate"><span class="pre">Tile.get_pawn()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.get_qrs"><code class="docutils literal notranslate"><span class="pre">Tile.get_qrs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.get_special"><code class="docutils literal notranslate"><span class="pre">Tile.get_special()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.is_occupied"><code class="docutils literal notranslate"><span class="pre">Tile.is_occupied()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.is_restricted"><code class="docutils literal notranslate"><span class="pre">Tile.is_restricted()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.remove_hole"><code class="docutils literal notranslate"><span class="pre">Tile.remove_hole()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.remove_pawn"><code class="docutils literal notranslate"><span class="pre">Tile.remove_pawn()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.remove_special"><code class="docutils literal notranslate"><span class="pre">Tile.remove_special()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.set_hole"><code class="docutils literal notranslate"><span class="pre">Tile.set_hole()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.set_pawn"><code class="docutils literal notranslate"><span class="pre">Tile.set_pawn()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.set_qrs"><code class="docutils literal notranslate"><span class="pre">Tile.set_qrs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.set_restricted"><code class="docutils literal notranslate"><span class="pre">Tile.set_restricted()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.tile.Tile.set_special"><code class="docutils literal notranslate"><span class="pre">Tile.set_special()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="game_manager.html">Game Manager</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Network</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../network/client.html">Client Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../network/server.html">Server Network</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">UI</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ui/base_scene.html">Base Scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/credits.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/custom.html">Custom</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/game.html">Game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/game_scene.html">GameScene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/guide.html">Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/loding.html">Loading</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/main_menu.html">Main menu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/mode.html">Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/network.html">Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/orientation.html">Orientation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/players.html">Players</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/settings_ia.html">Settings IA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/themes.html">Themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/version.html">Version</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/victory.html">Victory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/welcome.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">Audio Manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hex.html">Hex render</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">1Proj Taupes Et Compagnie</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Tile</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/algo/tile.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-board.tile">
+<span id="tile"></span><h1>Tile<a class="headerlink" href="#module-board.tile" title="Lien vers cette rubrique"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="board.tile.Tile">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">board.tile.</span></span><span class="sig-name descname"><span class="pre">Tile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#board.tile.Tile" title="Lien vers cette définition"></a></dt>
+<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Represents a hexagonal cell of the game board.</p>
+<p>Each tile is identified by its axial coordinates (q, r, s)
+with the constraint q + r + s = 0. It can contain a piece and
+have different states: hole, special case, or restricted case.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="board.tile.Tile.__q">
+<span class="sig-name descname"><span class="pre">__q</span></span><a class="headerlink" href="#board.tile.Tile.__q" title="Lien vers cette définition"></a></dt>
+<dd><p>Axial coordinate q.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="board.tile.Tile.__r">
+<span class="sig-name descname"><span class="pre">__r</span></span><a class="headerlink" href="#board.tile.Tile.__r" title="Lien vers cette définition"></a></dt>
+<dd><p>Axial coordinate r.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="board.tile.Tile.__s">
+<span class="sig-name descname"><span class="pre">__s</span></span><a class="headerlink" href="#board.tile.Tile.__s" title="Lien vers cette définition"></a></dt>
+<dd><p>Axial coordinate s.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="board.tile.Tile.__pawn">
+<span class="sig-name descname"><span class="pre">__pawn</span></span><a class="headerlink" href="#board.tile.Tile.__pawn" title="Lien vers cette définition"></a></dt>
+<dd><p>Pion currently placed on the tuile, or None if empty.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="board.tile.Tile.__hole">
+<span class="sig-name descname"><span class="pre">__hole</span></span><a class="headerlink" href="#board.tile.Tile.__hole" title="Lien vers cette définition"></a></dt>
+<dd><p>True if the tuile is a hole (case inaccessible).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="board.tile.Tile.__special">
+<span class="sig-name descname"><span class="pre">__special</span></span><a class="headerlink" href="#board.tile.Tile.__special" title="Lien vers cette définition"></a></dt>
+<dd><p>True if the tile is a case bonus.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="board.tile.Tile.__restricted">
+<span class="sig-name descname"><span class="pre">__restricted</span></span><a class="headerlink" href="#board.tile.Tile.__restricted" title="Lien vers cette définition"></a></dt>
+<dd><p>True if the tuile is a restricted case.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.tile.Tile.get_hole">
+<span class="sig-name descname"><span class="pre">get_hole</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.tile.Tile.get_hole" title="Lien vers cette définition"></a></dt>
+<dd><p>Indicates whether the tile is a hole.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.tile.Tile.get_pawn">
+<span class="sig-name descname"><span class="pre">get_pawn</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.tile.Tile.get_pawn" title="Lien vers cette définition"></a></dt>
+<dd><p>Return the pawn on the tile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.tile.Tile.get_qrs">
+<span class="sig-name descname"><span class="pre">get_qrs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.tile.Tile.get_qrs" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the axial coordinates of the tile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.tile.Tile.get_special">
+<span class="sig-name descname"><span class="pre">get_special</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.tile.Tile.get_special" title="Lien vers cette définition"></a></dt>
+<dd><p>Indicates whether the tile is a special cell.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.tile.Tile.is_occupied">
+<span class="sig-name descname"><span class="pre">is_occupied</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.tile.Tile.is_occupied" title="Lien vers cette définition"></a></dt>
+<dd><p>Indicates whether the tile is occupied by a pawn.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.tile.Tile.is_restricted">
+<span class="sig-name descname"><span class="pre">is_restricted</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.tile.Tile.is_restricted" title="Lien vers cette définition"></a></dt>
+<dd><p>Indicates whether the tile is a restricted cell.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.tile.Tile.remove_hole">
+<span class="sig-name descname"><span class="pre">remove_hole</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.tile.Tile.remove_hole" title="Lien vers cette définition"></a></dt>
+<dd><p>Remove the hole status from the tile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.tile.Tile.remove_pawn">
+<span class="sig-name descname"><span class="pre">remove_pawn</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.tile.Tile.remove_pawn" title="Lien vers cette définition"></a></dt>
+<dd><p>Remove the pawn on the tile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.tile.Tile.remove_special">
+<span class="sig-name descname"><span class="pre">remove_special</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.tile.Tile.remove_special" title="Lien vers cette définition"></a></dt>
+<dd><p>Removes special case status from tile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.tile.Tile.set_hole">
+<span class="sig-name descname"><span class="pre">set_hole</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.tile.Tile.set_hole" title="Lien vers cette définition"></a></dt>
+<dd><p>Mark the tile as a hole.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.tile.Tile.set_pawn">
+<span class="sig-name descname"><span class="pre">set_pawn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pawn</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#board.tile.Tile.set_pawn" title="Lien vers cette définition"></a></dt>
+<dd><p>Place a pawn on the tile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.tile.Tile.set_qrs">
+<span class="sig-name descname"><span class="pre">set_qrs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#board.tile.Tile.set_qrs" title="Lien vers cette définition"></a></dt>
+<dd><p>Changes the axial coordinates of the tile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.tile.Tile.set_restricted">
+<span class="sig-name descname"><span class="pre">set_restricted</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.tile.Tile.set_restricted" title="Lien vers cette définition"></a></dt>
+<dd><p>Marks the tile as a restricted cell.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.tile.Tile.set_special">
+<span class="sig-name descname"><span class="pre">set_special</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.tile.Tile.set_special" title="Lien vers cette définition"></a></dt>
+<dd><p>Mark the tile as a special bonus box.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="player.html" class="btn btn-neutral float-left" title="Player" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="game_manager.html" class="btn btn-neutral float-right" title="Game Manager" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Droits d'auteur 2026, Tours Groupe 1.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
