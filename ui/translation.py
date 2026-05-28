@@ -13,7 +13,7 @@ class Translation:
                 "exit": "QUITTER",
                 "yes": "OUI",
                 "no": "NON",
-                "press_key_to_enter": "Entrer une touche pour continuer...",
+                "press_key_to_enter": "Pressez une touche pour continuer...",
                 "loading": "Chargement",
                 "set": "PAR",
                 "are_you_sure" : "Êtes vous sûr ?",
@@ -74,7 +74,7 @@ class Translation:
                 "pass_turn": "PASSER TOUR",
                 "your_turn": "Ton tour",
                 "waiting": "En attente",
-                "eliminated" : "Éliminer",
+                "eliminated" : "Éliminé",
 
                 #Victory
                 "victory" : "Victoire",
