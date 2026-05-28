@@ -5,8 +5,38 @@ import json
 from gameLogic.game_manager import GameManager
 
 class LobbyServer:
+    """
+    Network server managing the lobby and the multiplayer game.
 
+    Accepts TCP connections from clients, manages their integration into the lobby,
+    orchestrate the launch of the game via GameManager and broadcasts the game state
+    to all connected players.
+
+    Communication uses JSON messages delimited by line breaks ('\n').
+    Each client is managed in a dedicated thread.
+
+    Attributes:
+        __host (str): Server listening address (all interfaces: "0.0.0.0").
+        __port (int): The server’s listening port.
+        __max_players (int): Maximum number of players accepted in the lobby.
+        __server (socket.socket): TCP server socket.
+        __clients (list): List of connected client sockets.
+        __players (list): List of players ({name, conn}) in the lobby.
+        __running (bool): True as long as the server is listening.
+        __game_started (bool): True if the game has been started.
+        __start_payload (dict): Configuration sent to clients at startup.
+        __game_manager (GameManager): Instance of the game manager, created at launch.
+        __lock (threading.Lock): A lock protecting concurrent access to shared lists.
+    """
     def __init__(self, port, max_players=4):
+        """
+        Initializes the server with the port and the maximum number of players.
+
+        Args:
+            port (int): The port on which the server will listen for connections.
+            max_players (int): Maximum number of players allowed (default: 4).
+        """
+        # Listening on all network interfaces
         self.__host = "0.0.0.0"
         self.__port = port
         self.__max_players = max_players
@@ -26,6 +56,15 @@ class LobbyServer:
         self.__lock = threading.Lock()
 
     def start(self):
+        """
+        Starts the server and initiates the connection acceptance loop.
+
+        Configure the socket for address reuse, put it on listen
+        and start accept_loop() in a daemon thread.
+
+        Raises:
+            OSError: If the port is already in use or inaccessible.
+        """
         try:
             self.__server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             self.__server.bind((self.__host, self.__port))
@@ -36,6 +75,11 @@ class LobbyServer:
             raise
 
     def stop(self):
+        """
+        Stop the server and close the listening socket.
+
+        Does not affect already established client connections.
+        """
         self.__running = False
         try:
             self.__server.close()
@@ -43,6 +87,12 @@ class LobbyServer:
             pass
 
     def accept_loop(self):
+        """
+        Inbound connection acceptance loop (executed in a dedicated thread).
+
+        For each new client, starts an independent handle_client() thread.
+        Stops cleanly if the server socket closes (OSError).
+        """
         while self.__running:
             try:
                 conn, addr = self.__server.accept()
@@ -53,6 +103,16 @@ class LobbyServer:
                 continue
 
     def handle_client(self, conn):
+        """
+        Manages communication with a connected client (executed in a dedicated thread).
+
+        Reads data continuously, reconstructs fragmented JSON messages via
+        a buffer, and passes them to handle_message(). Call remove() at the
+        disconnection of the client, whether clean or accidental.
+
+        Args:
+            conn (socket.socket): The client’s socket to manage.
+        """
         buffer = ""
         try:
             while self.__running:
@@ -64,6 +124,8 @@ class LobbyServer:
                     break
 
                 buffer += data.decode("utf-8", errors="ignore")
+
+                # Cut out the complete messages and keep the remaining fragment
                 messages = buffer.split("\n")
                 buffer = messages[-1]
 
@@ -87,11 +149,24 @@ class LobbyServer:
             self.remove(conn)
 
     def handle_message(self, conn, msg):
+        """
+        Processes a JSON message received from a client and performs the corresponding action.
+
+        Managed message types:
+            `join` : Integrates the client into the lobby and broadcasts the status of the lobby.
+            `start_game` : Launches the game with the provided configuration.
+            `game_action` : Delegates the action to handle_game_action() and broadcasts the new state.
+
+        Args:
+            conn (socket.socket): Socket of the sending client.
+            msg (dict): Deserialized JSON message.
+        """
         t = msg.get("type")
 
         if t == "join":
             with self.__lock:
                 if len(self.__players) >= self.__max_players:
+                    # Full lobby: refuses login
                     try:
                         conn.close()
                     except OSError:
@@ -140,6 +215,20 @@ class LobbyServer:
                 pass
 
     def handle_game_action(self, msg):
+        """
+        Translates a network action into an appeal on the GameManager.
+
+        Supported Actions:
+            `place` : Places a pawn on the tile at coordinates (q, r, s).
+            `disk` : Reveals the disk to the given index.
+            `select_pawn` : Selects the token on the tile at (q, r, s) coordinates.
+            `move` : Moves the selected token to (q, r, s) and handles
+                    the phase transitions (special case, end of lap, grid change).
+            `pass_turn` : Passes the current player’s turn.
+
+        Args:
+            msg (dict): Deserialized action message containing at least one `action`field.
+        """
         action = msg.get("action")
         gm = self.__game_manager
 
@@ -175,6 +264,16 @@ class LobbyServer:
             gm.pass_turn()
 
     def serialize_tiles(self):
+        """
+        Serializes all tiles on the board into a list of dictionaries.
+
+        Each dictionary contains the axial coordinates of the tile,
+        the identifier of the player occupying the square (or None), and its states
+        (hole, special case).
+
+        Returns:
+            list: List of serialized tiles, empty in case of error.
+        """
         result = []
         try:
             for tile in self.__game_manager.get_all_tiles_flat():
@@ -191,11 +290,21 @@ class LobbyServer:
         return result
 
     def broadcast_game_state(self):
+        """
+        Broadcasts the full state of the game to all connected clients.
+
+        Includes tiles, current phase, active player, disk value,
+        each player’s disks, the piece selected, the current level,
+        the number of pieces and the elimination state of each player.
+
+        Do not perform any action if the GameManager has not yet been initialized.
+        """
         if not self.__game_manager:
             return
         try:
             gm = self.__game_manager
 
+            # Serialize each player’s discs
             players_disks = []
             for player in gm.get_players():
                 disks = []
@@ -206,6 +315,7 @@ class LobbyServer:
                     })
                 players_disks.append(disks)
 
+            # Serialize the selected token if it exists
             selected = None
             if gm.get_selected_pawn() is not None:
                 pawn = gm.get_selected_pawn()
@@ -228,6 +338,12 @@ class LobbyServer:
             pass
 
     def broadcast_lobby(self):
+        """
+        Broadcasts the lobby status to all connected clients.
+
+        Includes player list, maximum number, start state
+        and the configuration payload if the game has started.
+        """
         try:
             self.broadcast({
                 "type": "lobby",
@@ -242,12 +358,27 @@ class LobbyServer:
 
     @staticmethod
     def send(conn, data):
+        """
+        Sends a JSON message to a specific client.
+
+        Args:
+            conn (socket.socket): The recipient client’s socket.
+            data (dict): Data to serialize and send.
+        """
         try:
             conn.send((json.dumps(data) + "\n").encode())
         except Exception:
             pass
 
     def broadcast(self, data):
+        """
+        Sends a JSON message to all connected clients.
+
+        Failed customers are automatically removed via remove().
+
+        Args:
+            data (dict): Data to be distributed to all customers.
+        """
         encoded = (json.dumps(data) + "\n").encode("utf-8")
         dead = []
         with self.__lock:
@@ -261,6 +392,17 @@ class LobbyServer:
             self.remove(c)
 
     def remove(self, conn):
+        """
+        Remove a client from the lobby and deal with the consequences of their logout.
+
+        If the game is in progress, notify all remaining clients and stop
+        the server. If the disconnected client is the host (index 0) and the party
+        has not started yet, expel all other clients and stop the server.
+        Otherwise, simply update the lobby.
+
+        Args:
+            conn (socket.socket): The client’s socket to remove.
+        """
         is_host = False
         player_name = None
         with self.__lock:
@@ -279,6 +421,7 @@ class LobbyServer:
             pass
 
         if self.__game_started:
+            # Current Party: notify all clients and close the server
             with self.__lock:
                 clients = list(self.__clients)
             encoded = (json.dumps({"type": "kicked", "reason": f"{player_name} left the game"}) + "\n").encode("utf-8")
@@ -291,6 +434,7 @@ class LobbyServer:
             return
 
         if is_host:
+            # The host left before it started: expel everyone.
             with self.__lock:
                 clients = list(self.__clients)
             encoded = (json.dumps({"type": "kicked", "reason": "host left"}) + "\n").encode("utf-8")
@@ -302,6 +446,7 @@ class LobbyServer:
             self.stop()
             return
 
+        # Normal disconnection of a non-host player before the game
         try:
             self.broadcast_lobby()
         except Exception:
@@ -309,6 +454,15 @@ class LobbyServer:
 
     @staticmethod
     def get_local_ip():
+        """
+        Returns the local IP address of the machine on the network.
+
+        Uses a fake UDP connection to a public DNS to determine
+        the network interface activates without actually sending any data.
+
+        Returns:
+            str: Local IP address, or "127.0.0.1" on error.
+        """
         try:
             s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
             s.connect(("8.8.8.8", 80))
@@ -318,14 +472,28 @@ class LobbyServer:
         finally:
             s.close()
 
+    # -- GETTERS --
+
     def get_port(self):
+        """
+        Returns the server listener port.
+        """
         return self.__port
 
     def get_players(self):
+        """
+        Returns the list of players in the lobby.
+        """
         return self.__players
 
     def is_game_started(self):
+        """
+        Indicates whether the game has been started.
+        """
         return self.__game_started
 
     def is_running(self):
+        """
+        Indicates whether the server is currently listening.
+        """
         return self.__running
