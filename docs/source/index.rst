@@ -24,3 +24,4 @@ Projet de jeu de plateau hexagonal en Python/Pygame, SUPINFO Tours Groupe 1.
    :caption: UI
 
    ui/game_scene
+   ui/base_scene

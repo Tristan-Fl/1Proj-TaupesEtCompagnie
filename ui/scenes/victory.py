@@ -5,15 +5,48 @@ from ui.scenes.base_scene import BaseScene
 
 
 class VictoryScene(BaseScene):
+    """
+    Scene displayed at the end of the game to celebrate the winner.
+
+    Displays the winner’s name, a victory image adapted to the theme
+    current, and a button to return to the main menu.
+    The victory sound is played automatically during initialization.
+
+    Attributes:
+        __background (pygame.Surface): Background image of the game board,
+            or None if the file is not found.
+        __victory_png (pygame.Surface): Image of victory according to the theme,
+            or None if the file is not found.
+        __winner_name (str): The winning player’s name displayed on the screen.
+        __title_font (pygame.font): Title font "VICTORY".
+        __winner_font (pygame.font): Font for the winner’s name.
+        __section_font (pygame.font): Secondary section fonts.
+        __button_font (pygame.font): Font of the back menu button.
+        __main_menu_rect (pygame.Rect): Main menu button collision rectangle.
+        __back_offset (float): Animated offset of the return button.
+        __back_surf (pygame.Surface): The rendered surface of the return button text.
+    """
     def __init__(self, director):
+        """
+       Initializes the victory scene and plays the victory sound.
+
+       Load the game background and the victory image according to the current theme,
+       retrieves the winner’s name from game_config and prepares the button
+       back to the main menu.
+
+       Args:
+           director: The director managing the navigation between scenes.
+       """
         super().__init__(director)
 
         cfg = self._ui_config
 
+        # Loading the game background
         bg_file = cfg.asset_files.get("BG_game")
         bg_path = self._utils.get_path(bg_file) if bg_file else None
         self.__background = pygame.image.load(bg_path).convert() if os.path.isfile(bg_path) else None
 
+        # Victory image adapted to the current theme
         if cfg.current_theme == "DEFAULT":
             png_file = cfg.asset_files.get("win_classic")
         else:
@@ -37,6 +70,14 @@ class VictoryScene(BaseScene):
         self._director.audio.play_sfx("win")
 
     def handle_event(self, event):
+        """
+        Returns to the main menu by clicking or pressing a button.
+
+        Keys accepted: Enter, Space, Esc.
+
+        Args:
+            event (pygame.event): Pygame event to process.
+        """
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if self.__main_menu_rect.collidepoint(event.pos):
                 self._director.audio.play_sfx("click")
@@ -48,9 +89,19 @@ class VictoryScene(BaseScene):
                 self._director.change_scene("main")
 
     def update(self):
+        """
+        No update logic for this scene.
+        """
         pass
 
     def draw_panel_box(self, screen, rect):
+        """
+        Draw a semi-transparent panel with a rounded edge.
+
+        Args:
+            screen (pygame.Surface): Main rendering surface.
+            rect (pygame.Rect): Rectangle defining the position and size of the panel.
+        """
         cfg = self._ui_config
         panel = pygame.Surface((rect.width, rect.height), pygame.SRCALPHA)
         pygame.draw.rect(panel, cfg.game_panel_bg, panel.get_rect(), border_radius=16)
@@ -58,6 +109,16 @@ class VictoryScene(BaseScene):
         screen.blit(panel, rect.topleft)
 
     def draw_left_panel(self, screen, rect):
+        """
+        Draw the left panel with the title and name of the winner.
+
+        Poster "VICTORY" in red, the name of the winner in victory color,
+        and a horizontal separator under these texts.
+
+        Args:
+            screen (pygame.Surface): Main rendering surface.
+            rect (pygame.Rect): Reference rectangle for positioning.
+        """
         cfg = self._ui_config
 
         title = self.__title_font.render(self._director.trad.get_ui_word('victory'), True, cfg.error)
@@ -65,15 +126,27 @@ class VictoryScene(BaseScene):
 
         screen.blit(title, (rect.x, rect.y))
         screen.blit(subtitle, (rect.x, rect.y + 95))
+
+        # Decorative separator under the winner’s name
         pygame.draw.line(screen, cfg.error, (rect.x, rect.y + 170), (rect.x + 230, rect.y + 170), 4)
 
     def draw_image_panel(self, screen, rect):
+        """
+       Draw the victory image panel, scaling proportionally.
+
+       The image is centered in the panel while maintaining its proportions.
+
+       Args:
+           screen (pygame.Surface): Main rendering surface.
+           rect (pygame.Rect): Rectangle defining the display area of the image.
+       """
         self.draw_panel_box(screen, rect)
 
         img = self.__victory_png
         iw, ih = img.get_size()
         rw, rh = rect.width - 24, rect.height - 24
 
+        # Proportional scaling to fit in the panel
         scale = min(rw/iw, rh/ih)
         new_size = (max(1, int(iw * scale)), max(1, int(ih * scale)))
         scaled = pygame.transform.smoothscale(img, new_size)
@@ -82,14 +155,25 @@ class VictoryScene(BaseScene):
         screen.blit(scaled, img_rect)
 
     def draw(self, screen):
+        """
+        Draw the entire victory scene.
+
+        Compose the background, a dark overlay, the left panel with the name
+        of the winner, the victory image panel and the main menu button.
+
+        Args:
+            screen (pygame.Surface): Main rendering surface.
+        """
         cfg = self._ui_config
         w, h = screen.get_size()
 
+        # Background: game image or solid color if unavailable
         if self.__background:
             screen.blit(pygame.transform.smoothscale(self.__background, (w, h)), (0, 0))
         else:
             screen.fill(cfg.game_bg)
 
+        # Dark overlay to improve readability
         overlay = pygame.Surface((w, h), pygame.SRCALPHA)
         overlay.fill((0, 0, 0, 35))
         screen.blit(overlay, (0, 0))
