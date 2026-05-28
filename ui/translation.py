@@ -1,7 +1,7 @@
 class Translation:
     def __init__(self):
         self.__lang = "fr"
-        self._texts = self._texts = {
+        self.__texts = self._texts = {
             "fr": {
                 # General
                 "langage" : "Language",
@@ -80,7 +80,6 @@ class Translation:
                 "victory" : "Victoire",
                 "wins" : "A GAGNÉ"
             },
-
             "en": {
                 # General
                 "langage": "Langage",
@@ -251,12 +250,12 @@ class Translation:
         }
 
     def set_language(self, lang):
-        if lang in self._texts:
+        if lang in self.__texts:
             self.__lang = lang
 
     def get_ui_word(self, key):
-        if key in self._texts[self.__lang]:
-            return self._texts[self.__lang][key]
+        if key in self.__texts[self.__lang]:
+            return self.__texts[self.__lang][key]
         return print(f"Error Loading Word {key}")
 
     def get_credit_trans(self,key):
