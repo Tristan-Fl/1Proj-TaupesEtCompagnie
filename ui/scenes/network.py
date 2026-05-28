@@ -177,7 +177,7 @@ class NetworkScene(BaseScene):
                         self.__client.start_game({
                             "mode": self.__cfg.get("mode", "classic"),
                             "boards": self.__cfg.get("boards", 4),
-                            "rotations": self.__cfg.get("rotations", [self.__cfg.black_color_0])
+                            "rotations": self.__cfg.get("rotations", [self.__cfg_ui.black_color_0])
                         })
                     else:
                         self.__error_msg = "not enough players"
