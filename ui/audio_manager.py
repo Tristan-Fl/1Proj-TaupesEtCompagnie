@@ -3,7 +3,32 @@ import pygame
 
 
 class AudioManager:
+    """
+    Audio manager of the game.
+
+    Handles background music, sound effects,
+    audio loading and volume management.
+
+    Sound effects are automatically loaded during initialization
+    and can be played by name.
+
+    Attributes:
+        __director: Reference to the main director.
+        __utils: Utility manager used for asset paths.
+
+        __music_volume (float): Current background music volume.
+        __sfx_volume (float): Current sound effects volume.
+
+        __current_music (str | None): Currently playing music path.
+        __sounds (dict): Loaded sound effects indexed by name.
+    """
     def __init__(self, director):
+        """
+        Initializes the audio manager and loads sound effects.
+
+        Args:
+            director: The director managing the game systems.
+        """
         self.__director = director
         self.__utils = director.utils
 
@@ -12,15 +37,33 @@ class AudioManager:
         self.__current_music = None
         self.__sounds = {}
 
-        self.__load_sounds()
+        self.load_sounds()
 
     def get_music_volume(self):
+        """
+        Returns the current music volume.
+
+        Returns:
+            float: Current music volume.
+        """
         return self.__music_volume
 
     def get_sfx_volume(self):
+        """
+        Returns the current sound effects volume.
+
+        Returns:
+            float: Current sound effects volume.
+        """
         return self.__sfx_volume
 
-    def __load_sounds(self):
+    def load_sounds(self):
+        """
+        Loads all sound effects used by the game.
+
+        Each sound is loaded from the assets folder,
+        assigned its default volume and stored in __sounds.
+        """
         sound_files = {
             "hover": "ui/assets/audio/sfx/hover.wav",
             "click": "ui/assets/audio/sfx/click.wav",
@@ -40,6 +83,14 @@ class AudioManager:
                 self.__sounds[key] = sound
 
     def play_sfx(self, name):
+        """
+        Plays a sound effect by name.
+
+        Sound effects are disabled during multiplayer network scenes.
+
+        Args:
+            name (str): Name of the sound effect to play.
+        """
         if self.__director.get_current_scene() == "network":
             return
         sound = self.__sounds.get(name)
@@ -47,6 +98,15 @@ class AudioManager:
             sound.play()
 
     def play_music(self, rel_path, loops=-1):
+        """
+        Plays background music from the given relative path.
+
+        Prevents restarting the same music if it is already playing.
+
+        Args:
+            rel_path (str): Relative path of the music file.
+            loops (int): Number of playback loops (-1 for infinite loop).
+        """
         path = self.__utils.get_path(rel_path)
         if not os.path.isfile(path):
             return
@@ -59,14 +119,35 @@ class AudioManager:
         pygame.mixer.music.play(loops)
 
     def stop_music(self):
+        """
+        Stops the currently playing background music.
+        """
         pygame.mixer.music.stop()
         self.__current_music = None
 
     def set_music_volume(self, volume):
+        """
+        Updates the background music volume.
+
+        The volume value is automatically clamped
+        between 0.0 and 1.0.
+
+        Args:
+            volume (float): New music volume.
+        """
         self.__music_volume = max(0.0, min(1.0, volume))
         pygame.mixer.music.set_volume(self.__music_volume)
 
     def set_sfx_volume(self, volume):
+        """
+        Updates the sound effects volume.
+
+        The volume value is automatically clamped
+        between 0.0 and 1.0.
+
+        Args:
+            volume (float): New sound effects volume.
+        """
         self.__sfx_volume = max(0.0, min(1.0, volume))
         for sound in self.__sounds.values():
             sound.set_volume(self.__sfx_volume)

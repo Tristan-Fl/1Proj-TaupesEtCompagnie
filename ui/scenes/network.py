@@ -8,7 +8,68 @@ from ui.scenes.base_scene import BaseScene
 
 
 class NetworkScene(BaseScene):
+    """
+    Multiplayer network scene.
+
+    Allows players to host or join a multiplayer lobby
+    using a generated connection code.
+
+    The lobby displays connected players, game settings
+    and allows the host to launch the game.
+
+    Attributes:
+        __cfg (dict): Reference to the game configuration.
+        __cfg_ui: Reference to the UI configuration.
+
+        __mode (str): Current scene mode ("menu" or "lobby").
+
+        __input_code (str): Current entered lobby code.
+        __input_name (str): Current entered player name.
+        __input_active (str): Currently active input field.
+
+        __error_msg (str): Current displayed error message.
+
+        __host_name (str): Name of the lobby host.
+        __server (LobbyServer): Current lobby server.
+        __client (LobbyClient): Current lobby client.
+        __code (str): Generated lobby code.
+
+        __btn_labels (list): Labels for the menu buttons.
+        __btn_rects (list): Button collision rectangles.
+        __btn_offsets (list): Animation offsets for the buttons.
+        __btn_colors (list): Current button text colors.
+
+        __play_rect (pygame.Rect): Play button collision rectangle.
+        __name_rect (pygame.Rect): Name input collision rectangle.
+        __btn_host_rect (pygame.Rect): Host button collision rectangle.
+        __btn_code_rect (pygame.Rect): Code input collision rectangle.
+        __btn_join_rect (pygame.Rect): Join button collision rectangle.
+        __player_btn_rect (pygame.Rect): Main lobby button collision rectangle.
+
+        __btn_error_timer (dict): Timers for temporary error messages.
+
+        __lobby_tab (str): Current lobby tab ("players" or "settings").
+
+        __lobby_btn_offsets (list): Animation offsets for lobby buttons.
+        __lobby_btn_colors (list): Lobby button colors.
+
+        __tab_rect (pygame.Rect): Tab button collision rectangle.
+        __tab_btn_labels (list): Labels for the tab switch button.
+        __tab_btn_offsets (list): Animation offsets for the tab button.
+        __tab_btn_colors (list): Tab button colors.
+
+        __pawn_images (dict): Pawn preview images indexed by player color.
+    """
     def __init__(self, director):
+        """
+        Initializes the network scene and all multiplayer UI elements.
+
+        Loads pawn preview images, initializes menu/lobby states,
+        network variables and interactive button data.
+
+        Args:
+            director: The director managing the navigation between scenes.
+        """
         super().__init__(director)
         self.__cfg = self._director.game_config
         self.__cfg_ui = self._ui_config
@@ -55,6 +116,19 @@ class NetworkScene(BaseScene):
             self.__pawn_images[i] = img
 
     def handle_event(self, event):
+        """
+        Handles mouse and keyboard interactions on the scene.
+
+        Allows entering a player name and a lobby code,
+        hosting or joining a lobby, starting the game,
+        switching lobby tabs and leaving the lobby.
+
+        Keyboard interactions also handle text typing
+        and code entry validation.
+
+        Args:
+            event (pygame.event): Pygame event to process.
+        """
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
 
             if self.__mode == "menu":
@@ -91,7 +165,7 @@ class NetworkScene(BaseScene):
                         self.__client.start_game({
                             "mode": self.__cfg.get("mode", "classic"),
                             "boards": self.__cfg.get("boards", 4),
-                            "rotations": self.__cfg.get("rotations", [self.__cfg.black_color_0])
+                            "rotations": self.__cfg.get("rotations", [self.__cfg_ui.black_color_0])
                         })
                     else:
                         self.__error_msg = "not enough players"
@@ -108,7 +182,7 @@ class NetworkScene(BaseScene):
                     self.__client.start_game({
                         "mode": self.__cfg.get("mode", "classic"),
                         "boards": self.__cfg.get("boards", 4),
-                        "rotations": self.__cfg.get("rotations", [self.__cfg.black_color_0])
+                        "rotations": self.__cfg.get("rotations", [self.__cfg_ui.black_color_0])
                     })
 
             if self.__btn_join_rect.collidepoint(event.pos):
@@ -168,6 +242,12 @@ class NetworkScene(BaseScene):
                 self.__btn_labels[1] = f"{self._director.trad.get_ui_word('code')} : {self.__input_code}"
 
     def update(self):
+        """
+        Updates the network scene state.
+
+        Handles temporary error messages, host creation,
+        connection state changes and synchronized game launching.
+        """
         now = pygame.time.get_ticks()
         for idx, t in list(self.__btn_error_timer.items()):
             if now - t > 2500:
@@ -194,7 +274,7 @@ class NetworkScene(BaseScene):
                 "players": len(payload["players"]),
                 "mode": payload.get("mode", "classic"),
                 "boards": payload.get("boards", 4),
-                "rotations": payload.get("rotations", [self.__cfg.black_color_0]),
+                "rotations": payload.get("rotations", [self.__cfg_ui.black_color_0]),
                 "player_list": payload["players"],
                 "client": self.__client,
                 "network": True
@@ -203,6 +283,14 @@ class NetworkScene(BaseScene):
             self._director.change_scene("game")
 
     def start_host(self):
+        """
+        Creates and starts a local multiplayer lobby server.
+
+        Generates a random port, starts the server and automatically
+        connects the local player as host.
+
+        A unique connection code is generated from the local IP and port.
+        """
         for _ in range(10):
             try:
                 port = random.randint(58000, 60000)
@@ -234,9 +322,20 @@ class NetworkScene(BaseScene):
         self.__error_msg = "Unable to start the server"
 
     def start_join(self):
+        """
+        Starts the lobby connection process in a separate thread.
+        """
         threading.Thread(target=self.do_join, daemon=True).start()
 
     def do_join(self):
+        """
+        Attempts to join an existing multiplayer lobby.
+
+        Reconstructs the target IP address from the entered lobby code,
+        then connects to the remote server.
+
+        Displays an error message if the connection fails.
+        """
         try:
             last_octet = self.__input_code[:-5]
             port = int(self.__input_code[-5:])
@@ -270,6 +369,16 @@ class NetworkScene(BaseScene):
             self.__input_active = "code"
 
     def draw(self, screen):
+        """
+        Draw the entire network scene.
+
+        Display the background, title, menu buttons,
+        lobby information, temporary error messages
+        and the back button depending on the current mode.
+
+        Args:
+            screen (pygame.Surface): Main rendering surface.
+        """
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, self._director.trad.get_ui_word('network') if self.__mode != "lobby" else f"{self._director.trad.get_ui_word('lobby')}  {self.__code or ''}")
 
