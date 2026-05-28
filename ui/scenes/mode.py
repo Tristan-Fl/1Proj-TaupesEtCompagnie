@@ -31,6 +31,7 @@ class ModeMenuScene(BaseScene):
                 if rect.collidepoint(event.pos):
                     if label == self._director.trad.get_ui_word('classic'):
                         self._director.game_config["mode"] = "classic"
+                        self._director.game_config["boards"] = 4
                         self._director.audio.play_sfx("click")
                         self._director.change_scene("players")
                     elif label == self._director.trad.get_ui_word('custom'):
