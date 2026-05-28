@@ -134,7 +134,7 @@ class UIConfig:
         self.welcome_zoom = 1.0
         self.menu_zoom = 1.10
         self.settings_zoom = 1.20
-        self.theme_zoom = 1.20
+        self.themes_zoom = 1.20
         self.version_zoom = 1.20
         self.network_zoom = 1.30
         self.ai_zoom = 1.30
@@ -145,6 +145,7 @@ class UIConfig:
         self.loading_zoom = 1.80
         self.game_zoom = 1.0
         self.victory_zoom = 1.45
+        self.credits_zoom = 1.20
 
         self.current_theme = "DEFAULT"
         self.asset_files = self.get_asset_files(self.current_theme)
