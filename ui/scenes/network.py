@@ -290,7 +290,7 @@ class NetworkScene(BaseScene):
                 "players": len(payload["players"]),
                 "mode": payload.get("mode", "classic"),
                 "boards": payload.get("boards", 4),
-                "rotations": payload.get("rotations", [self.__cfg.black_color_0]),
+                "rotations": payload.get("rotations", [self.__cfg_ui.black_color_0]),
                 "player_list": payload["players"],
                 "client": self.__client,
                 "network": True
