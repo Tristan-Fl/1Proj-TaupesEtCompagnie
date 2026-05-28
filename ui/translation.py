@@ -85,7 +85,7 @@ class Translation:
                 # General
                 "langage": "Langage",
                 "country": "ENGLISH",
-                "TPC": "TAUPE AND COMPANY",
+                "TPC": "MOLES AND COMPANY",
                 "back": "BACK",
                 "quit": "MENU",
                 "main_menu": "MAIN MENU",
@@ -164,7 +164,7 @@ class Translation:
         self.__credits = {
             "fr": {
                 "original_game": "Jeu d'origine",
-                "tpc": "Taupes et Compagnie",
+                "tpc": "Moles et Compagnie",
                 "edited_by": "Édité par",
                 "customers": "Client",
                 "adaptation": "Adaptation du jeu de société au format numérique",
@@ -207,7 +207,7 @@ class Translation:
             },
             "en": {
                 "original_game": "Original game",
-                "tpc": "Taupes and Company",
+                "tpc": "Moles and Company",
                 "edited_by": "Edited by",
                 "customers": "Client",
                 "adaptation": "Adaptation of the board game into digital format",
@@ -231,7 +231,7 @@ class Translation:
 
                 "graphical_themes": "Graphical themes",
                 "default_theme": "DEFAULT",
-                "classic_taupes": "Classic Taupes",
+                "classic_taupes": "Classic Moles",
                 "agents": "AGENTS",
                 "spies": "Spies",
 
