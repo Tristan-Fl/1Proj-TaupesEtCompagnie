@@ -117,6 +117,9 @@ class Director:
     def next_language(self):
         self.trad.next_langage()
 
+    def get_current_scene(self):
+        return self.__current_scene_name
+
     def change_scene(self, scene_name):
         if scene_name == "settings" and self.__current_scene_name == "game":
             self.__saved_game_scene = self.__scene

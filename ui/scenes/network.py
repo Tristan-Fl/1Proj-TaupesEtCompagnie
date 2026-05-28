@@ -10,7 +10,8 @@ from ui.scenes.base_scene import BaseScene
 class NetworkScene(BaseScene):
     def __init__(self, director):
         super().__init__(director)
-        cfg = self._ui_config
+        self.__cfg = self._director.game_config
+        self.__cfg_ui = self._ui_config
 
         self.__mode = "menu"
         self.__input_code = ""
@@ -27,24 +28,24 @@ class NetworkScene(BaseScene):
                              self._director.trad.get_ui_word('join'), self._director.trad.get_ui_word('host')]
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * 4
-        self.__btn_colors = [cfg.white_color_100] * 4
+        self.__btn_colors = [self.__cfg_ui.white_color_100] * 4
 
-        self.__play_rect = pygame.Rect(cfg.black_color_0)
-        self.__name_rect = pygame.Rect(cfg.black_color_0)
-        self.__btn_host_rect = pygame.Rect(cfg.black_color_0)
-        self.__btn_code_rect = pygame.Rect(cfg.black_color_0)
-        self.__btn_join_rect = pygame.Rect(cfg.black_color_0)
-        self.__player_btn_rect = pygame.Rect(cfg.black_color_0)
+        self.__play_rect = pygame.Rect(self.__cfg_ui.black_color_0)
+        self.__name_rect = pygame.Rect(self.__cfg_ui.black_color_0)
+        self.__btn_host_rect = pygame.Rect(self.__cfg_ui.black_color_0)
+        self.__btn_code_rect = pygame.Rect(self.__cfg_ui.black_color_0)
+        self.__btn_join_rect = pygame.Rect(self.__cfg_ui.black_color_0)
+        self.__player_btn_rect = pygame.Rect(self.__cfg_ui.black_color_0)
 
         self.__btn_error_timer = {}
 
         self.__lobby_tab = "players"
         self.__lobby_btn_offsets = [0.0]
-        self.__lobby_btn_colors = [cfg.white_color_100]
-        self.__tab_rect = pygame.Rect(cfg.black_color_0)
+        self.__lobby_btn_colors = [self.__cfg_ui.white_color_100]
+        self.__tab_rect = pygame.Rect(self.__cfg_ui.black_color_0)
         self.__tab_btn_labels = ["SETTINGS" if self.__lobby_tab == "players" else "PLAYERS"]
         self.__tab_btn_offsets = [0.0]
-        self.__tab_btn_colors = [cfg.white_color_100]
+        self.__tab_btn_colors = [self.__cfg_ui.white_color_100]
 
         self.__pawn_images = {}
         pawn_keys = {0: 'Red', 1: 'Blue', 2: 'Green', 3: 'Yellow'}
@@ -58,11 +59,9 @@ class NetworkScene(BaseScene):
 
             if self.__mode == "menu":
                 if self.__name_rect.collidepoint(event.pos):
-                    self._director.audio.play_sfx("click")
                     self.__input_active = "name"
 
                 if self.__btn_host_rect.collidepoint(event.pos):
-                    self._director.audio.play_sfx("click")
                     name = self.__input_name.strip()
                     if not name:
                         self.__btn_labels[0] = self._director.trad.get_ui_word('name_required')
@@ -77,7 +76,6 @@ class NetworkScene(BaseScene):
                     self._director.change_scene("mode")
 
                 if self.__btn_code_rect.collidepoint(event.pos):
-                    self._director.audio.play_sfx("click")
                     if self.__input_name.strip():
                         self.__input_active = "code"
                         self.__error_msg = None
@@ -89,19 +87,16 @@ class NetworkScene(BaseScene):
 
             elif self.__mode == "lobby":
                 if self.__play_rect.collidepoint(event.pos):
-                    self._director.audio.play_sfx("click")
                     if self.__client and self.__client.can_play():
-                        cfg = self._director.game_config
                         self.__client.start_game({
-                            "mode": cfg.get("mode", "classic"),
-                            "boards": cfg.get("boards", 4),
-                            "rotations": cfg.get("rotations", [cfg.black_color_0])
+                            "mode": self.__cfg.get("mode", "classic"),
+                            "boards": self.__cfg.get("boards", 4),
+                            "rotations": self.__cfg.get("rotations", [self.__cfg.black_color_0])
                         })
                     else:
                         self.__error_msg = "not enough players"
 
                 if self.__tab_rect.collidepoint(event.pos):
-                    self._director.audio.play_sfx("click")
                     self.__lobby_tab = "settings" if self.__lobby_tab == "players" else "players"
                     return
 
@@ -109,17 +104,14 @@ class NetworkScene(BaseScene):
                 players = self.__client.get_players() if self.__client else []
                 max_p = self.__client.get_max_players() if self.__client else 0
                 if len(players) >= max_p and self._director.get_host() and self.__client and self.__client.can_play():
-                    self._director.audio.play_sfx("click")
-                    cfg = self._director.game_config
                     self._director.set_start(True)
                     self.__client.start_game({
-                        "mode": cfg.get("mode", "classic"),
-                        "boards": cfg.get("boards", 4),
-                        "rotations": cfg.get("rotations", [cfg.black_color_0])
+                        "mode": self.__cfg.get("mode", "classic"),
+                        "boards": self.__cfg.get("boards", 4),
+                        "rotations": self.__cfg.get("rotations", [self.__cfg.black_color_0])
                     })
 
             if self.__btn_join_rect.collidepoint(event.pos):
-                self._director.audio.play_sfx("click")
                 if not self.__input_name.strip():
                     self.__btn_labels[0] = self._director.trad.get_ui_word('name_required')
                     self.__btn_colors[0] = self._ui_config.error
@@ -136,7 +128,6 @@ class NetworkScene(BaseScene):
 
 
             if self._back_rect.collidepoint(event.pos):
-                self._director.audio.play_sfx("click")
                 if self.__mode == "lobby":
                     if self.__server:
                         self.__server.stop()
@@ -151,6 +142,7 @@ class NetworkScene(BaseScene):
                     self._director.set_host(False)
                 else:
                     self._director.set_host(False)
+                    self._director.game_config["network"] = False
                     self._director.change_scene("version")
 
         if event.type == pygame.KEYDOWN:
@@ -202,7 +194,7 @@ class NetworkScene(BaseScene):
                 "players": len(payload["players"]),
                 "mode": payload.get("mode", "classic"),
                 "boards": payload.get("boards", 4),
-                "rotations": payload.get("rotations", [cfg.black_color_0]),
+                "rotations": payload.get("rotations", [self.__cfg.black_color_0]),
                 "player_list": payload["players"],
                 "client": self.__client,
                 "network": True
@@ -271,7 +263,7 @@ class NetworkScene(BaseScene):
 
             self.__client = client
             self.__mode = "lobby"
-        except Exception as e:
+        except Exception:
             self.__btn_labels[1] = self._director.trad.get_ui_word('code_wrong')
             self.__btn_colors[1] = self._ui_config.error
             self.__btn_error_timer[1] = pygame.time.get_ticks()
@@ -294,8 +286,6 @@ class NetworkScene(BaseScene):
             players = self.__client.get_players()
             max_p = self.__client.get_max_players()
             w, h = screen.get_size()
-            cfg = self._director.game_config
-            cfg_ui = self._ui_config
 
             is_full = len(players) >= max_p
 
@@ -311,11 +301,11 @@ class NetworkScene(BaseScene):
 
             if self.__lobby_tab == "players":
                 sub_labels = [f"  {name}" for name in players]
-                sub_colors = [cfg_ui.player_colors[i] for i in range(len(players))]
+                sub_colors = [self.__cfg_ui.player_colors[i] for i in range(len(players))]
             else:
                 sub_labels = [
-                    f"{self._director.trad.get_ui_word('game_mode')} : {cfg.get('mode', 'classic').upper()}",
-                    f"{self._director.trad.get_ui_word('boards')} : {cfg.get('boards', 4)}"
+                    f"{self._director.trad.get_ui_word('game_mode')} : {self.__cfg.get('mode', 'classic').upper()}",
+                    f"{self._director.trad.get_ui_word('boards')} : {self.__cfg.get('boards', 4)}"
                 ]
                 sub_colors = [self._director.ui_config.white_color_100] * len(sub_labels)
 
@@ -336,9 +326,9 @@ class NetworkScene(BaseScene):
             if lobby_rects:
                 self.__player_btn_rect = lobby_rects[0]
 
-            leave_y = h - cfg_ui.btn_h - 30
-            tab_y = leave_y - cfg_ui.btn_h - 15
-            start_y = int(h * cfg_ui.spaceTilte)
+            leave_y = h - self.__cfg_ui.btn_h - 30
+            tab_y = leave_y - self.__cfg_ui.btn_h - 15
+            start_y = int(h * self.__cfg_ui.spaceTilte)
             tab_btn_start = tab_y - start_y
 
             self.__tab_btn_labels = [self._director.trad.get_ui_word('settings') if self.__lobby_tab == "players" else self._director.trad.get_ui_word('players')]

@@ -40,6 +40,8 @@ class AudioManager:
                 self.__sounds[key] = sound
 
     def play_sfx(self, name):
+        if self.__director.get_current_scene() == "network":
+            return
         sound = self.__sounds.get(name)
         if sound:
             sound.play()
