@@ -4,6 +4,7 @@ import pygame
 from ui.scenes.base_scene import BaseScene
 from ui.hex_render import HexRenderer
 from gameLogic.game_manager import GameManager
+from random import randint
 
 
 class GameScene(BaseScene):
@@ -144,7 +145,12 @@ class GameScene(BaseScene):
 
         # Chargement, rotation et mise à l'échelle de l'image de fond
         self.__bg_hex_pos = (int(left), int(top))
-        board_key = f'B{self.__gameManager.get_current_level()}'
+        level = self.__gameManager.get_current_level()
+        if level > 4:
+            y = randint(1, 4)
+            board_key = f'B{y}'
+        else:
+            board_key = f'B{level}'
         bg_path = self._utils.get_path(self._ui_config.asset_files.get(board_key, ''))
         if os.path.isfile(bg_path):
             orig = pygame.image.load(bg_path).convert_alpha()
