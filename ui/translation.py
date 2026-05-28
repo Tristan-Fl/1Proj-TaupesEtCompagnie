@@ -78,7 +78,12 @@ class Translation:
 
                 #Victory
                 "victory" : "Victoire",
-                "wins" : "A GAGNÉ"
+                "wins" : "A GAGNÉ",
+
+                # GUIDE
+                "after" : "SUIVANT",
+                "before" : "PRECEDENT",
+
             },
             "en": {
                 # General
@@ -156,7 +161,11 @@ class Translation:
 
                 # Victory
                 "victory": "Victoiry",
-                "wins": "WINS"
+                "wins": "WINS",
+
+                # GUIDE
+                "after" : "NEXT",
+                "before" : "LAST",
 
             },
         }
@@ -252,6 +261,9 @@ class Translation:
     def set_language(self, lang):
         if lang in self.__texts:
             self.__lang = lang
+
+    def get_language(self):
+        return self.__lang
 
     def get_ui_word(self, key):
         if key in self.__texts[self.__lang]:
