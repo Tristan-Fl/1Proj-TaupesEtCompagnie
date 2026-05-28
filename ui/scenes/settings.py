@@ -3,7 +3,41 @@ from ui.scenes.base_scene import BaseScene
 
 
 class SettingsScene(BaseScene):
+    """
+        Scene of the game settings.
+
+        Allows you to switch to full screen, to change the language (out of part),
+        and to adjust the volumes of the music and sound effects via
+        interactive sliders with hover animation.
+
+        The back button redirects to the game scene if a game is in progress,
+        or to the main menu otherwise.
+
+        Attributes:
+            __btn_labels (list): Translated labels for buttons (full screen, language).
+            __btn_rects (list): Button collision rectangles.
+            __btn_offsets (list): Animation offsets for each button.
+            __music_volume (float): Current music volume (0.0 to 1.0).
+            __sfx_volume (float): Current volume of sound effects (0.0 to 1.0).
+            __music_slider_rect (pygame.Rect): Collision rectangle of the music slider.
+            __sfx_slider_rect (pygame.Rect): SFX slider collision rectangle.
+            __drag_music (bool): True if the music slider is moving.
+            __drag_sfx (bool): True if the SFX slider is moving.
+            __music_offset (float): Animation offset of the music block.
+            __sfx_offset (float): Animation offset of the SFX block.
+            __music_hovered (bool): True if the music block is hovered.
+            __sfx_hovered (bool): True if the SFX block is hovered.
+        """
     def __init__(self, director):
+        """
+        Initializes the settings scene.
+
+        Retrieves the current volumes from the AudioManager and initializes
+        the off-screen slider rectangles (updated at the first draw).
+
+        Args:
+            director: The director managing the navigation between scenes.
+        """
         super().__init__(director)
 
         cfg_ui_config = self._director.ui_config
@@ -12,8 +46,11 @@ class SettingsScene(BaseScene):
         self.__btn_rects = []
         self.__btn_offsets = [0.0] * len(self.__btn_labels)
 
+        # Volumes retrieved from the AudioManager to initialize the sliders
         self.__music_volume = self._director.audio.get_music_volume()
         self.__sfx_volume = self._director.audio.get_sfx_volume()
+
+        # Rectangles initialized off screen, updated in draw()
         self.__music_slider_rect = pygame.Rect(cfg_ui_config.black_color_0)
         self.__sfx_slider_rect = pygame.Rect(cfg_ui_config.black_color_0)
 
@@ -27,10 +64,26 @@ class SettingsScene(BaseScene):
 
     @staticmethod
     def set_slider_value(slider_rect, mouse_x):
+        """
+        Calculates the normalized value (0.0 to 1.0) of a slider according to mouse position X.
+
+        Args:
+            slider_rect (pygame.Rect): Slider rectangle.
+            mouse_x (int): Current mouse position X.
+
+        Returns:
+            float: Slider value clamped between 0.0 and 1.0.
+        """
         value = (mouse_x - slider_rect.x) / slider_rect.width
         return max(0.0, min(1.0, value))
 
     def go_back(self):
+        """
+        Go back to the previous scene depending on the game state.
+
+        Redirects to the game scene if a game is in progress,
+        to the main menu otherwise.
+        """
         self._director.audio.play_sfx("click")
         if self._director.get_start():
             self._director.change_scene("game")
@@ -38,6 +91,19 @@ class SettingsScene(BaseScene):
             self._director.change_scene("main")
 
     def handle_event(self, event):
+        """
+        Handles mouse and keyboard interactions on the stage.
+
+        Left click: activates the buttons (full screen, language), starts
+        the drag of the sliders or activate the return button.
+        Relaxation: stop the drag.
+        Mouse movement: updates the volumes if a slider is in drag.
+        Keyboard navigation: toggles full screen via nav_key().
+        Escape: return to the previous scene.
+
+        Args:
+            event (pygame.event): Pygame event to process.
+        """
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             for i, rect in enumerate(self.__btn_rects):
                 if rect.collidepoint(event.pos):
@@ -80,6 +146,17 @@ class SettingsScene(BaseScene):
             self.go_back()
 
     def draw(self, screen):
+        """
+        Draw the entire scene settings.
+
+        Adapts the buttons displayed according to whether the game is in progress or not
+        (The language button is only available outside the game). Sets and
+        draw the volume sliders with their hover animation.
+
+        Args:
+            screen (pygame.Surface): Main rendering surface.
+        """
+        # The available buttons vary according to the state of the game
         if not self._director.get_start():
             self.__btn_labels = [self._director.trad.get_ui_word('fullscreen'), self._director.trad.get_next_language_name()]
             self.__btn_offsets = [0.0] * len(self.__btn_labels)
@@ -89,9 +166,7 @@ class SettingsScene(BaseScene):
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, self._director.trad.get_ui_word('settings'))
 
-        _, self.__btn_rects = self._utils.display_btn(
-            screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn, selected_index=self._selected_index
-        )
+        _, self.__btn_rects = self._utils.display_btn(screen, self.__btn_labels, self.__btn_offsets, self._ui_config.font_btn, selected_index=self._selected_index)
         cfg = self._ui_config
         w, h = screen.get_size()
 
@@ -104,6 +179,7 @@ class SettingsScene(BaseScene):
         track_offset = label_h + 8
         block_h = track_offset + slider_h // 2 + knob_r
 
+        # Vertical position of the sliders: under the buttons outside the game, or at a fixed position if a game is in progress
         if not self._director.get_start():
             last_btn = self.__btn_rects[1]
             music_y = last_btn.bottom + 40
@@ -140,6 +216,7 @@ class SettingsScene(BaseScene):
             self._director.audio.play_sfx("hover")
         if sfx_hovered and not self.__sfx_hovered:
             self._director.audio.play_sfx("hover")
+
         self.__music_hovered = music_hovered
         self.__sfx_hovered = sfx_hovered
 
@@ -159,16 +236,31 @@ class SettingsScene(BaseScene):
         slider_colors = (cfg.game_waiting, cfg.white_color_100, cfg.white_color_100)
 
         self.__music_slider_rect = pygame.Rect(mx + 20, music_y + track_offset, slider_w, slider_h)
-        self.__draw_slider(screen, cfg, self._director.trad.get_ui_word('music'), self.__music_volume,
-                           self.__music_slider_rect, music_hovered, mx, slider_colors)
+        self.draw_slider(screen, cfg, self._director.trad.get_ui_word('music'), self.__music_volume, self.__music_slider_rect, music_hovered, mx, slider_colors)
 
         self.__sfx_slider_rect = pygame.Rect(sx + 20, sfx_y + track_offset, slider_w, slider_h)
-        self.__draw_slider(screen, cfg, "SFX", self.__sfx_volume,
-                           self.__sfx_slider_rect, sfx_hovered, sx, slider_colors)
+        self.draw_slider(screen, cfg, "SFX", self.__sfx_volume, self.__sfx_slider_rect, sfx_hovered, sx, slider_colors)
 
         self.draw_back_btn(screen)
 
-    def __draw_slider(self, screen, cfg, label, volume, slider_rect, hovered, offset_x, colors):
+    def draw_slider(self, screen, cfg, label, volume, slider_rect, hovered, offset_x, colors):
+        """
+        Draw a volume slider with its label, track and cursor.
+
+        Displays the label with the current percentage, a background track,
+        a filling track proportional to the volume, and a slider
+        Circular. A contour is drawn around the block when it is hovered over.
+
+        Args:
+            screen (pygame.Surface): Main rendering surface.
+            cfg: UI configuration containing colors, fonts and dimensions.
+            label (str): Name of the displayed slider ("Music", "SFX", etc.).
+            volume (float): Tidal volume between 0.0 and 1.0.
+            slider_rect (pygame.Rect): Rectangle of the slider track.
+            hovered (bool): True if the slider block is hovered over.
+            offset_x (float): Animated horizontal offset of the block.
+            colors (tuple): Color tuple (background track, fill, slider).
+        """
         cfg.game_waiting, cfg.white_color_100, cfg.white_color_100 = colors
         knob_r = cfg.slider_knob_radius
         slider_h = slider_rect.height
@@ -181,6 +273,7 @@ class SettingsScene(BaseScene):
         track_offset = label_h + 24
         label_y = (y - track_offset) + (cfg.btn_h - label_h) // 2
 
+        # Label with current percentage
         text = cfg.font_btn.render(f"{label} : {int(volume * 100)}%", True, cfg.btn_texts_color)
         screen.blit(text, (x, label_y))
 
@@ -188,6 +281,7 @@ class SettingsScene(BaseScene):
             pygame.draw.rect(screen, self._director.ui_config.white_color_100,
                              pygame.Rect(offset_x + 10, y - 50, slider_w + 20, slider_h + 70), 2, border_radius=10)
 
+        # Background track, proportional padding, and circular slider
         pygame.draw.rect(screen, cfg.game_waiting, slider_rect, border_radius=8)
         fill_w = int(slider_w * volume)
         pygame.draw.rect(screen, cfg.white_color_100, (x, y, fill_w, slider_h), border_radius=8)
