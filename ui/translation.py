@@ -1,5 +1,21 @@
 class Translation:
+    """
+    Translation manager for the user interface.
+
+    Stores all translated texts used by the game
+    and allows switching between available languages.
+
+    Attributes:
+        __lang (str): Current selected language.
+        __texts (dict): User interface translations by language.
+        __credits (dict): Credits screen translations by language.
+    """
     def __init__(self):
+        """
+        Initializes the translation manager with French as default language.
+
+        Loads the user interface translations and the credits translations.
+        """
         self.__lang = "fr"
         self.__texts = self._texts = {
             "fr": {
@@ -250,26 +266,64 @@ class Translation:
         }
 
     def set_language(self, lang):
+        """
+        Changes the current language.
+
+        The language is changed only if it exists
+        in the available translations.
+
+        Args:
+            lang (str): Language code to set.
+        """
         if lang in self.__texts:
             self.__lang = lang
 
     def get_ui_word(self, key):
+        """
+        Returns a translated user interface word.
+
+        Args:
+            key (str): Translation key to retrieve.
+
+        Returns:
+            str: Translated text corresponding to the key.
+        """
         if key in self.__texts[self.__lang]:
             return self.__texts[self.__lang][key]
         return print(f"Error Loading Word {key}")
 
     def get_credit_trans(self,key):
+        """
+        Returns a translated credits text.
+
+        Args:
+            key (str): Credits translation key to retrieve.
+
+        Returns:
+            str: Translated text corresponding to the key.
+        """
         if key in self.__credits[self.__lang]:
             return self.__credits[self.__lang][key]
         return print(f"Error Loading Word {key}")
 
     def next_langage(self):
+        """
+        Switches to the next available language.
+
+        The language switches between French and English.
+        """
         langs = ["fr", "en"]
         current_index = langs.index(self.__lang)
         next_index = (current_index + 1) % len(langs)
         self.__lang = langs[next_index]
 
     def get_next_language_name(self):
+        """
+        Returns the display name of the next available language.
+
+        Returns:
+            str: Name of the next language.
+        """
         langs = ["fr", "en"]
         current_index = langs.index(self.__lang)
         next_index = (current_index + 1) % len(langs)

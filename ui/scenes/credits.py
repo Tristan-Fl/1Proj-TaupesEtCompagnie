@@ -33,12 +33,8 @@ class CreditsScene(BaseScene):
         """
         Builds the formatted credits content list.
 
-        Each entry contains:
-            - font
-            - displayed text
-            - text color
-            - top margin
-            - left margin
+        Each entry contains the font, displayed text,
+        text color, top margin and left margin.
 
         Returns:
             list: Formatted credits entries.
