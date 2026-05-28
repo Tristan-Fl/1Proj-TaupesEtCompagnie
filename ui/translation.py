@@ -288,6 +288,12 @@ class Translation:
             self.__lang = lang
 
     def get_language(self):
+        """
+        Returns the current selected language code.
+
+        Returns:
+            str: Current language code (e.g. ``"fr"``, ``"en"``).
+        """
         return self.__lang
 
     def get_ui_word(self, key):
