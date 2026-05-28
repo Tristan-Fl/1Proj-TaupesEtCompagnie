@@ -17,6 +17,19 @@ Projet de jeu de plateau hexagonal en Python/Pygame, SUPINFO Tours Groupe 1.
 
 .. toctree::
    :maxdepth: 1
+   :caption: Manuel du jeu
+
+   manual/regles
+   manual/lancer
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Architecture (UML)
+
+   uml/architecture
+
+.. toctree::
+   :maxdepth: 1
    :caption: Modèle de données
 
    algo/tile
@@ -70,18 +83,3 @@ Projet de jeu de plateau hexagonal en Python/Pygame, SUPINFO Tours Groupe 1.
 
    audio
    translation
-
-.. toctree::
-   :maxdepth: 1
-   :caption: Architecture & UML
-
-   uml/architecture
-   uml/classes
-   uml/flux
-
-.. toctree::
-   :maxdepth: 1
-   :caption: Manuel du jeu
-
-   manual/regles
-   manual/lancer
