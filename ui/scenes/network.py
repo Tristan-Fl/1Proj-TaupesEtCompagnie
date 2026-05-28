@@ -9,17 +9,13 @@ from ui.scenes.base_scene import BaseScene
 
 class NetworkScene(BaseScene):
     """
-    Network multiplayer scene.
+    Multiplayer network scene.
 
-    Allows players to host or join an online lobby using
-    a generated connection code. The lobby displays connected
-    players, game settings and allows the host to launch the game.
+    Allows players to host or join a multiplayer lobby
+    using a generated connection code.
 
-    The scene supports:
-        - local hosting
-        - joining via code
-        - lobby management
-        - synchronized game launching
+    The lobby displays connected players, game settings
+    and allows the host to launch the game.
 
     Attributes:
         __cfg (dict): Reference to the game configuration.
@@ -29,18 +25,18 @@ class NetworkScene(BaseScene):
 
         __input_code (str): Current entered lobby code.
         __input_name (str): Current entered player name.
-        __input_active (str | None): Active input field.
+        __input_active (str): Currently active input field.
 
         __error_msg (str): Current displayed error message.
 
         __host_name (str): Name of the lobby host.
-        __server (LobbyServer): Active lobby server.
-        __client (LobbyClient): Active lobby client.
+        __server (LobbyServer): Current lobby server.
+        __client (LobbyClient): Current lobby client.
         __code (str): Generated lobby code.
 
-        __btn_labels (list): Labels for menu buttons.
+        __btn_labels (list): Labels for the menu buttons.
         __btn_rects (list): Button collision rectangles.
-        __btn_offsets (list): Animation offsets for buttons.
+        __btn_offsets (list): Animation offsets for the buttons.
         __btn_colors (list): Current button text colors.
 
         __play_rect (pygame.Rect): Play button collision rectangle.
@@ -48,17 +44,18 @@ class NetworkScene(BaseScene):
         __btn_host_rect (pygame.Rect): Host button collision rectangle.
         __btn_code_rect (pygame.Rect): Code input collision rectangle.
         __btn_join_rect (pygame.Rect): Join button collision rectangle.
-        __player_btn_rect (pygame.Rect): Lobby main button collision rectangle.
+        __player_btn_rect (pygame.Rect): Main lobby button collision rectangle.
 
         __btn_error_timer (dict): Timers for temporary error messages.
 
         __lobby_tab (str): Current lobby tab ("players" or "settings").
+
         __lobby_btn_offsets (list): Animation offsets for lobby buttons.
         __lobby_btn_colors (list): Lobby button colors.
 
-        __tab_rect (pygame.Rect): Tab switch button collision rectangle.
-        __tab_btn_labels (list): Tab switch button labels.
-        __tab_btn_offsets (list): Tab button animation offsets.
+        __tab_rect (pygame.Rect): Tab button collision rectangle.
+        __tab_btn_labels (list): Labels for the tab switch button.
+        __tab_btn_offsets (list): Animation offsets for the tab button.
         __tab_btn_colors (list): Tab button colors.
 
         __pawn_images (dict): Pawn preview images indexed by player color.
@@ -120,23 +117,14 @@ class NetworkScene(BaseScene):
 
     def handle_event(self, event):
         """
-        Handles mouse and keyboard interactions on the network scene.
+        Handles mouse and keyboard interactions on the scene.
 
-        Menu mode:
-            - name input
-            - code input
-            - host lobby
-            - join lobby
+        Allows entering a player name and a lobby code,
+        hosting or joining a lobby, starting the game,
+        switching lobby tabs and leaving the lobby.
 
-        Lobby mode:
-            - launch game
-            - switch tabs
-            - leave lobby
-
-        Keyboard input handles:
-            - text typing
-            - code entry
-            - validation
+        Keyboard interactions also handle text typing
+        and code entry validation.
 
         Args:
             event (pygame.event): Pygame event to process.
@@ -257,12 +245,8 @@ class NetworkScene(BaseScene):
         """
         Updates the network scene state.
 
-        Handles:
-            - temporary error messages
-            - automatic host creation
-            - connection status
-            - game start synchronization
-            - lobby transitions
+        Handles temporary error messages, host creation,
+        connection state changes and synchronized game launching.
         """
         now = pygame.time.get_ticks()
         for idx, t in list(self.__btn_error_timer.items()):
@@ -385,6 +369,16 @@ class NetworkScene(BaseScene):
             self.__input_active = "code"
 
     def draw(self, screen):
+        """
+        Draw the entire network scene.
+
+        Display the background, title, menu buttons,
+        lobby information, temporary error messages
+        and the back button depending on the current mode.
+
+        Args:
+            screen (pygame.Surface): Main rendering surface.
+        """
         self._utils.zoom_in_background(screen, "BG_menu")
         self._utils.display_title(screen, self._director.trad.get_ui_word('network') if self.__mode != "lobby" else f"{self._director.trad.get_ui_word('lobby')}  {self.__code or ''}")
 

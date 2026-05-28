@@ -4,8 +4,30 @@ from ui.translation import Translation
 
 
 class UIConfig:
-    def __init__(self):
+    """
+    User interface configuration manager.
 
+    Stores all UI settings used by the game such as
+    fonts, colors, layouts, button settings,
+    zoom values and theme assets.
+
+    Also handles theme application and asset retrieval.
+
+    Attributes:
+        trad (Translation): Translation manager.
+
+        current_theme (str): Currently applied theme.
+        asset_files (dict): Asset paths for the active theme.
+
+        player_colors (list): Colors used for players.
+        COLORS (dict): Colors used for board tiles.
+        PHASE_LABELS (dict): Labels and colors for game phases.
+    """
+    def __init__(self):
+        """
+        Initializes all UI settings, fonts, colors,
+        layouts, themes and asset paths.
+        """
         # Font
         self.font_title = pygame.font.Font(None, 90)
 
@@ -36,7 +58,7 @@ class UIConfig:
         # Settings
         self.slider_knob_radius = 8
 
-        # Colors bases
+        # Bases colors
         self.white_color_100 = (255, 255, 255)
         self.white_color_50 = (255, 255, 255, 50)
         self.black_color_100 = (0, 0, 0)
@@ -103,7 +125,7 @@ class UIConfig:
 
         self.trad = Translation()
 
-        # Couleurs des cases hexagonales
+        # Hexagonal box colors
         self.COLORS = {
             'normal': self.grey_darker_color_100,
             'hole': self.grey_darker_color_100,
@@ -111,7 +133,7 @@ class UIConfig:
             'occupied': self.grey_darker_color_100,
         }
 
-        # Labels et couleurs des phases de jeu
+        # Game phase labels and colors
         self.PHASE_LABELS = {
             'PLACEMENT': (self.trad.get_ui_word('placement'), self.brown_color_100),
             'WAIT_DISK': (self.trad.get_ui_word('pick_a_disk'), self.brown_color_100),
@@ -130,7 +152,7 @@ class UIConfig:
         self.target_offset = 20
         self.anim_speed = 0.18
 
-        # Zoom par scène
+        # Zoom by scene
         self.welcome_zoom = 1.0
         self.menu_zoom = 1.10
         self.settings_zoom = 1.20
@@ -155,6 +177,18 @@ class UIConfig:
         self.asset_files = self.get_asset_files("DEFAULT")
 
     def get_tile_color(self, tile):
+        """
+        Returns the display color of a tile.
+
+        The color depends on the tile state:
+        hole, special tile, occupied tile or normal tile.
+
+        Args:
+            tile: Tile object to analyze.
+
+        Returns:
+            tuple: RGB color of the tile.
+        """
         if tile.get_hole():
             return self.COLORS['hole']
         elif tile.get_special():
@@ -165,6 +199,15 @@ class UIConfig:
 
     @staticmethod
     def get_asset_files(theme: str) -> dict:
+        """
+        Returns all asset paths associated with a theme.
+
+        Args:
+            theme (str): Theme name.
+
+        Returns:
+            dict: Asset paths indexed by asset name.
+        """
         THEME_FOLDERS = {
             "DEFAULT": "taupes",
             "AGENTS": "agents"
@@ -179,6 +222,12 @@ class UIConfig:
             'H2': f'{base}/holes/H2.png',
             'H3': f'{base}/holes/H3.png',
             'H4': f'{base}/holes/H4.png',
+            '1_en' : f'{base}/manual/en/1_en.jpg',
+            '2_en': f'{base}/manual/en/2_en.jpg',
+            '3_en': f'{base}/manual/en/3_en.jpg',
+            '1_fr': f'{base}/manual/fr/1_fr.jpg',
+            '2_fr': f'{base}/manual/fr/2_fr.jpg',
+            '3_fr': f'{base}/manual/fr/3_fr.jpg',
             'D_return': f'{base}/disks/D_return.png',
             'D0': f'{base}/disks/D0.png',
             'D1': f'{base}/disks/D1.png',
@@ -205,6 +254,15 @@ class UIConfig:
 
     @staticmethod
     def get_theme_music(theme: str) -> str:
+        """
+        Returns the background music path associated with a theme.
+
+        Args:
+            theme (str): Theme name.
+
+        Returns:
+            str: Music file path.
+        """
         music_files = {
             "DEFAULT": "ui/assets/audio/music/classic.mp3",
             "AGENTS": "ui/assets/audio/music/agents.mp3",
@@ -212,6 +270,15 @@ class UIConfig:
         return music_files.get(theme, "ui/assets/audio/music/classic.mp3")
 
     def apply_theme(self, theme: str):
+        """
+        Applies a graphical theme to the user interface.
+
+        Updates colors, asset paths,
+        game interface colors and phase labels.
+
+        Args:
+            theme (str): Theme name to apply.
+        """
         self.current_theme = theme
         self.asset_files = self.get_asset_files(theme)
         if theme == "AGENTS":

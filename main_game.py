@@ -24,6 +24,47 @@ from ui.translation import Translation
 
 
 class Director:
+    """
+    Main game director.
+
+    Manages scene transitions, shared managers,
+    global game state and the main application loop.
+
+    The director is responsible for:
+    scene management, audio management,
+    UI configuration, translations,
+    zoom transitions and multiplayer state.
+
+    Attributes:
+        trad (Translation): Translation manager.
+        ui_config (UIConfig): User interface configuration manager.
+        utils (Utils): Utility manager.
+        audio (AudioManager): Audio manager.
+
+        game_config (dict): Global game configuration.
+
+        fullscreen (bool): Current fullscreen state.
+
+        __screen (pygame.Surface): Main game window.
+        __clock (pygame.time): Main game clock.
+
+        __scene: Current active scene.
+        __current_scene_name (str): Name of the current scene.
+
+        __running (bool): Main application loop state.
+
+        __current_zoom (float): Current background zoom value.
+        __target_zoom (float): Target zoom value for transitions.
+
+        __game_start (bool): Current game start state.
+
+        __host (bool): Current host state for multiplayer.
+        __code (str): Current lobby code.
+        __network_client: Current multiplayer client.
+        __player_name (str | None): Current player name.
+
+        __saved_game_scene: Saved game scene used when opening settings.
+    """
     SCENES = {
         "welcome": WelcomeScene,
         "main": MainMenuScene,
@@ -44,6 +85,13 @@ class Director:
     }
 
     def __init__(self):
+        """
+        Initializes the director and all shared game managers.
+
+        Creates the game window, initializes pygame,
+        shared managers, game state variables
+        and multiplayer variables.
+        """
         pygame.mixer.pre_init(44100, -16, 2, 512)
         pygame.init()
 
@@ -76,51 +124,116 @@ class Director:
 
 
     def set_start(self, start):
+        """
+        Updates the current game start state.
+
+        Args:
+            start (bool): New game start state.
+        """
         self.__game_start = start
 
     def get_start(self):
+        """
+        Returns the current game start state.
+
+        Returns:
+            bool: Current game start state.
+        """
         return self.__game_start
 
     def get_player_name(self):
+        """
+        Returns the current player name.
+
+        Returns:
+            str : Current player name.
+        """
         return self.__player_name
 
     def set_player_name(self, player_name):
+        """
+        Updates the current player name.
+
+        Args:
+            player_name (str): New player name.
+        """
         self.__player_name = player_name
 
     def get_screen(self):
+        """
+        Returns the main game window.
+        """
         return self.__screen
 
     def get_zoom(self):
+        """
+        Returns the current background zoom value.
+        """
         return self.__current_zoom
 
     def get_host(self):
+        """
+        Returns the current multiplayer host state.
+        """
         return self.__host
 
     def set_host(self, host):
+        """
+        Updates the multiplayer host state.
+        """
         self.__host = host
 
     def get_code(self):
+        """
+        Returns the current multiplayer lobby code.
+        """
         return self.__code
 
     def set_code(self, code):
+        """
+        Updates the current multiplayer lobby code.
+        """
         self.__code = code
 
     def get_network_client(self):
+        """
+        Returns the current multiplayer client.
+        """
         return self.__network_client
 
     def set_network_client(self, network_client):
+        """
+        Updates the current multiplayer client.
+        """
         self.__network_client = network_client
 
     def set_running_f(self):
+        """
+        Stops the main application loop.
+        """
         self.__running = False
 
     def next_language(self):
+        """
+        Switches to the next available language.
+        """
         self.trad.next_langage()
 
     def get_current_scene(self):
+        """
+        Returns the name of the current active scene.
+        """
         return self.__current_scene_name
 
     def change_scene(self, scene_name):
+        """
+        Changes the current active scene.
+
+        Handles:
+        scene creation, zoom transitions,
+        game scene restoration, music changes
+        and multiplayer state cleanup.
+        """
         if scene_name == "settings" and self.__current_scene_name == "game":
             self.__saved_game_scene = self.__scene
 
@@ -159,6 +272,14 @@ class Director:
             self.audio.play_music(self.ui_config.get_theme_music(current_theme))
 
     def loop(self):
+        """
+        Starts the main application loop.
+
+        Handles:
+        event processing, scene updates,
+        rendering, zoom interpolation
+        and display refresh.
+        """
         while self.__running:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
