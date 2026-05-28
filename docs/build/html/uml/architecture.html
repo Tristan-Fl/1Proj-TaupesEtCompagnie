@@ -20,7 +20,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Recherche" href="../search.html" />
-    <link rel="prev" title="Translation" href="../translation.html" /> 
+    <link rel="next" title="Tile" href="../algo/tile.html" />
+    <link rel="prev" title="&lt;no title&gt;" href="../intro/installation.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -42,7 +43,15 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Modèle de données</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro/choix_techniques.html">Choix techniques</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architecture (UML)</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Architecture UML</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Modèle de données</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../algo/tile.html">Tile</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../algo/pawn.html">Pawn</a></li>
@@ -88,10 +97,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../audio.html">Audio Manager</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../translation.html">Translation</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Architecture &amp; UML</span></p>
-<ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Architecture UML</a></li>
-</ul>
 
         </div>
       </div>
@@ -119,17 +124,45 @@
              
   <section id="architecture-uml">
 <h1>Architecture UML<a class="headerlink" href="#architecture-uml" title="Lien vers cette rubrique"></a></h1>
+<p>Diagramme de cas d’utilisation :</p>
+<a class="reference internal image-reference" href="../_images/diagramme_cas_utilisation.png"><img alt="Diagramme de classes" class="align-center" src="../_images/diagramme_cas_utilisation.png" style="width: 80%;" />
+</a>
+<ul class="simple">
+<li><dl class="simple">
+<dt>Playeur A</dt><dd><p>Est obligé de configurer une partie pour jouer, une fois qu’elle a été configurée, il pourra jouer.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Playeur B</dt><dd><p>Est obligé d’attendre que le playeur A crée la partie pour pouvoir jouer.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Playeur C</dt><dd><p>Est obligé de rejoindre un lobby pour jouer une partie avec le Playeur A.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>AI</dt><dd><p>Peut jouer uniquement si le playeur A joue en local et contre l’IA.</p>
+</dd>
+</dl>
+</li>
+</ul>
 <p>Diagramme de classes :</p>
 <a class="reference internal image-reference" href="../_images/diagramme_classes.png"><img alt="Diagramme de classes" class="align-center" src="../_images/diagramme_classes.png" style="width: 80%;" />
 </a>
-<p>Diagramme utilisateur :</p>
+<p>Diagramme de séquence :</p>
+<p>Diagramme d’états-transitions :</p>
+<p>Diagramme d’activités :</p>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
-        <a href="../translation.html" class="btn btn-neutral float-left" title="Translation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="../intro/installation.html" class="btn btn-neutral float-left" title="&lt;no title&gt;" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="../algo/tile.html" class="btn btn-neutral float-right" title="Tile" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

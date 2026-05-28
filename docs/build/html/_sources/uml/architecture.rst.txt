@@ -1,6 +1,22 @@
 Architecture UML
 ================
 
+Diagramme de cas d'utilisation :
+
+.. image:: ../uml/assets/diagramme_cas_utilisation.png
+   :alt: Diagramme de classes
+   :align: center
+   :width: 80%
+
+- Playeur A
+    Est obligé de configurer une partie pour jouer, une fois qu'elle a été configurée, il pourra jouer.
+- Playeur B
+    Est obligé d'attendre que le playeur A crée la partie pour pouvoir jouer.
+- Playeur C
+    Est obligé de rejoindre un lobby pour jouer une partie avec le Playeur A.
+- AI
+    Peut jouer uniquement si le playeur A joue en local et contre l'IA.
+
 Diagramme de classes :
 
 .. image:: ../uml/assets/diagramme_classes.png
@@ -8,4 +24,8 @@ Diagramme de classes :
    :align: center
    :width: 80%
 
-Diagramme utilisateur :
+Diagramme de séquence :
+
+Diagramme d'états-transitions :
+
+Diagramme d'activités :
