@@ -161,6 +161,94 @@ class Translation:
 
             },
         }
+        self.__credits = {
+            "fr": {
+                "original_game": "Jeu d'origine",
+                "tpc": "Taupes et Compagnie",
+                "edited_by": "Édité par",
+                "customers": "Client",
+                "adaptation": "Adaptation du jeu de société au format numérique",
+                "team": "Équipe",
+                "project_leader": "Chef de projet",
+                "game_logique": "Logique du jeu",
+                "director_ui": "Directeur artistique",
+                "song_designer": "Concepteur sonore",
+                "graphique_designer": "Graphiste",
+                "network": "Réseau",
+                "ai": "Intelligence artificielle",
+                "translation": "Traduction et localisation",
+                "technical_stack": "Stack technique",
+
+                "language_engine": "Langage & moteur",
+                "hexagonal_grids": "Grilles hexagonales",
+                "homemade_algorithm": "Algorithme maison (sans bibliothèque externe)",
+                "tcp_sockets": "Sockets TCP (bibliothèque standard Python)",
+                "versioning": "Gestion de versions",
+                "documentation": "Documentation",
+
+                "graphical_themes": "Thèmes graphiques",
+                "default_theme": "DÉFAUT",
+                "classic_taupes": "Taupes classiques",
+                "agents": "AGENTS",
+                "spies": "Espions",
+
+                "award": "Remerciements",
+                "visual_assets": "Ressources visuelles",
+                "official_rules": "Règles officielles",
+                "sound_effects": "Effets sonores obtenus sur",
+                "beta_testers": "& tous les bêta-testeurs",
+
+                "school_project_1": "Ce projet scolaire de 6 mois a été réalisé dans le cadre",
+                "school_project_2": "d'une évaluation de progression de niveau durant l'année",
+                "school_project_3": "universitaire 2025–2026. Tous les droits de propriété",
+                "school_project_4": "intellectuelle liés à cette œuvre appartiennent à ses auteurs.",
+                "school_project_5": "Elle ne peut en aucun cas être copiée, reproduite",
+                "school_project_6": "ou réutilisée."
+            },
+            "en": {
+                "original_game": "Original game",
+                "tpc": "Taupes and Company",
+                "edited_by": "Edited by",
+                "customers": "Client",
+                "adaptation": "Adaptation of the board game into digital format",
+                "team": "Team",
+                "project_leader": "Project manager",
+                "game_logique": "Game logic",
+                "director_ui": "Art director",
+                "song_designer": "Sound designer",
+                "graphique_designer": "Graphic designer",
+                "network": "Networking",
+                "ai": "Artificial intelligence",
+                "translation": "Translation and localization",
+                "technical_stack": "Technical stack",
+
+                "language_engine": "Language & engine",
+                "hexagonal_grids": "Hexagonal grids",
+                "homemade_algorithm": "Custom algorithm (without external library)",
+                "tcp_sockets": "TCP sockets (Python standard library)",
+                "versioning": "Version control",
+                "documentation": "Documentation",
+
+                "graphical_themes": "Graphical themes",
+                "default_theme": "DEFAULT",
+                "classic_taupes": "Classic Taupes",
+                "agents": "AGENTS",
+                "spies": "Spies",
+
+                "award": "Acknowledgements",
+                "visual_assets": "Visual assets",
+                "official_rules": "Official rules",
+                "sound_effects": "Sound effects obtained from",
+                "beta_testers": "& all beta testers",
+
+                "school_project_1": "This 6-month school project was carried out as part",
+                "school_project_2": "of a skills assessment during the",
+                "school_project_3": "2025–2026 academic year. All intellectual property rights",
+                "school_project_4": "related to this work belong to its authors. It may not",
+                "school_project_5": "under any circumstances be copied, reproduced,",
+                "school_project_6": "or reused."
+            }
+        }
 
     def set_language(self, lang):
         if lang in self._texts:
@@ -169,6 +257,11 @@ class Translation:
     def get_ui_word(self, key):
         if key in self._texts[self.__lang]:
             return self._texts[self.__lang][key]
+        return print(f"Error Loading Word {key}")
+
+    def get_credit_trans(self,key):
+        if key in self.__credits[self.__lang]:
+            return self.__credits[self.__lang][key]
         return print(f"Error Loading Word {key}")
 
     def next_langage(self):

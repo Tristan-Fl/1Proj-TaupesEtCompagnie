@@ -20,67 +20,83 @@ class CreditsScene(BaseScene):
 
         # (font, texte, couleur, margin_top, margin_left)
         return [
-            (cfg.font_btn, "Original Game", gold,   0, 0),
-            (cfg.font_phase, "Taupes and Company", white,  8, 0),
+            (cfg.font_btn, self._director.trad.get_credit_trans('original_game'), gold, 0, 0),
+            (cfg.font_phase, self._director.trad.get_credit_trans('tpc'), white, 8, 0),
             (cfg.font_ui, "© Virginia Charves & Bertram Kaes", grey, 4, 0),
-            (cfg.font_ui, "Edited by Ravensburger", grey, 4, 0),
+            (cfg.font_ui, f"{self._director.trad.get_credit_trans('edited_by')} Ravensburger", grey, 4, 0),
 
-            (cfg.font_btn, "Customer", accent, 36, 0),
+            (cfg.font_btn, self._director.trad.get_credit_trans('customers'), accent, 36, 0),
             (cfg.font_phase, "Smart Kids", white, 8, 0),
-            (cfg.font_ui, "Adaptation of the set to digital", grey, 4, 15),
+            (cfg.font_ui, self._director.trad.get_credit_trans('adaptation'), grey, 4, 15),
 
-            (cfg.font_btn, "Team", accent, 36, 0),
-            (cfg.font_phase, "Project leader", white,  8, 0),
+            (cfg.font_btn, self._director.trad.get_credit_trans('team'), accent, 36, 0),
+            (cfg.font_phase, self._director.trad.get_credit_trans('project_leader'), white, 8, 0),
             (cfg.font_ui, "Timoté BOURLON", grey, 4, 15),
-            (cfg.font_phase, "Game logic", white, 8, 0),
+
+            (cfg.font_phase, self._director.trad.get_credit_trans('game_logique'), white, 8, 0),
             (cfg.font_ui, "Eliott BOISARD", grey, 4, 15),
             (cfg.font_ui, "Timoté BOURLON", grey, 4, 15),
-            (cfg.font_phase, "Graphic director", white, 8, 0),
-            (cfg.font_ui, "Tristan FLOGNY", grey,  4, 15),
-            (cfg.font_phase, "Song designer", white, 8, 0),
+
+            (cfg.font_phase, self._director.trad.get_credit_trans('director_ui'), white, 8, 0),
+            (cfg.font_ui, "Tristan FLOGNY", grey, 4, 15),
+
+            (cfg.font_phase, self._director.trad.get_credit_trans('song_designer'), white, 8, 0),
             (cfg.font_ui, "Maxence GATIGNOL", grey, 4, 15),
-            (cfg.font_phase, "Graphique designer", white, 8, 0),
+
+            (cfg.font_phase, self._director.trad.get_credit_trans('graphique_designer'), white, 8, 0),
             (cfg.font_ui, "Maxence GATIGNOL", grey, 4, 15),
             (cfg.font_ui, "Tristan FLOGNY", grey, 4, 15),
-            (cfg.font_phase, "Network", white, 8, 0),
-            (cfg.font_ui, "Timoté BOURLON", grey,  4, 15),
-            (cfg.font_phase, "Artificial intelligence", white, 8, 0),
-            (cfg.font_ui, "Eliott BOISARD", grey, 4, 15),
-            (cfg.font_phase, "Translation and Logic Translation", white, 8, 0),
+
+            (cfg.font_phase, self._director.trad.get_credit_trans('network'), white, 8, 0),
+            (cfg.font_ui, "Timoté BOURLON", grey, 4, 15),
+
+            (cfg.font_phase, self._director.trad.get_credit_trans('ai'), white, 8, 0),
             (cfg.font_ui, "Eliott BOISARD", grey, 4, 15),
 
-            (cfg.font_btn, "Technical stack", accent, 36, 0),
-            (cfg.font_phase, "Language & engine", white, 8, 0),
-            (cfg.font_ui, "Python 3  +  Pygame", grey, 4, 15),
-            (cfg.font_phase, "Hexagonal grids", white, 16, 0),
-            (cfg.font_ui, "Home-made algorithm (Without library)", grey, 4, 15),
-            (cfg.font_phase, "Network", white, 16, 0),
-            (cfg.font_ui, "Sockets TCP (Python standard library)", grey, 4, 15),
-            (cfg.font_phase, "Versioning", white, 16, 0),
+            (cfg.font_phase, self._director.trad.get_credit_trans('translation'), white, 8, 0),
+            (cfg.font_ui, "Eliott BOISARD", grey, 4, 15),
+
+            (cfg.font_btn, self._director.trad.get_credit_trans('technical_stack'), accent, 36, 0),
+
+            (cfg.font_phase, self._director.trad.get_credit_trans('language_engine'), white, 8, 0),
+            (cfg.font_ui, "Python 3 + Pygame", grey, 4, 15),
+
+            (cfg.font_phase, self._director.trad.get_credit_trans('hexagonal_grids'), white, 16, 0),
+            (cfg.font_ui, self._director.trad.get_credit_trans('homemade_algorithm'), grey, 4, 15),
+
+            (cfg.font_phase, self._director.trad.get_credit_trans('network'), white, 16, 0),
+            (cfg.font_ui, self._director.trad.get_credit_trans('tcp_sockets'), grey, 4, 15),
+
+            (cfg.font_phase, self._director.trad.get_credit_trans('versioning'), white, 16, 0),
             (cfg.font_ui, "GitHub", grey, 4, 15),
-            (cfg.font_ui, "Documentation", white, 4, 0),
+
+            (cfg.font_phase, self._director.trad.get_credit_trans('documentation'), white, 4, 0),
             (cfg.font_ui, "Sphinx", grey, 4, 15),
 
-            (cfg.font_btn, "Graphical themes", accent, 36, 0),
-            (cfg.font_ui, "DEFAULT", white, 8, 0),
-            (cfg.font_ui, "Classic Taupes", grey, 8, 15),
-            (cfg.font_ui, "AGENTS", white, 4, 0),
-            (cfg.font_ui, "Espions", grey, 4, 15),
+            (cfg.font_btn, self._director.trad.get_credit_trans('graphical_themes'), accent, 36, 0),
 
-            (cfg.font_btn, "Award", gold, 36, 0),
+            (cfg.font_ui, self._director.trad.get_credit_trans('default_theme'), white, 8, 0),
+            (cfg.font_ui, self._director.trad.get_credit_trans('classic_taupes'), grey, 8, 15),
+
+            (cfg.font_ui, self._director.trad.get_credit_trans('agents'), white, 4, 0),
+            (cfg.font_ui, self._director.trad.get_credit_trans('spies'), grey, 4, 15),
+
+            (cfg.font_btn, self._director.trad.get_credit_trans('award'), gold, 36, 0),
+
             (cfg.font_ui, "SUPINFO Promo 2025 (Group 1 Tours)", white, 8, 0),
-            (cfg.font_ui, "BoardGameGeek (Visual assets)", grey, 4, 0),
-            (cfg.font_ui, "Ravensburger (Official rules)", grey, 4, 0),
+            (cfg.font_ui, f"BoardGameGeek ({self._director.trad.get_credit_trans('visual_assets')})", grey, 4, 0),
+            (cfg.font_ui, f"Ravensburger ({self._director.trad.get_credit_trans('official_rules')})", grey, 4, 0),
             (cfg.font_ui, "Pygame Community", grey, 4, 0),
-            (cfg.font_ui, "Sound effects obtained on https://www.zapsplat.com", grey, 4, 0),
-            (cfg.font_ui, "& all beta testers", dim, 4, 0),
+            (cfg.font_ui, f"{self._director.trad.get_credit_trans('sound_effects')} https://www.zapsplat.com", grey, 4,
+             0),
+            (cfg.font_ui, self._director.trad.get_credit_trans('beta_testers'), dim, 4, 0),
 
-            (cfg.font_ui, "This 6-month school project was carried out as part", grey, 36, 0),
-            (cfg.font_ui, "of a level progression assessment during the", grey, 4, 0),
-            (cfg.font_ui, "2025 - 2026 academic year. All intellectual rights", grey, 4, 0),
-            (cfg.font_ui, "of this work belong to its authors. It may not", grey, 4, 0),
-            (cfg.font_ui, "under any circumstances be copied, reproduced,", grey, 4, 0),
-            (cfg.font_ui, "or reused.", grey, 4, 0),
+            (cfg.font_ui, self._director.trad.get_credit_trans('school_project_1'), grey, 36, 0),
+            (cfg.font_ui, self._director.trad.get_credit_trans('school_project_2'), grey, 4, 0),
+            (cfg.font_ui, self._director.trad.get_credit_trans('school_project_3'), grey, 4, 0),
+            (cfg.font_ui, self._director.trad.get_credit_trans('school_project_4'), grey, 4, 0),
+            (cfg.font_ui, self._director.trad.get_credit_trans('school_project_5'), grey, 4, 0),
+            (cfg.font_ui, self._director.trad.get_credit_trans('school_project_6'), grey, 4, 0),
 
         ]
 
