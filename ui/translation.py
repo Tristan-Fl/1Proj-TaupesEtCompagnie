@@ -308,7 +308,7 @@ class Translation:
         """
         if key in self.__texts[self.__lang]:
             return self.__texts[self.__lang][key]
-        return print(f"Error Loading Word {key}")
+        return key
 
     def get_credit_trans(self,key):
         """
@@ -322,7 +322,7 @@ class Translation:
         """
         if key in self.__credits[self.__lang]:
             return self.__credits[self.__lang][key]
-        return print(f"Error Loading Word {key}")
+        return key
 
     def next_langage(self):
         """
