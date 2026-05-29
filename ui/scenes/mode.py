@@ -53,9 +53,16 @@ class ModeMenuScene(BaseScene):
             i (int): Index du bouton dans __btn_labels.
         """
         label = self.__btn_labels[i]
+
         if label == self._director.trad.get_ui_word('classic'):
+            self._director.game_config["mode"] = "classic"
+            self._director.game_config["boards"] = 4
+            self._director.audio.play_sfx("click")
             self._director.change_scene("players")
+
         elif label == self._director.trad.get_ui_word('custom'):
+            self._director.game_config["mode"] = "custom"
+            self._director.audio.play_sfx("click")
             self._director.change_scene("custom")
 
     def handle_event(self, event):
@@ -73,17 +80,9 @@ class ModeMenuScene(BaseScene):
             event (pygame.event): Pygame event to process.
         """
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            for label, rect in zip(self.__btn_labels, self.__btn_rects):
+            for i, rect in enumerate(self.__btn_rects):
                 if rect.collidepoint(event.pos):
-                    if label == self._director.trad.get_ui_word('classic'):
-                        self._director.game_config["mode"] = "classic"
-                        self._director.game_config["boards"] = 4
-                        self._director.audio.play_sfx("click")
-                        self._director.change_scene("players")
-                    elif label == self._director.trad.get_ui_word('custom'):
-                        self._director.game_config["mode"] = "custom"
-                        self._director.audio.play_sfx("click")
-                        self._director.change_scene("custom")
+                    self.activate(i)
             if self._back_rect.collidepoint(event.pos):
                 self._director.audio.play_sfx("click")
                 if not self._director.get_host():

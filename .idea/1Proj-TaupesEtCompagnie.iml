@@ -3,10 +3,8 @@
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$">
       <excludeFolder url="file://$MODULE_DIR$/.venv" />
-    </content>thon SDK" />
-=======
-    <orderEntry type="jdk" jdkName="Python 3.11 (1Proj-TaupesEtCompagnie) (12)" jdkType="Python SDK" />
->>>>>>> 1a96b621206efa1d9dc9b81af741de3b1c976bf6
+    </content>
+    <orderEntry type="jdk" jdkName="Python 3.13 (1Proj-TaupesEtCompagnie) (12)" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>
