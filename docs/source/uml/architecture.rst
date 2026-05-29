@@ -19,8 +19,13 @@ Diagramme de cas d'utilisation :
 
 Diagramme de classes :
 
-.. image:: ../uml/assets/diagramme_classes.png
-   :alt: Diagramme de classes
+.. image:: ../uml/assets/classes/classes.webp
+   :alt: Class diagram
+   :align: center
+   :width: 90%
+
+.. image:: ../uml/assets/classes/liaison_classes.webp
+   :alt: Class liaison diagram
    :align: center
    :width: 80%
 
