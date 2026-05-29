@@ -69,11 +69,9 @@ Projet de jeu de plateau hexagonal en Python/Pygame, SUPINFO Tours Groupe 1.
    ui/network
    ui/settings
    ui/settings_ia
-   ui/themes
    ui/game_scene
    ui/game
    ui/victory
-   ui/guide
    ui/credits
    ui/loding
 
@@ -81,5 +79,7 @@ Projet de jeu de plateau hexagonal en Python/Pygame, SUPINFO Tours Groupe 1.
    :maxdepth: 1
    :caption: Bonus
 
+   ui/themes
+   ui/guide
    audio
    translation
