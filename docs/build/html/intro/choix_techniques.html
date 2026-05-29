@@ -20,8 +20,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Recherche" href="../search.html" />
-    <link rel="next" title="Installation" href="installation.html" />
-    <link rel="prev" title="1Proj-TaupesEtCompagnie documentation" href="../index.html" /> 
+    <link rel="next" title="Architecture UML" href="../uml/architecture.html" />
+    <link rel="prev" title="Installation" href="installation.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -45,8 +45,8 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Choix techniques</a></li>
 <li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Choix techniques</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Architecture (UML)</span></p>
 <ul>
@@ -125,15 +125,30 @@
              
   <section id="choix-techniques">
 <h1>Choix techniques<a class="headerlink" href="#choix-techniques" title="Lien vers cette rubrique"></a></h1>
-<p>Voici nos choix pour développer ce projet :</p>
+<p><strong>Voici nos choix pour développer ce projet :</strong></p>
 <ul class="simple">
 <li><dl class="simple">
-<dt>Pygame</dt><dd><p>Meilleur guide pour la réalisation de jeux avec Python.</p>
+<dt>Python :</dt><dd><p>Nous avons choisi Python parce que c’est le langage que nous maîtrisons le mieux. Cela nous a permis de développer plus efficacement, de prototyper rapidement notre jeu et de nous concentrer sur la logique du gameplay plutôt que sur la complexité du langage. Python contient également un grand nombre de bibliothèques nous aidant grandement au développement de ce projet.</p>
 </dd>
 </dl>
 </li>
 <li><dl class="simple">
-<dt>Classes privées</dt><dd><p>Sécurisation du projet grâce à des variables privées permettant d’utiliser des get et des set pour récupérer ou modifier des variables.</p>
+<dt>Pygame :</dt><dd><p>Pygame est une bibliothèque Python dédiée exclusivement à la création de jeux vidéo 2D et d’applications multimédias. C’est un ensemble de modules Python multiplateformes, ce qui veut dire que le jeu fonctionne sur Windows, Linux et macOS sans changer le code. De plus, elle permet d’implémenter des graphismes, images et sons bien plus facilement qu’avec d’autres bibliothèques du même language. Enfin, c’est un language très documenté, ce qui nous à permis d’avoir toutes les réponses à nos questions.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>TCP :</dt><dd><p>Nous avons choisi TCP pour le mode réseau de notre jeu car c’est un protocole fiable qui garantit que toutes les données arrivent à destination, sans perte et dans le bon ordre. Cela est essentiel pour synchroniser correctement les actions des joueurs et les événements importants du jeu. TCP est aussi plus simple à implémenter que UDP, car il ne nécessite pas de gérer manuellement la fiabilité et le réordonnancement des paquets.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Gestion du code</dt><dd><p>Nous avons structuré le projet en plusieurs catégories distinctes : logique du jeu, plateaux, UI, réseau et documentation. Chaque écran est encapsulé dans une classe héritant de BaseScene, géré par un gestionnaire central de scènes. La logique du jeu (gameLogic/) est totalement découplée du rendu (ui/), tout comme la logique hexagonale l’est de son rendu. Les plateaux sont décrits dans des fichiers .txt, simplifiant la création de nouveaux niveaux. Le multijoueur utilise les sockets TCP de la bibliothèque standard, sans dépendance externe. Enfin, l’audio est centralisé dans un audio_manager.py pour un contrôle unifié du volume.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Gestion des commits(Git) :</dt><dd><p>Nous utilisons une convention de commits structurée, dérivée des Conventional Commits, renforcée par domaine. Chaque message suit le format <em>&lt;type&gt;(&lt;domaine&gt;)</em>: <em>&lt;action claire&gt;</em>, avec des types stricts <em>(feat, fix, refactor, docs, test, chore, style)</em> et des domaines obligatoires <em>(board, game, ui, network, ai, docs)</em>. Cette convention rend l’historique Git lisible, facilite la revue de code et permet d’identifier immédiatement la portée de chaque modification.</p>
 </dd>
 </dl>
 </li>
@@ -144,8 +159,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
-        <a href="../index.html" class="btn btn-neutral float-left" title="1Proj-TaupesEtCompagnie documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
-        <a href="installation.html" class="btn btn-neutral float-right" title="Installation" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="../uml/architecture.html" class="btn btn-neutral float-right" title="Architecture UML" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
