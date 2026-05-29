@@ -233,6 +233,11 @@ class LobbyServer:
         action = msg.get("action")
         gm = self.__game_manager
 
+        player_index = msg.get("player_index")
+
+        if player_index != gm.get_current_player().get_id():
+            return
+
         if action == "place":
             tile = gm.find_tile_by_coords(msg["q"], msg["r"], msg["s"])
             if tile:

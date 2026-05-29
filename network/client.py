@@ -220,6 +220,7 @@ class LobbyClient:
 
         packet = {
             "type": "game_action",
+            "player_index": self.__player_index,
             "action": action,
             **data
         }

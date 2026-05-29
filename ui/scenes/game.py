@@ -90,8 +90,8 @@ class GameScene(BaseScene):
         self.__ai_delay = 30
 
         self.__network = self._director.game_config.get("network", False)
-
         self.__client = self._director.game_config.get("client")
+        self.__extra_board_keys = {}
 
         self.__player_names = cfg.get("player_list", [f"{self._director.trad.get_ui_word('player')} {i + 1}" for i in range(self.__n_players)])
 
@@ -493,11 +493,6 @@ class GameScene(BaseScene):
             disk_list = player.get_disk_list()
             server_disks = players_disks[i]
 
-            if state["phase"] == "PLACEMENT":
-                for disk in disk_list:
-                    disk.reveal()
-                continue
-
             if not disk_list:
                 from gameLogic.disk import Disk
                 for disk_data in server_disks:
@@ -582,10 +577,12 @@ class GameScene(BaseScene):
         self.__bg_hex_pos = (int(left), int(top))
         level = self.__gameManager.get_current_level()
         if level > 4:
-            y = randint(1, 4)
-            board_key = f'B{y}'
+            if level not in self.__extra_board_keys:
+                self.__extra_board_keys[level] = f"B{randint(1, 4)}"
+            board_key = self.__extra_board_keys[level]
         else:
-            board_key = f'B{level}'
+            board_key = f"B{level}"
+
         bg_path = self._utils.get_path(self._ui_config.asset_files.get(board_key, ''))
         if os.path.isfile(bg_path):
             orig = pygame.image.load(bg_path).convert_alpha()
@@ -1091,7 +1088,10 @@ class GameScene(BaseScene):
                     glow = pygame.Surface((disk_size + 10, disk_size + 10), pygame.SRCALPHA)
                     screen.blit(glow, (dx - 5, dy - 5))
                     pygame.Rect(dx - 3, dy - 3, disk_size + 6, disk_size + 6)
-                key = 'D_return' if disk.is_hidden() else f'D{disk.get_value()}'
+                if phase == "PLACEMENT":
+                    key = f'D{disk.get_value()}'
+                else:
+                    key = 'D_return' if disk.is_hidden() else f'D{disk.get_value()}'
                 if key in self.__IMAGES:
                     if hovered and clickable:
                         # Zoom at hover
