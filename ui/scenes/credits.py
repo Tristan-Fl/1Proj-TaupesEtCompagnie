@@ -60,7 +60,7 @@ class CreditsScene(BaseScene):
 
             (cfg.font_btn, self._director.trad.get_credit_trans('team'), accent, 36, 0),
             (cfg.font_phase, self._director.trad.get_credit_trans('project_leader'), white, 8, 0),
-            (cfg.font_ui, "Timoté BOURLON", grey, 4, 15),
+            (cfg.font_ui, "Alexandre DISCHAMPS", grey, 4, 15),
 
             (cfg.font_phase, self._director.trad.get_credit_trans('game_logique'), white, 8, 0),
             (cfg.font_ui, "Eliott BOISARD", grey, 4, 15),
