@@ -12,8 +12,8 @@ Projet de jeu de plateau hexagonal en Python/Pygame, SUPINFO Tours Groupe 1.
    :maxdepth: 1
    :caption: Introduction
 
-   intro/choix_techniques
    intro/installation
+   intro/choix_techniques
 
 .. toctree::
    :maxdepth: 1
