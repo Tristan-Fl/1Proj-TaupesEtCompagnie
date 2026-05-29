@@ -94,7 +94,7 @@ class VictoryScene(BaseScene):
         w, h = screen.get_size()
 
         # Main text
-        winner_text = f"{self.__winner_name} {self._director.trad.get_ui_word('wins')} !"
+        winner_text = f"{self._director.get_player_name()} {self._director.trad.get_ui_word('wins')} !"
 
         text_surface = self.__winner_font.render(winner_text, True, cfg.white_color_100)
 
