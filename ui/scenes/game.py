@@ -537,6 +537,11 @@ class GameScene(BaseScene):
                 if pawn not in player.get_pawn_list():
                     player.set_pawn(pawn)
 
+        winner_id = state.get("winner")
+
+        if winner_id is not None:
+            self._director.game_config["winner_name"] = self.__player_names[winner_id]
+
     def px(self, q, r):
         """
         Converts axial coordinates into screen coordinates.
@@ -735,7 +740,11 @@ class GameScene(BaseScene):
             winner = self.__gameManager.get_winner()
 
             cfg["winner"] = winner
-            cfg["winner_name"] = self.__player_names[winner.get_id()] if winner else "WINNER"
+
+            if winner:
+                cfg["winner_name"] = self.__player_names[winner.get_id()]
+            else:
+                cfg["winner_name"] = cfg.get("winner_name", "WINNER")
             cfg["final_level"] = self.__gameManager.get_current_level()
             cfg["final_pawn_counts"] = [len(player.get_pawn_list()) for player in self.__gameManager.get_players()]
             cfg["player_list"] = self.__player_names

@@ -328,6 +328,8 @@ class LobbyServer:
                 q, r, s = pawn.get_tile().get_qrs()
                 selected = {"q": q, "r": r, "s": s}
 
+            winner = gm.get_winner()
+
             self.broadcast({
                 "type": "game_state",
                 "tiles": self.serialize_tiles(),
@@ -338,7 +340,8 @@ class LobbyServer:
                 "selected_pawn": selected,
                 "level": gm.get_current_level(),
                 "players_pawns": [len(p.get_pawn_list()) for p in gm.get_players()],
-                "players_eliminated": [p.is_eliminated() for p in gm.get_players()]
+                "players_eliminated": [p.is_eliminated() for p in gm.get_players()],
+                "winner": winner.get_id() if winner else None
             })
         except Exception:
             pass
