@@ -1,17 +1,61 @@
-# Taupes and companies
-____
+# Taupes et Compagnie
 
-Réalisation du projet de fin 
+Adaptation numérique du jeu de plateau Taupes et Compagnie (© Virginia Charves & Bertram Kaes / Ravensburger)
 
-Python : 3.11.X
+**Python** 3.11.x & **Pygame** 2.5.2
 
-Pygame : 2.5.2
+---
 
-Documentation : <a href="http://localhost:63342/1Proj-TaupesEtCompagnie/docs/build/html/index.html?_ijt=fpbv9ccm9lrk5ku3a11f9gkose&_ij_reload=RELOAD_ON_SAVE" target="_blank">Ouvrir <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>    
+## Installation
 
-Installation :
+```bash
+git clone https://github.com/<votre-org>/taupes-et-compagnie.git
+cd taupes-et-compagnie
 ```
-py -3.11 -m venv .venv
+
+Créer et activer l'environnement virtuel :
+
+```bash
+python -m venv .venv
+
+# Windows
 .venv\Scripts\activate
-pip install -r requirements.txt
+
+# macOS / Linux
+source .venv/bin/activate
 ```
+
+Installer les dépendances et lancer le jeu :
+
+```bash
+pip install -r requirements.txt
+python main_game.py
+```
+
+---
+
+## Exécutables
+
+Disponibles dans [\1Proj-TaupesEtCompagnie\releases](../../releases) sans avoir besoin d'installer Python :
+
+- Windows : `taupes.exe`
+- macOS : `taupes.app.zip`
+- Linux : `taupes` (binaire ELF)
+
+---
+
+## Documentation technique
+
+La documentation technique est consultable directement ici : [\1Proj-TaupesEtCompagnie\docs\build\html\index.html](docs/build/html/index.html)
+
+Pour la regénérer depuis les sources :
+
+```bash
+cd docs && make html
+```
+
+---
+
+## Manuel du jeu
+
+Le manuel utilisateur est disponible ici : [\1Proj-TaupesEtCompagnie\docs\User_manual.pdf](docs/User_manual.pdf)

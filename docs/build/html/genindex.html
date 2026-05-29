@@ -40,15 +40,26 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Documentation technique</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="all.html">Documentation technique</a></li>
 <li class="toctree-l1"><a class="reference internal" href="intro/installation.html">Installation du projet</a></li>
 <li class="toctree-l1"><a class="reference internal" href="intro/choix_techniques.html">Choix techniques</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Manuel du jeu</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="intro/user_manual.html">Manuel utilisateur</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tech/regles.html">Règles du jeu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tech/lancer.html">Lancer le jeu</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Architecture (UML)</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="uml/arborescence.html">Arborescence du projet</a></li>
 <li class="toctree-l1"><a class="reference internal" href="uml/architecture.html">Architecture UML</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Points d'entrée</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="main.html">Main Game</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Modèle de données</span></p>
 <ul>
@@ -61,6 +72,8 @@
 <p class="caption" role="heading"><span class="caption-text">Moteur de jeu</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="board/hexagonal_grid.html">Hexagonal Grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tech/board_transition.html">Passage d’un plateau à l’autre</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tech/random_board.html">Création aléatoire des plateaux</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hex.html">Hex render</a></li>
 <li class="toctree-l1"><a class="reference internal" href="algo/base_ai.html">BaseAI</a></li>
 </ul>
@@ -69,11 +82,14 @@
 <li class="toctree-l1"><a class="reference internal" href="network/server.html">Server Network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="network/client.html">Client Network</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Interface graphique</span></p>
+<p class="caption" role="heading"><span class="caption-text">Composants transverses</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="variable_ui.html">Variable UI</a></li>
-<li class="toctree-l1"><a class="reference internal" href="utils.html">Utils</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ui/base_scene.html">Base Scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utils.html">Utils</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Scènes &amp; Navigation</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="ui/welcome.html">Welcome</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ui/main_menu.html">Main menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ui/mode.html">Mode</a></li>
@@ -284,8 +300,14 @@
         <li><a href="ui/network.html#ui.scenes.network.NetworkScene.__client">(attribut ui.scenes.network.NetworkScene)</a>
 </li>
       </ul></li>
-      <li><a href="ui/network.html#ui.scenes.network.NetworkScene.__code">__code (attribut ui.scenes.network.NetworkScene)</a>
+      <li><a href="main.html#main_game.Director.__clock">__clock (attribut main_game.Director)</a>
 </li>
+      <li><a href="main.html#main_game.Director.__code">__code (attribut main_game.Director)</a>
+
+      <ul>
+        <li><a href="ui/network.html#ui.scenes.network.NetworkScene.__code">(attribut ui.scenes.network.NetworkScene)</a>
+</li>
+      </ul></li>
       <li><a href="network/client.html#network.client.LobbyClient.__connected">__connected (attribut network.client.LobbyClient)</a>
 </li>
       <li><a href="ui/credits.html#ui.scenes.credits.CreditsScene.__content">__content (attribut ui.scenes.credits.CreditsScene)</a>
@@ -303,6 +325,10 @@
       <li><a href="ui/guide.html#ui.scenes.guide.GuideScene.__current_page">__current_page (attribut ui.scenes.guide.GuideScene)</a>
 </li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.__current_player_index">__current_player_index (attribut gameLogic.game_manager.GameManager)</a>
+</li>
+      <li><a href="main.html#main_game.Director.__current_scene_name">__current_scene_name (attribut main_game.Director)</a>
+</li>
+      <li><a href="main.html#main_game.Director.__current_zoom">__current_zoom (attribut main_game.Director)</a>
 </li>
       <li><a href="algo/player.html#gameLogic.player.Player.__dead">__dead (attribut gameLogic.player.Player)</a>
 </li>
@@ -346,6 +372,8 @@
 </li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.__game_over">__game_over (attribut gameLogic.game_manager.GameManager)</a>
 </li>
+      <li><a href="main.html#main_game.Director.__game_start">__game_start (attribut main_game.Director)</a>
+</li>
       <li><a href="network/client.html#network.client.LobbyClient.__game_started">__game_started (attribut network.client.LobbyClient)</a>
 </li>
       <li><a href="network/client.html#network.client.LobbyClient.__game_state">__game_state (attribut network.client.LobbyClient)</a>
@@ -366,8 +394,12 @@
 </li>
       <li><a href="algo/tile.html#board.tile.Tile.__hole">__hole (attribut board.tile.Tile)</a>
 </li>
-      <li><a href="network/client.html#network.client.LobbyClient.__host">__host (attribut network.client.LobbyClient)</a>
+      <li><a href="main.html#main_game.Director.__host">__host (attribut main_game.Director)</a>
+
+      <ul>
+        <li><a href="network/client.html#network.client.LobbyClient.__host">(attribut network.client.LobbyClient)</a>
 </li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ui/network.html#ui.scenes.network.NetworkScene.__host_name">__host_name (attribut ui.scenes.network.NetworkScene)</a>
@@ -442,6 +474,8 @@
 </li>
       <li><a href="ui/game.html#ui.scenes.game.GameScene.__network">__network (attribut ui.scenes.game.GameScene)</a>, <a href="ui/game_scene.html#ui.scenes.game.GameScene.__network">[1]</a>, <a href="ui/main_menu.html#ui.scenes.game.GameScene.__network">[2]</a>
 </li>
+      <li><a href="main.html#main_game.Director.__network_client">__network_client (attribut main_game.Director)</a>
+</li>
       <li><a href="ui/game.html#ui.scenes.game.GameScene.__offset_x">__offset_x (attribut ui.scenes.game.GameScene)</a>, <a href="ui/game_scene.html#ui.scenes.game.GameScene.__offset_x">[1]</a>, <a href="ui/main_menu.html#ui.scenes.game.GameScene.__offset_x">[2]</a>
 </li>
       <li><a href="ui/game.html#ui.scenes.game.GameScene.__offset_y">__offset_y (attribut ui.scenes.game.GameScene)</a>, <a href="ui/game_scene.html#ui.scenes.game.GameScene.__offset_y">[1]</a>, <a href="ui/main_menu.html#ui.scenes.game.GameScene.__offset_y">[2]</a>
@@ -476,6 +510,8 @@
 </li>
       <li><a href="network/client.html#network.client.LobbyClient.__player_index">__player_index (attribut network.client.LobbyClient)</a>
 </li>
+      <li><a href="main.html#main_game.Director.__player_name">__player_name (attribut main_game.Director)</a>
+</li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.__players">__players (attribut gameLogic.game_manager.GameManager)</a>
 
       <ul>
@@ -504,9 +540,19 @@
         <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.__rules">(attribut gameLogic.game_manager.GameManager)</a>
 </li>
       </ul></li>
-      <li><a href="network/client.html#network.client.LobbyClient.__running">__running (attribut network.client.LobbyClient)</a>
+      <li><a href="main.html#main_game.Director.__running">__running (attribut main_game.Director)</a>
+
+      <ul>
+        <li><a href="network/client.html#network.client.LobbyClient.__running">(attribut network.client.LobbyClient)</a>
 </li>
+      </ul></li>
       <li><a href="algo/tile.html#board.tile.Tile.__s">__s (attribut board.tile.Tile)</a>
+</li>
+      <li><a href="main.html#main_game.Director.__saved_game_scene">__saved_game_scene (attribut main_game.Director)</a>
+</li>
+      <li><a href="main.html#main_game.Director.__scene">__scene (attribut main_game.Director)</a>
+</li>
+      <li><a href="main.html#main_game.Director.__screen">__screen (attribut main_game.Director)</a>
 </li>
       <li><a href="ui/credits.html#ui.scenes.credits.CreditsScene.__scroll_y">__scroll_y (attribut ui.scenes.credits.CreditsScene)</a>
 </li>
@@ -547,6 +593,8 @@
       <li><a href="ui/network.html#ui.scenes.network.NetworkScene.__tab_btn_offsets">__tab_btn_offsets (attribut ui.scenes.network.NetworkScene)</a>
 </li>
       <li><a href="ui/network.html#ui.scenes.network.NetworkScene.__tab_rect">__tab_rect (attribut ui.scenes.network.NetworkScene)</a>
+</li>
+      <li><a href="main.html#main_game.Director.__target_zoom">__target_zoom (attribut main_game.Director)</a>
 </li>
       <li><a href="ui/welcome.html#ui.scenes.welcome.WelcomeScene.__text_font">__text_font (attribut ui.scenes.welcome.WelcomeScene)</a>
 </li>
@@ -614,6 +662,8 @@
 </li>
       <li><a href="variable_ui.html#ui.variable_ui.UIConfig.asset_files">asset_files (attribut ui.variable_ui.UIConfig)</a>
 </li>
+      <li><a href="main.html#main_game.Director.audio">audio (attribut main_game.Director)</a>
+</li>
       <li><a href="audio.html#ui.audio_manager.AudioManager">AudioManager (classe dans ui.audio_manager)</a>
 </li>
   </ul></td>
@@ -662,6 +712,8 @@
 </li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.change_grid">change_grid() (méthode gameLogic.game_manager.GameManager)</a>
 </li>
+      <li><a href="main.html#main_game.Director.change_scene">change_scene() (méthode main_game.Director)</a>
+</li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.check_and_reset">check_and_reset() (méthode gameLogic.game_manager.GameManager)</a>
 </li>
       <li><a href="algo/player.html#gameLogic.player.Player.check_elimination">check_elimination() (méthode gameLogic.player.Player)</a>
@@ -674,10 +726,10 @@
 </li>
       <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.choose_disk">choose_disk() (méthode gameLogic.ai.base_ai.BaseAI)</a>
 </li>
-      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.choose_placement_tile">choose_placement_tile() (méthode gameLogic.ai.base_ai.BaseAI)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.choose_placement_tile">choose_placement_tile() (méthode gameLogic.ai.base_ai.BaseAI)</a>
+</li>
       <li><a href="algo/player.html#gameLogic.player.Player.clear_disks">clear_disks() (méthode gameLogic.player.Player)</a>
 </li>
       <li><a href="algo/player.html#gameLogic.player.Player.clear_pawns">clear_pawns() (méthode gameLogic.player.Player)</a>
@@ -704,6 +756,8 @@
 <h2 id="D">D</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="main.html#main_game.Director">Director (classe dans main_game)</a>
+</li>
       <li><a href="network/client.html#network.client.LobbyClient.disconnect">disconnect() (méthode network.client.LobbyClient)</a>
 </li>
       <li><a href="algo/disk.html#gameLogic.disk.Disk">Disk (classe dans gameLogic.disk)</a>
@@ -807,11 +861,17 @@
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.find_tile_by_coords">find_tile_by_coords() (méthode gameLogic.game_manager.GameManager)</a>
 </li>
   </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="main.html#main_game.Director.fullscreen">fullscreen (attribut main_game.Director)</a>
+</li>
+  </ul></td>
 </tr></table>
 
 <h2 id="G">G</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="main.html#main_game.Director.game_config">game_config (attribut main_game.Director)</a>
+</li>
       <li><a href="ui/game.html#ui.scenes.game.GameScene.game_scene__phase">game_scene__phase() (méthode ui.scenes.game.GameScene)</a>, <a href="ui/game_scene.html#ui.scenes.game.GameScene.game_scene__phase">[1]</a>, <a href="ui/main_menu.html#ui.scenes.game.GameScene.game_scene__phase">[2]</a>
 </li>
       <li>
@@ -871,11 +931,15 @@
 </li>
       <li><a href="ui/game.html#ui.scenes.game.GameScene.get_click_tile">get_click_tile() (méthode ui.scenes.game.GameScene)</a>, <a href="ui/game_scene.html#ui.scenes.game.GameScene.get_click_tile">[1]</a>, <a href="ui/main_menu.html#ui.scenes.game.GameScene.get_click_tile">[2]</a>
 </li>
+      <li><a href="main.html#main_game.Director.get_code">get_code() (méthode main_game.Director)</a>
+</li>
       <li><a href="translation.html#ui.translation.Translation.get_credit_trans">get_credit_trans() (méthode ui.translation.Translation)</a>
 </li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.get_current_level">get_current_level() (méthode gameLogic.game_manager.GameManager)</a>
 </li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.get_current_player">get_current_player() (méthode gameLogic.game_manager.GameManager)</a>
+</li>
+      <li><a href="main.html#main_game.Director.get_current_scene">get_current_scene() (méthode main_game.Director)</a>
 </li>
       <li><a href="algo/player.html#gameLogic.player.Player.get_disk_list">get_disk_list() (méthode gameLogic.player.Player)</a>
 </li>
@@ -888,6 +952,8 @@
       <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.get_grid_by_files">get_grid_by_files() (méthode board.hexagonal_grid.HexGrid)</a>
 </li>
       <li><a href="algo/tile.html#board.tile.Tile.get_hole">get_hole() (méthode board.tile.Tile)</a>
+</li>
+      <li><a href="main.html#main_game.Director.get_host">get_host() (méthode main_game.Director)</a>
 </li>
       <li><a href="algo/player.html#gameLogic.player.Player.get_id">get_id() (méthode gameLogic.player.Player)</a>
 </li>
@@ -917,6 +983,8 @@
 </li>
       <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.get_neighbors">get_neighbors() (méthode gameLogic.ai.base_ai.BaseAI)</a>
 </li>
+      <li><a href="main.html#main_game.Director.get_network_client">get_network_client() (méthode main_game.Director)</a>
+</li>
       <li><a href="translation.html#ui.translation.Translation.get_next_language_name">get_next_language_name() (méthode ui.translation.Translation)</a>
 </li>
       <li><a href="utils.html#ui.utils.Utils.get_path">get_path() (méthode ui.utils.Utils)</a>
@@ -931,6 +999,8 @@
 </li>
       <li><a href="network/client.html#network.client.LobbyClient.get_player_index">get_player_index() (méthode network.client.LobbyClient)</a>
 </li>
+      <li><a href="main.html#main_game.Director.get_player_name">get_player_name() (méthode main_game.Director)</a>
+</li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.get_players">get_players() (méthode gameLogic.game_manager.GameManager)</a>
 
       <ul>
@@ -943,6 +1013,8 @@
 </li>
       <li><a href="algo/tile.html#board.tile.Tile.get_qrs">get_qrs() (méthode board.tile.Tile)</a>
 </li>
+      <li><a href="main.html#main_game.Director.get_screen">get_screen() (méthode main_game.Director)</a>
+</li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.get_selected_pawn">get_selected_pawn() (méthode gameLogic.game_manager.GameManager)</a>
 </li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.get_selected_tile">get_selected_tile() (méthode gameLogic.game_manager.GameManager)</a>
@@ -950,6 +1022,8 @@
       <li><a href="audio.html#ui.audio_manager.AudioManager.get_sfx_volume">get_sfx_volume() (méthode ui.audio_manager.AudioManager)</a>
 </li>
       <li><a href="algo/tile.html#board.tile.Tile.get_special">get_special() (méthode board.tile.Tile)</a>
+</li>
+      <li><a href="main.html#main_game.Director.get_start">get_start() (méthode main_game.Director)</a>
 </li>
       <li><a href="network/client.html#network.client.LobbyClient.get_start_payload">get_start_payload() (méthode network.client.LobbyClient)</a>
 </li>
@@ -966,6 +1040,8 @@
       <li><a href="algo/disk.html#gameLogic.disk.Disk.get_value">get_value() (méthode gameLogic.disk.Disk)</a>
 </li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.get_winner">get_winner() (méthode gameLogic.game_manager.GameManager)</a>
+</li>
+      <li><a href="main.html#main_game.Director.get_zoom">get_zoom() (méthode main_game.Director)</a>
 </li>
       <li><a href="ui/custom.html#ui.scenes.custom.CustomBoardsScene.go_back">go_back() (méthode ui.scenes.custom.CustomBoardsScene)</a>
 
@@ -1099,10 +1175,10 @@
 </li>
       <li><a href="ui/orientation.html#ui.scenes.orientation.OrientationScene.load_board_images">load_board_images() (méthode ui.scenes.orientation.OrientationScene)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.load_level_config">load_level_config() (méthode board.hexagonal_grid.HexGrid)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="ui/guide.html#ui.scenes.guide.GuideScene.load_manual_images">load_manual_images() (méthode ui.scenes.guide.GuideScene)</a>
 </li>
       <li><a href="audio.html#ui.audio_manager.AudioManager.load_sounds">load_sounds() (méthode ui.audio_manager.AudioManager)</a>
@@ -1113,12 +1189,21 @@
 </li>
       <li><a href="network/server.html#network.server.LobbyServer">LobbyServer (classe dans network.server)</a>
 </li>
+      <li><a href="main.html#main_game.Director.loop">loop() (méthode main_game.Director)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="M">M</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    main_game
+
+      <ul>
+        <li><a href="main.html#module-main_game">module</a>
+</li>
+      </ul></li>
       <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.MAPS">MAPS (attribut board.hexagonal_grid.HexGrid)</a>, <a href="board/hexagonal_grid.html#id1">[1]</a>
 </li>
       <li><a href="ui/mode.html#ui.scenes.mode.ModeMenuScene">ModeMenuScene (classe dans ui.scenes.mode)</a>
@@ -1140,6 +1225,8 @@
         <li><a href="algo/pawn.html#module-gameLogic.pawn">gameLogic.pawn</a>
 </li>
         <li><a href="algo/player.html#module-gameLogic.player">gameLogic.player</a>
+</li>
+        <li><a href="main.html#module-main_game">main_game</a>
 </li>
         <li><a href="network/client.html#module-network.client">network.client</a>
 </li>
@@ -1219,6 +1306,8 @@
       <li><a href="ui/network.html#ui.scenes.network.NetworkScene">NetworkScene (classe dans ui.scenes.network)</a>
 </li>
       <li><a href="translation.html#ui.translation.Translation.next_langage">next_langage() (méthode ui.translation.Translation)</a>
+</li>
+      <li><a href="main.html#main_game.Director.next_language">next_language() (méthode main_game.Director)</a>
 </li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.next_player">next_player() (méthode gameLogic.game_manager.GameManager)</a>
 </li>
@@ -1306,6 +1395,8 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="utils.html#ui.utils.Utils.scale_contain">scale_contain() (méthode statique ui.utils.Utils)</a>
 </li>
+      <li><a href="main.html#main_game.Director.SCENES">SCENES (attribut main_game.Director)</a>
+</li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.select_pawn">select_pawn() (méthode gameLogic.game_manager.GameManager)</a>
 </li>
       <li><a href="network/client.html#network.client.LobbyClient.send">send() (méthode network.client.LobbyClient)</a>
@@ -1318,6 +1409,8 @@
 </li>
       <li><a href="network/server.html#network.server.LobbyServer.serialize_tiles">serialize_tiles() (méthode network.server.LobbyServer)</a>
 </li>
+      <li><a href="main.html#main_game.Director.set_code">set_code() (méthode main_game.Director)</a>
+</li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.set_current_player_index">set_current_player_index() (méthode gameLogic.game_manager.GameManager)</a>
 </li>
       <li><a href="algo/player.html#gameLogic.player.Player.set_disk">set_disk() (méthode gameLogic.player.Player)</a>
@@ -1328,6 +1421,8 @@
 </li>
       <li><a href="algo/tile.html#board.tile.Tile.set_hole">set_hole() (méthode board.tile.Tile)</a>
 </li>
+      <li><a href="main.html#main_game.Director.set_host">set_host() (méthode main_game.Director)</a>
+</li>
       <li><a href="algo/player.html#gameLogic.player.Player.set_is_ai">set_is_ai() (méthode gameLogic.player.Player)</a>
 </li>
       <li><a href="translation.html#ui.translation.Translation.set_language">set_language() (méthode ui.translation.Translation)</a>
@@ -1335,6 +1430,8 @@
       <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.set_level">set_level() (méthode board.hexagonal_grid.HexGrid)</a>
 </li>
       <li><a href="audio.html#ui.audio_manager.AudioManager.set_music_volume">set_music_volume() (méthode ui.audio_manager.AudioManager)</a>
+</li>
+      <li><a href="main.html#main_game.Director.set_network_client">set_network_client() (méthode main_game.Director)</a>
 </li>
       <li><a href="algo/tile.html#board.tile.Tile.set_pawn">set_pawn() (méthode board.tile.Tile)</a>
 
@@ -1346,9 +1443,13 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.set_phase">set_phase() (méthode gameLogic.game_manager.GameManager)</a>
 </li>
+      <li><a href="main.html#main_game.Director.set_player_name">set_player_name() (méthode main_game.Director)</a>
+</li>
       <li><a href="algo/tile.html#board.tile.Tile.set_qrs">set_qrs() (méthode board.tile.Tile)</a>
 </li>
       <li><a href="algo/tile.html#board.tile.Tile.set_restricted">set_restricted() (méthode board.tile.Tile)</a>
+</li>
+      <li><a href="main.html#main_game.Director.set_running_f">set_running_f() (méthode main_game.Director)</a>
 </li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.set_selected_pawn">set_selected_pawn() (méthode gameLogic.game_manager.GameManager)</a>
 </li>
@@ -1359,6 +1460,8 @@
       <li><a href="ui/settings.html#ui.scenes.settings.SettingsScene.set_slider_value">set_slider_value() (méthode statique ui.scenes.settings.SettingsScene)</a>
 </li>
       <li><a href="algo/tile.html#board.tile.Tile.set_special">set_special() (méthode board.tile.Tile)</a>
+</li>
+      <li><a href="main.html#main_game.Director.set_start">set_start() (méthode main_game.Director)</a>
 </li>
       <li><a href="algo/pawn.html#gameLogic.pawn.Pawn.set_tile">set_tile() (méthode gameLogic.pawn.Pawn)</a>
 </li>
@@ -1386,12 +1489,16 @@
 </li>
       <li><a href="algo/tile.html#board.tile.Tile">Tile (classe dans board.tile)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="utils.html#ui.utils.Utils.toggle_fullscreen">toggle_fullscreen() (méthode ui.utils.Utils)</a>
 </li>
-      <li><a href="variable_ui.html#ui.variable_ui.UIConfig.trad">trad (attribut ui.variable_ui.UIConfig)</a>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="main.html#main_game.Director.trad">trad (attribut main_game.Director)</a>
+
+      <ul>
+        <li><a href="variable_ui.html#ui.variable_ui.UIConfig.trad">(attribut ui.variable_ui.UIConfig)</a>
 </li>
+      </ul></li>
       <li><a href="translation.html#ui.translation.Translation">Translation (classe dans ui.translation)</a>
 </li>
   </ul></td>
@@ -1549,6 +1656,8 @@
         <li><a href="variable_ui.html#module-ui.variable_ui">module</a>
 </li>
       </ul></li>
+      <li><a href="main.html#main_game.Director.ui_config">ui_config (attribut main_game.Director)</a>
+</li>
       <li><a href="variable_ui.html#ui.variable_ui.UIConfig">UIConfig (classe dans ui.variable_ui)</a>
 </li>
       <li><a href="ui/base_scene.html#ui.scenes.base_scene.BaseScene.update">update() (méthode ui.scenes.base_scene.BaseScene)</a>
@@ -1565,6 +1674,8 @@
         <li><a href="ui/welcome.html#ui.scenes.welcome.WelcomeScene.update">(méthode ui.scenes.welcome.WelcomeScene)</a>
 </li>
       </ul></li>
+      <li><a href="main.html#main_game.Director.utils">utils (attribut main_game.Director)</a>
+</li>
       <li><a href="utils.html#ui.utils.Utils">Utils (classe dans ui.utils)</a>
 </li>
   </ul></td>

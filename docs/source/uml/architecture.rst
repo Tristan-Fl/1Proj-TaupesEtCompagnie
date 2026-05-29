@@ -22,7 +22,7 @@ Classes
 -------
 
 .. image:: ../uml/assets/classes/classes.webp
-   :alt: Class diagram
+   :alt: Classes
    :align: center
    :width: 90%
 
@@ -30,15 +30,14 @@ Liaison des classes
 -------------------
 
 .. image:: ../uml/assets/classes/liaison_classes.webp
-   :alt: Class liaison diagram
+   :alt: Liaison des classes
    :align: center
    :width: 80%
 
 Diagramme de séquence
 ---------------------
 
-Diagramme d'états-transitions
------------------------------
-
-Diagramme d'activités
----------------------
+.. image:: ../uml/assets/diagramme_sequance.webp
+   :alt: Diagramme de séquance
+   :align: center
+   :width: 80%

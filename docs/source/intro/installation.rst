@@ -1,17 +1,86 @@
 Installation du projet
 ======================
 
+Deux méthodes d'installation sont disponibles : **exécutable précompilé** ou **depuis les sources**.
+
+----
+
+Méthode 1 Exécutable
+-------------------------------------
+
+Aucun prérequis logiciel n'est nécessaire. L'exécutable embarque Python et Pygame.
+
+Télécharger l'exécutable
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Rendez-vous sur la page **Releases** du dépôt GitHub :
+
+.. code-block:: text
+
+   https://github.com/Tristan-Fl/1Proj-TaupesEtCompagnie/releases
+
+Téléchargez le fichier correspondant à votre système :
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 40
+
+   * - Système
+     - Fichier à télécharger
+   * - Windows
+     - ``TaupesEtCompagnie.exe``
+   * - macOS
+     - ``TaupesEtCompagnie.app`` (archive ``.zip``)
+   * - Linux
+     - ``TaupesEtCompagnie`` (binaire ELF)
+
+Lancer le jeu
+^^^^^^^^^^^^^
+
+Sous Windows
+""""""""""""
+
+Double-cliquez sur ``TaupesEtCompagnie.exe``.
+
+
+Windows peut afficher un avertissement SmartScreen lors du premier lancement.
+Cliquez sur **"Informations complémentaires"** puis **"Exécuter quand même"**.
+
+Sous macOS
+""""""""""
+
+Décompressez l'archive ``.zip``, puis double-cliquez sur ``TaupesEtCompagnie.app``.
+
+Si macOS bloque l'ouverture :
+
+.. code-block:: bash
+
+   xattr -cr TaupesEtCompagnie.app
+
+Sous Linux
+""""""""""
+
+Rendez le binaire exécutable, puis lancez-le :
+
+.. code-block:: bash
+
+   chmod +x TaupesEtCompagnie
+   ./TaupesEtCompagnie
+
+----
+
+Méthode 2 Depuis les sources
+----------------------------------------------
+
 Prérequis
----------
+^^^^^^^^^
 
-Avant d'installer le projet, vérifiez que les outils suivants sont disponibles sur votre machine :
+Vérifiez que les outils suivants sont disponibles sur votre machine :
 
-- Python 3 installé
-- pip installé
-- Git installé
+- Python 3.10 ou supérieur
+- pip
+- Git
 - Un terminal (cmd, PowerShell, bash…)
-
-Pour vérifier :
 
 .. code-block:: bash
 
@@ -19,67 +88,45 @@ Pour vérifier :
    pip --version
    git --version
 
-.. note::
-
-   Sur certains systèmes, il faut utiliser ``python3`` et ``pip3`` à la place de ``python`` et ``pip``.
+Sur certains systèmes, utilisez ``python3`` et ``pip3`` à la place de ``python`` et ``pip``.
 
 Cloner le projet
-----------------
+^^^^^^^^^^^^^^^^
 
 .. code-block:: bash
 
-   gh repo clone Tristan-Fl/1Proj-TaupesEtCompagnie
-   cd Tristan-Fl/1Proj-TaupesEtCompagnie
+   git clone https://github.com/Tristan-Fl/1Proj-TaupesEtCompagnie.git
+   cd 1Proj-TaupesEtCompagnie
 
-Créer un environnement virtuel
--------------------------------
+Créer et activer un environnement virtuel
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: bash
 
    python -m venv .venv
 
-Activer l'environnement virtuel
---------------------------------
-
-Sous Windows
-^^^^^^^^^^^^
+Sous Windows :
 
 .. code-block:: bash
 
    .venv\Scripts\activate
 
-Sous Linux / macOS
-^^^^^^^^^^^^^^^^^^
+Sous Linux / macOS :
 
 .. code-block:: bash
 
    source .venv/bin/activate
 
-Mettre pip à jour
------------------
+Installer les dépendances
+^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: bash
 
    python -m pip install --upgrade pip
-
-Installer Pygame
-----------------
-
-.. code-block:: bash
-
-   pip install pygame
-
-Vérifier que Pygame est bien installé
---------------------------------------
-
-.. code-block:: bash
-
-   python -c "import pygame; print(pygame.ver)"
-
-Si aucune erreur n'apparaît, Pygame est correctement installé.
+   pip install pygame pyinstaller
 
 Lancer le projet
-----------------
+^^^^^^^^^^^^^^^^
 
 Depuis la racine du projet :
 
@@ -87,47 +134,43 @@ Depuis la racine du projet :
 
    python main_game.py
 
-Structure de lancement recommandée
------------------------------------
+----
 
-1. Ouvrir un terminal dans le dossier du projet.
-2. Activer l'environnement virtuel.
-3. Lancer le jeu avec ``python main_game.py``.
-4. Pour le multijoueur, ouvrir un deuxième terminal/PC sur le même réseau.
+Générer l'exécutable (développeurs)
+-------------------------------------
 
-Problèmes fréquents
---------------------
+L'exécutable est généré avec **PyInstaller**. Depuis la racine du projet, avec l'environnement virtuel activé :
 
-``python`` ou ``pip`` non reconnu
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Essayez avec :
+Sous Windows
+^^^^^^^^^^^^
 
 .. code-block:: bash
 
-   python3 --version
-   pip3 --version
+   pyinstaller --onefile --windowed --name TaupesEtCompagnie \
+       --add-data "ui/assets;ui/assets" \
+       --add-data "board/map;board/map" \
+       main_game.py
 
-Si cela ne fonctionne pas, Python ou pip n'est probablement pas installé correctement.
-
-Sous Linux
-^^^^^^^^^^
-
-Sur certaines distributions, des bibliothèques système SDL peuvent être nécessaires,
-car Pygame s'appuie sur SDL2 et ses extensions pour l'affichage, l'audio et les polices.
-
-Exemple sur Debian / Ubuntu :
+Sous Linux / macOS
+^^^^^^^^^^^^^^^^^^
 
 .. code-block:: bash
 
-   sudo apt install python3 python3-pip python3-venv
+   pyinstaller --onefile --windowed --name TaupesEtCompagnie \
+       --add-data "ui/assets:ui/assets" \
+       --add-data "board/map:board/map" \
+       main_game.py
 
-Sous macOS
-^^^^^^^^^^
+.. note::
 
-Si nécessaire, vous pouvez installer des dépendances SDL avec Homebrew avant d'installer Pygame :
+   Le séparateur ``--add-data`` est ``;`` sous Windows et ``:`` sous Linux/macOS.
 
-.. code-block:: bash
+L'exécutable généré se trouve dans le dossier ``dist/``.
 
-   brew install sdl2 sdl2_image sdl2_mixer sdl2_ttf portmidi
-   pip install pygame
+.. warning::
+
+   PyInstaller génère un exécutable pour le système sur lequel il est lancé.
+   Pour distribuer sur les trois plateformes, il faut donc builder séparément
+   sur Windows, macOS et Linux (ou utiliser une CI GitHub Actions).
+
+----

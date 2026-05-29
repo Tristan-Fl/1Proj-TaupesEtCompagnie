@@ -58,7 +58,12 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Architecture (UML)</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../uml/arborescence.html">Arborescence du projet</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../uml/architecture.html">Architecture UML</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Points d'entrée</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../main.html">Main Game</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Modèle de données</span></p>
 <ul>
@@ -70,6 +75,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Moteur de jeu</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../board/hexagonal_grid.html">Hexagonal Grid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hex.html">Hex render</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../algo/base_ai.html">BaseAI</a></li>
 </ul>
@@ -78,11 +84,14 @@
 <li class="toctree-l1"><a class="reference internal" href="../network/server.html">Server Network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../network/client.html">Client Network</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Interface graphique</span></p>
+<p class="caption" role="heading"><span class="caption-text">Composants transverses</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../variable_ui.html">Variable UI</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../utils.html">Utils</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ui/base_scene.html">Base Scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">Utils</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Scènes &amp; Navigation</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../ui/welcome.html">Welcome</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ui/main_menu.html">Main menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ui/mode.html">Mode</a></li>
@@ -133,7 +142,15 @@
              
   <section id="choix-techniques">
 <h1>Choix techniques<a class="headerlink" href="#choix-techniques" title="Lien vers cette rubrique"></a></h1>
-<section id="langage">
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/Pygame-brightgreen?logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/TCP%2FIP-gray?logo=cisco&logoColor=white">
+  <img src="https://img.shields.io/badge/Windows-0078D4?logo=windows&logoColor=white">
+  <img src="https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black">
+  <img src="https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white">
+  <img src="https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white">
+</p><section id="langage">
 <h2>Langage<a class="headerlink" href="#langage" title="Lien vers cette rubrique"></a></h2>
 <p>La stack choisi est <strong>Python</strong>, le langage que nous maîtrisons majoritairement bien, nous laissant développer plus
 efficacement sur la logique du gameplay plutôt que sur le langage.
@@ -155,28 +172,39 @@ nous a permis de répondre rapidement à toutes nos questions techniques.</p>
 sans perte et dans le bon ordre. Essentiel pour synchroniser les actions des joueurs et les
 événements du jeu.</p>
 <p>TCP est également plus simple à implémenter qu’UDP, car il ne nécessite pas de gérer manuellement
-La fiabilité ni la perte des paquets. Pour cela, nous avons utilisé les <strong>sockets TCP de la bibliothèque
-Standard Python</strong>, sans aucune dépendance externe, gérant les threads et sockets.</p>
+La fiabilité ni la perte des paquets. Pour cela, nous avons utilisé les <strong>sockets TCP de la bibliothèque Standard Python</strong>,
+sans aucune dépendance externe, gérant les <strong>threads et sockets</strong>.</p>
 </section>
 <section id="architecture-du-code">
 <h2>Architecture du code<a class="headerlink" href="#architecture-du-code" title="Lien vers cette rubrique"></a></h2>
-<p>Le projet est structuré en plusieurs domaines distincts : logique du jeu, plateaux, UI, réseau et
-documentation. Chaque écran est encapsulé dans une classe héritant de <code class="docutils literal notranslate"><span class="pre">BaseScene</span></code>, géré par un
-gestionnaire central de scènes.</p>
-<p>La logique du jeu (<code class="docutils literal notranslate"><span class="pre">gameLogic/</span></code>) est totalement découplée du rendu (<code class="docutils literal notranslate"><span class="pre">ui/</span></code>), tout comme la
-logique hexagonale l’est de son affichage. Les plateaux sont décrits dans des fichiers <code class="docutils literal notranslate"><span class="pre">.txt</span></code>,
-ce qui simplifie la création de nouveaux niveaux. L’audio est centralisé dans <code class="docutils literal notranslate"><span class="pre">audio_manager.py</span></code>
-pour un contrôle unifié du volume.</p>
+<dl class="simple">
+<dt>Le projet est structuré en plusieurs domaines distincts :</dt><dd><ul class="simple">
+<li><p>Logique du jeu</p></li>
+<li><p>plateaux</p></li>
+<li><p>UI</p></li>
+<li><p>Réseau</p></li>
+<li><p>Documentation</p></li>
+</ul>
+</dd>
+</dl>
+<p><a class="reference internal" href="../uml/arborescence.html"><span class="doc">-&gt; Voir l’arborescense</span></a></p>
+<p>Chaque écran hérite de <a class="reference internal" href="../ui/base_scene.html"><span class="doc">BaseScene</span></a>, géré par un gestionnaire central de scènes dans le <a class="reference internal" href="../main.html"><span class="doc">main_game.py</span></a>.</p>
+<p>La logique du jeu (<code class="docutils literal notranslate"><span class="pre">gameLogic/</span></code>) est totalement découplée du rendu (<code class="docutils literal notranslate"><span class="pre">ui/</span></code>), tout comme la logique hexagonale l’est de son affichage.</p>
+<p>Les plateaux sont décrits dans des fichiers <code class="docutils literal notranslate"><span class="pre">.txt</span></code>, ce qui simplifie la création de nouveaux niveaux.</p>
+<p>L’audio est dans <a class="reference internal" href="../audio.html"><span class="doc">audio_manager.py</span></a> pour un contrôle unifié du volume.</p>
 </section>
 <section id="gestion-des-commits">
 <h2>Gestion des commits<a class="headerlink" href="#gestion-des-commits" title="Lien vers cette rubrique"></a></h2>
-<p>Une convention de commits structurée, dérivée des <em>Conventional Commits</em>, est appliquée sur
-l’ensemble du projet. Chaque message suit le format <code class="docutils literal notranslate"><span class="pre">&lt;type&gt;(&lt;domaine&gt;):</span> <span class="pre">&lt;action</span> <span class="pre">claire&gt;</span></code>.</p>
+<p>Nous nous somme basé sur les bases des conventional commits, que nous avons appliquée sur
+l’ensemble du projet. Chaque message suit le format</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>&lt;type&gt;<span class="o">(</span>&lt;domaine&gt;<span class="o">)</span>:<span class="w"> </span>&lt;action<span class="w"> </span>claire&gt;
+</pre></div>
+</div>
 <ul class="simple">
-<li><p><strong>Types</strong> — <code class="docutils literal notranslate"><span class="pre">feat</span></code>, <code class="docutils literal notranslate"><span class="pre">fix</span></code>, <code class="docutils literal notranslate"><span class="pre">refactor</span></code>, <code class="docutils literal notranslate"><span class="pre">docs</span></code>, <code class="docutils literal notranslate"><span class="pre">test</span></code>, <code class="docutils literal notranslate"><span class="pre">chore</span></code>, <code class="docutils literal notranslate"><span class="pre">style</span></code></p></li>
-<li><p><strong>Domaines</strong> — <code class="docutils literal notranslate"><span class="pre">board</span></code>, <code class="docutils literal notranslate"><span class="pre">game</span></code>, <code class="docutils literal notranslate"><span class="pre">ui</span></code>, <code class="docutils literal notranslate"><span class="pre">network</span></code>, <code class="docutils literal notranslate"><span class="pre">ai</span></code>, <code class="docutils literal notranslate"><span class="pre">docs</span></code></p></li>
+<li><p><strong>Types</strong> = <code class="docutils literal notranslate"><span class="pre">feat</span></code>, <code class="docutils literal notranslate"><span class="pre">fix</span></code>, <code class="docutils literal notranslate"><span class="pre">refactor</span></code>, <code class="docutils literal notranslate"><span class="pre">docs</span></code>, <code class="docutils literal notranslate"><span class="pre">test</span></code>, <code class="docutils literal notranslate"><span class="pre">chore</span></code>, <code class="docutils literal notranslate"><span class="pre">style</span></code></p></li>
+<li><p><strong>Domaines</strong> = <code class="docutils literal notranslate"><span class="pre">board</span></code>, <code class="docutils literal notranslate"><span class="pre">game</span></code>, <code class="docutils literal notranslate"><span class="pre">ui</span></code>, <code class="docutils literal notranslate"><span class="pre">network</span></code>, <code class="docutils literal notranslate"><span class="pre">ai</span></code>, <code class="docutils literal notranslate"><span class="pre">docs</span></code></p></li>
 </ul>
-<p>Cette convention rend l’historique Git lisible et permet d’identifier d’un coup d’œil la portée
+<p>Rendant l’historique Git lisible et permet d’identifier d’un coup d’œil la portée
 de chaque modification.</p>
 </section>
 </section>

@@ -1,7 +1,17 @@
 Choix techniques
 ================
 
+.. raw:: html
 
+   <p>
+     <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white">
+     <img src="https://img.shields.io/badge/Pygame-brightgreen?logo=python&logoColor=white">
+     <img src="https://img.shields.io/badge/TCP%2FIP-gray?logo=cisco&logoColor=white">
+     <img src="https://img.shields.io/badge/Windows-0078D4?logo=windows&logoColor=white">
+     <img src="https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black">
+     <img src="https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white">
+     <img src="https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white">
+   </p>
 
 Langage
 ----------------
@@ -30,29 +40,41 @@ sans perte et dans le bon ordre. Essentiel pour synchroniser les actions des jou
 événements du jeu.
 
 TCP est également plus simple à implémenter qu'UDP, car il ne nécessite pas de gérer manuellement
-La fiabilité ni la perte des paquets. Pour cela, nous avons utilisé les **sockets TCP de la bibliothèque
-Standard Python**, sans aucune dépendance externe, gérant les threads et sockets.
+La fiabilité ni la perte des paquets. Pour cela, nous avons utilisé les **sockets TCP de la bibliothèque Standard Python**,
+sans aucune dépendance externe, gérant les **threads et sockets**.
 
 Architecture du code
 --------------------
 
-Le projet est structuré en plusieurs domaines distincts : logique du jeu, plateaux, UI, réseau et
-documentation. Chaque écran est encapsulé dans une classe héritant de ``BaseScene``, géré par un
-gestionnaire central de scènes.
+Le projet est structuré en plusieurs domaines distincts :
+    - Logique du jeu
+    - plateaux
+    - UI
+    - Réseau
+    - Documentation
 
-La logique du jeu (``gameLogic/``) est totalement découplée du rendu (``ui/``), tout comme la
-logique hexagonale l'est de son affichage. Les plateaux sont décrits dans des fichiers ``.txt``,
-ce qui simplifie la création de nouveaux niveaux. L'audio est centralisé dans ``audio_manager.py``
-pour un contrôle unifié du volume.
+:doc:`-> Voir l'arborescense <../uml/arborescence>`
+
+Chaque écran hérite de :doc:`BaseScene <../ui/base_scene>`, géré par un gestionnaire central de scènes dans le :doc:`main_game.py <../main>`.
+
+La logique du jeu (``gameLogic/``) est totalement découplée du rendu (``ui/``), tout comme la logique hexagonale l'est de son affichage.
+
+Les plateaux sont décrits dans des fichiers ``.txt``, ce qui simplifie la création de nouveaux niveaux.
+
+L'audio est dans :doc:`audio_manager.py <../audio>` pour un contrôle unifié du volume.
 
 Gestion des commits
 --------------------------
 
-Une convention de commits structurée, dérivée des *Conventional Commits*, est appliquée sur
-l'ensemble du projet. Chaque message suit le format ``<type>(<domaine>): <action claire>``.
+Nous nous somme basé sur les bases des conventional commits, que nous avons appliquée sur
+l'ensemble du projet. Chaque message suit le format
 
-- **Types** — ``feat``, ``fix``, ``refactor``, ``docs``, ``test``, ``chore``, ``style``
-- **Domaines** — ``board``, ``game``, ``ui``, ``network``, ``ai``, ``docs``
+.. code-block:: bash
 
-Cette convention rend l'historique Git lisible et permet d'identifier d'un coup d'œil la portée
+   <type>(<domaine>): <action claire>
+
+- **Types** = ``feat``, ``fix``, ``refactor``, ``docs``, ``test``, ``chore``, ``style``
+- **Domaines** = ``board``, ``game``, ``ui``, ``network``, ``ai``, ``docs``
+
+Rendant l'historique Git lisible et permet d'identifier d'un coup d'œil la portée
 de chaque modification.
