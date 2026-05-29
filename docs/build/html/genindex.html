@@ -42,8 +42,9 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="intro/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro/installation.html">Installation du projet</a></li>
 <li class="toctree-l1"><a class="reference internal" href="intro/choix_techniques.html">Choix techniques</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro/user_manual.html">Manuel utilisateur</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Architecture (UML)</span></p>
 <ul>
@@ -59,6 +60,7 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Moteur de jeu</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="board/hexagonal_grid.html">Hexagonal Grid</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hex.html">Hex render</a></li>
 <li class="toctree-l1"><a class="reference internal" href="algo/base_ai.html">BaseAI</a></li>
 </ul>
@@ -625,6 +627,13 @@
       <li><a href="ui/base_scene.html#ui.scenes.base_scene.BaseScene">BaseScene (classe dans ui.scenes.base_scene)</a>
 </li>
       <li>
+    board.hexagonal_grid
+
+      <ul>
+        <li><a href="board/hexagonal_grid.html#module-board.hexagonal_grid">module</a>
+</li>
+      </ul></li>
+      <li>
     board.tile
 
       <ul>
@@ -844,11 +853,19 @@
 </li>
       <li><a href="ui/game.html#ui.scenes.game.GameScene">GameScene (classe dans ui.scenes.game)</a>, <a href="ui/game_scene.html#ui.scenes.game.GameScene">[1]</a>, <a href="ui/main_menu.html#ui.scenes.game.GameScene">[2]</a>
 </li>
-      <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.get_all_tiles_flat">get_all_tiles_flat() (méthode gameLogic.game_manager.GameManager)</a>
+      <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.generate_random_map">generate_random_map() (méthode board.hexagonal_grid.HexGrid)</a>
 </li>
+      <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.get_all_tiles_flat">get_all_tiles_flat() (méthode board.hexagonal_grid.HexGrid)</a>
+
+      <ul>
+        <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.get_all_tiles_flat">(méthode gameLogic.game_manager.GameManager)</a>
+</li>
+      </ul></li>
       <li><a href="variable_ui.html#ui.variable_ui.UIConfig.get_asset_files">get_asset_files() (méthode statique ui.variable_ui.UIConfig)</a>
 </li>
       <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.get_best_tiles_close_to_hole">get_best_tiles_close_to_hole() (méthode statique gameLogic.ai.base_ai.BaseAI)</a>
+</li>
+      <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.get_board">get_board() (méthode board.hexagonal_grid.HexGrid)</a>
 </li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.get_can_pass">get_can_pass() (méthode gameLogic.game_manager.GameManager)</a>
 </li>
@@ -868,6 +885,8 @@
 </li>
       <li><a href="network/client.html#network.client.LobbyClient.get_game_state">get_game_state() (méthode network.client.LobbyClient)</a>
 </li>
+      <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.get_grid_by_files">get_grid_by_files() (méthode board.hexagonal_grid.HexGrid)</a>
+</li>
       <li><a href="algo/tile.html#board.tile.Tile.get_hole">get_hole() (méthode board.tile.Tile)</a>
 </li>
       <li><a href="algo/player.html#gameLogic.player.Player.get_id">get_id() (méthode gameLogic.player.Player)</a>
@@ -878,19 +897,23 @@
 </li>
       <li><a href="network/client.html#network.client.LobbyClient.get_last_known_state">get_last_known_state() (méthode network.client.LobbyClient)</a>
 </li>
+      <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.get_level">get_level() (méthode board.hexagonal_grid.HexGrid)</a>
+</li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.get_list_possible_move">get_list_possible_move() (méthode gameLogic.game_manager.GameManager)</a>
 </li>
       <li><a href="network/server.html#network.server.LobbyServer.get_local_ip">get_local_ip() (méthode statique network.server.LobbyServer)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="network/client.html#network.client.LobbyClient.get_max_players">get_max_players() (méthode network.client.LobbyClient)</a>
 </li>
       <li><a href="audio.html#ui.audio_manager.AudioManager.get_music_volume">get_music_volume() (méthode ui.audio_manager.AudioManager)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.get_n_boards">get_n_boards() (méthode gameLogic.game_manager.GameManager)</a>
 </li>
       <li><a href="network/client.html#network.client.LobbyClient.get_name">get_name() (méthode network.client.LobbyClient)</a>
+</li>
+      <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.get_nb_holes">get_nb_holes() (méthode board.hexagonal_grid.HexGrid)</a>
 </li>
       <li><a href="algo/base_ai.html#gameLogic.ai.base_ai.BaseAI.get_neighbors">get_neighbors() (méthode gameLogic.ai.base_ai.BaseAI)</a>
 </li>
@@ -1016,9 +1039,13 @@
       </ul></li>
       <li><a href="hex.html#ui.hex_render.HexRenderer.hex_to_pixel">hex_to_pixel() (méthode ui.hex_render.HexRenderer)</a>
 </li>
+      <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid">HexGrid (classe dans board.hexagonal_grid)</a>
+</li>
       <li><a href="hex.html#ui.hex_render.HexRenderer">HexRenderer (classe dans ui.hex_render)</a>
 </li>
       <li><a href="algo/disk.html#gameLogic.disk.Disk.hide">hide() (méthode gameLogic.disk.Disk)</a>
+</li>
+      <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.HOLES_BY_BOARD_LEVEL">HOLES_BY_BOARD_LEVEL (attribut board.hexagonal_grid.HexGrid)</a>, <a href="board/hexagonal_grid.html#id0">[1]</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1030,18 +1057,22 @@
 </li>
       <li><a href="algo/game_manager.html#gameLogic.game_manager.GameManager.init_players">init_players() (méthode gameLogic.game_manager.GameManager)</a>
 </li>
+      <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.initialisationComplete">initialisationComplete() (méthode board.hexagonal_grid.HexGrid)</a>
+</li>
+      <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.initialise_board">initialise_board() (méthode board.hexagonal_grid.HexGrid)</a>
+</li>
       <li><a href="network/client.html#network.client.LobbyClient.is_connected">is_connected() (méthode network.client.LobbyClient)</a>
 </li>
       <li><a href="algo/player.html#gameLogic.player.Player.is_eliminated">is_eliminated() (méthode gameLogic.player.Player)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="network/client.html#network.client.LobbyClient.is_game_started">is_game_started() (méthode network.client.LobbyClient)</a>
 
       <ul>
         <li><a href="network/server.html#network.server.LobbyServer.is_game_started">(méthode network.server.LobbyServer)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="algo/disk.html#gameLogic.disk.Disk.is_hidden">is_hidden() (méthode gameLogic.disk.Disk)</a>
 </li>
       <li><a href="network/client.html#network.client.LobbyClient.is_kicked">is_kicked() (méthode network.client.LobbyClient)</a>
@@ -1070,6 +1101,8 @@
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.load_level_config">load_level_config() (méthode board.hexagonal_grid.HexGrid)</a>
+</li>
       <li><a href="ui/guide.html#ui.scenes.guide.GuideScene.load_manual_images">load_manual_images() (méthode ui.scenes.guide.GuideScene)</a>
 </li>
       <li><a href="audio.html#ui.audio_manager.AudioManager.load_sounds">load_sounds() (méthode ui.audio_manager.AudioManager)</a>
@@ -1086,12 +1119,16 @@
 <h2 id="M">M</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.MAPS">MAPS (attribut board.hexagonal_grid.HexGrid)</a>, <a href="board/hexagonal_grid.html#id1">[1]</a>
+</li>
       <li><a href="ui/mode.html#ui.scenes.mode.ModeMenuScene">ModeMenuScene (classe dans ui.scenes.mode)</a>
 </li>
       <li>
     module
 
       <ul>
+        <li><a href="board/hexagonal_grid.html#module-board.hexagonal_grid">board.hexagonal_grid</a>
+</li>
         <li><a href="algo/tile.html#module-board.tile">board.tile</a>
 </li>
         <li><a href="algo/base_ai.html#module-gameLogic.ai.base_ai">gameLogic.ai.base_ai</a>
@@ -1294,6 +1331,8 @@
       <li><a href="algo/player.html#gameLogic.player.Player.set_is_ai">set_is_ai() (méthode gameLogic.player.Player)</a>
 </li>
       <li><a href="translation.html#ui.translation.Translation.set_language">set_language() (méthode ui.translation.Translation)</a>
+</li>
+      <li><a href="board/hexagonal_grid.html#board.hexagonal_grid.HexGrid.set_level">set_level() (méthode board.hexagonal_grid.HexGrid)</a>
 </li>
       <li><a href="audio.html#ui.audio_manager.AudioManager.set_music_volume">set_music_volume() (méthode ui.audio_manager.AudioManager)</a>
 </li>

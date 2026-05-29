@@ -1,0 +1,324 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hexagonal Grid &mdash; Documentation 1Proj Taupes Et Compagnie v1.0.0-rc.1</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b121d8b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Hex render" href="../hex.html" />
+    <link rel="prev" title="Game Manager" href="../algo/game_manager.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            1Proj Taupes Et Compagnie
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro/installation.html">Installation du projet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro/choix_techniques.html">Choix techniques</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro/user_manual.html">Manuel utilisateur</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architecture (UML)</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../uml/architecture.html">Architecture UML</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Modèle de données</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/tile.html">Tile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/pawn.html">Pawn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/disk.html">Disk</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/player.html">Player</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/game_manager.html">Game Manager</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Moteur de jeu</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Hexagonal Grid</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#board.hexagonal_grid.HexGrid"><code class="docutils literal notranslate"><span class="pre">HexGrid</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#board.hexagonal_grid.HexGrid.MAPS"><code class="docutils literal notranslate"><span class="pre">HexGrid.MAPS</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.hexagonal_grid.HexGrid.HOLES_BY_BOARD_LEVEL"><code class="docutils literal notranslate"><span class="pre">HexGrid.HOLES_BY_BOARD_LEVEL</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">HexGrid.HOLES_BY_BOARD_LEVEL</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1"><code class="docutils literal notranslate"><span class="pre">HexGrid.MAPS</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.hexagonal_grid.HexGrid.generate_random_map"><code class="docutils literal notranslate"><span class="pre">HexGrid.generate_random_map()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.hexagonal_grid.HexGrid.get_all_tiles_flat"><code class="docutils literal notranslate"><span class="pre">HexGrid.get_all_tiles_flat()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.hexagonal_grid.HexGrid.get_board"><code class="docutils literal notranslate"><span class="pre">HexGrid.get_board()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.hexagonal_grid.HexGrid.get_grid_by_files"><code class="docutils literal notranslate"><span class="pre">HexGrid.get_grid_by_files()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.hexagonal_grid.HexGrid.get_level"><code class="docutils literal notranslate"><span class="pre">HexGrid.get_level()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.hexagonal_grid.HexGrid.get_nb_holes"><code class="docutils literal notranslate"><span class="pre">HexGrid.get_nb_holes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.hexagonal_grid.HexGrid.initialisationComplete"><code class="docutils literal notranslate"><span class="pre">HexGrid.initialisationComplete()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.hexagonal_grid.HexGrid.initialise_board"><code class="docutils literal notranslate"><span class="pre">HexGrid.initialise_board()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.hexagonal_grid.HexGrid.load_level_config"><code class="docutils literal notranslate"><span class="pre">HexGrid.load_level_config()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#board.hexagonal_grid.HexGrid.set_level"><code class="docutils literal notranslate"><span class="pre">HexGrid.set_level()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../hex.html">Hex render</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/base_ai.html">BaseAI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Réseau</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../network/server.html">Server Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../network/client.html">Client Network</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Interface graphique</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_ui.html">Variable UI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">Utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/base_scene.html">Base Scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/welcome.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/main_menu.html">Main menu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/mode.html">Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/version.html">Version</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/players.html">Players</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/orientation.html">Orientation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/custom.html">Custom</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/network.html">Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/settings_ia.html">Settings IA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/game_scene.html">GameScene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/game.html">Game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/victory.html">Victory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/credits.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/loding.html">Loading</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bonus</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../ui/themes.html">Themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ui/guide.html">Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">Audio Manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation.html">Translation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">1Proj Taupes Et Compagnie</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Hexagonal Grid</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/board/hexagonal_grid.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-board.hexagonal_grid">
+<span id="hexagonal-grid"></span><h1>Hexagonal Grid<a class="headerlink" href="#module-board.hexagonal_grid" title="Lien vers cette rubrique"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="board.hexagonal_grid.HexGrid">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">board.hexagonal_grid.</span></span><span class="sig-name descname"><span class="pre">HexGrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">game_mode</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_boards</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#board.hexagonal_grid.HexGrid" title="Lien vers cette définition"></a></dt>
+<dd><p>Bases : <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Manages the hexagonal grid of the game board.</p>
+<p>Responsible for loading maps from text files, for generating
+random holes and special boxes, and the initialization of the tiles
+with their axial coordinates (q, r, s).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="board.hexagonal_grid.HexGrid.MAPS">
+<span class="sig-name descname"><span class="pre">MAPS</span></span><a class="headerlink" href="#board.hexagonal_grid.HexGrid.MAPS" title="Lien vers cette définition"></a></dt>
+<dd><p>Map file paths by game mode and level.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="board.hexagonal_grid.HexGrid.HOLES_BY_BOARD_LEVEL">
+<span class="sig-name descname"><span class="pre">HOLES_BY_BOARD_LEVEL</span></span><a class="headerlink" href="#board.hexagonal_grid.HexGrid.HOLES_BY_BOARD_LEVEL" title="Lien vers cette définition"></a></dt>
+<dd><p>Number of holes per number of trays and per level.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id0">
+<span class="sig-name descname"><span class="pre">HOLES_BY_BOARD_LEVEL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{3:</span> <span class="pre">{1:</span> <span class="pre">8,</span> <span class="pre">2:</span> <span class="pre">4,</span> <span class="pre">3:</span> <span class="pre">1},</span> <span class="pre">4:</span> <span class="pre">{1:</span> <span class="pre">13,</span> <span class="pre">2:</span> <span class="pre">8,</span> <span class="pre">3:</span> <span class="pre">4,</span> <span class="pre">4:</span> <span class="pre">1},</span> <span class="pre">5:</span> <span class="pre">{1:</span> <span class="pre">19,</span> <span class="pre">2:</span> <span class="pre">13,</span> <span class="pre">3:</span> <span class="pre">8,</span> <span class="pre">4:</span> <span class="pre">4,</span> <span class="pre">5:</span> <span class="pre">1},</span> <span class="pre">6:</span> <span class="pre">{1:</span> <span class="pre">26,</span> <span class="pre">2:</span> <span class="pre">19,</span> <span class="pre">3:</span> <span class="pre">13,</span> <span class="pre">4:</span> <span class="pre">8,</span> <span class="pre">5:</span> <span class="pre">4,</span> <span class="pre">6:</span> <span class="pre">1}}</span></span><a class="headerlink" href="#id0" title="Lien vers cette définition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="id1">
+<span class="sig-name descname"><span class="pre">MAPS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'classic':</span> <span class="pre">{1:</span> <span class="pre">'board/map/map1.txt',</span> <span class="pre">2:</span> <span class="pre">'board/map/map2.txt',</span> <span class="pre">3:</span> <span class="pre">'board/map/map3.txt',</span> <span class="pre">4:</span> <span class="pre">'board/map/map4.txt'},</span> <span class="pre">'custom':</span> <span class="pre">{1:</span> <span class="pre">'board/map/map_custom.txt',</span> <span class="pre">2:</span> <span class="pre">'board/map/map_custom.txt',</span> <span class="pre">3:</span> <span class="pre">'board/map/map_custom.txt',</span> <span class="pre">4:</span> <span class="pre">'board/map/map_custom.txt'}}</span></span><a class="headerlink" href="#id1" title="Lien vers cette définition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.hexagonal_grid.HexGrid.generate_random_map">
+<span class="sig-name descname"><span class="pre">generate_random_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nb_holes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#board.hexagonal_grid.HexGrid.generate_random_map" title="Lien vers cette définition"></a></dt>
+<dd><p>Randomly generates holes (and special cases from level 2+) on the map.</p>
+<p>Positions marked “0” in the raw lines are candidates. Holes
+selections are encoded as “5”, special boxes as “6”. The positions already
+used as holes are stored in __used_holes for the following levels.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nb_holes</strong> (<em>int</em>) – Number of holes to place on this level.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.hexagonal_grid.HexGrid.get_all_tiles_flat">
+<span class="sig-name descname"><span class="pre">get_all_tiles_flat</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.hexagonal_grid.HexGrid.get_all_tiles_flat" title="Lien vers cette définition"></a></dt>
+<dd><p>Retourne toutes les tuiles du plateau sous forme de liste à plat.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.hexagonal_grid.HexGrid.get_board">
+<span class="sig-name descname"><span class="pre">get_board</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.hexagonal_grid.HexGrid.get_board" title="Lien vers cette définition"></a></dt>
+<dd><p>Retourne le plateau de tuiles.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.hexagonal_grid.HexGrid.get_grid_by_files">
+<span class="sig-name descname"><span class="pre">get_grid_by_files</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.hexagonal_grid.HexGrid.get_grid_by_files" title="Lien vers cette définition"></a></dt>
+<dd><p>Read the map file and build the raw integer values grid.</p>
+<p>Blank lines are ignored. Each numeric character in each
+line is converted to an integer; the dots “.” serve as separators
+of columns and are excluded.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Renvoie<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True once read and parsed.</p>
+</dd>
+<dt class="field-even">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.hexagonal_grid.HexGrid.get_level">
+<span class="sig-name descname"><span class="pre">get_level</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.hexagonal_grid.HexGrid.get_level" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the map level currently loaded.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.hexagonal_grid.HexGrid.get_nb_holes">
+<span class="sig-name descname"><span class="pre">get_nb_holes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.hexagonal_grid.HexGrid.get_nb_holes" title="Lien vers cette définition"></a></dt>
+<dd><p>Returns the number of holes to place for the current level and number of trays.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.hexagonal_grid.HexGrid.initialisationComplete">
+<span class="sig-name descname"><span class="pre">initialisationComplete</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.hexagonal_grid.HexGrid.initialisationComplete" title="Lien vers cette définition"></a></dt>
+<dd><p>Execute the full tray initialization.</p>
+<p>Load the level configuration, read the map file,
+generates the random elements if the mode is « custom »,
+then instantiates all the tiles with their coordinates.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.hexagonal_grid.HexGrid.initialise_board">
+<span class="sig-name descname"><span class="pre">initialise_board</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.hexagonal_grid.HexGrid.initialise_board" title="Lien vers cette définition"></a></dt>
+<dd><p>Instantiates the Tile objects and places them in the board.</p>
+<p>Calculates the axial coordinates (q, r, s) of each tile from
+of its position in the raw lines, by centering the grid around
+origin. Then apply the type of box (hole, special,
+restricted) according to the value read from the file.</p>
+<dl class="simple">
+<dt>Recognized values:</dt><dd><p>5 -&gt; hole (set_hole)
+6 -&gt; special case (set_special)
+7 -&gt; restricted box (set_restricted)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.hexagonal_grid.HexGrid.load_level_config">
+<span class="sig-name descname"><span class="pre">load_level_config</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#board.hexagonal_grid.HexGrid.load_level_config" title="Lien vers cette définition"></a></dt>
+<dd><p>Initialize the map according to the level and the mode, then store the path</p>
+<dl class="field-list simple">
+<dt class="field-odd">Renvoie<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True if the configuration was found and loaded, False otherwise.</p>
+</dd>
+<dt class="field-even">Type renvoyé<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="board.hexagonal_grid.HexGrid.set_level">
+<span class="sig-name descname"><span class="pre">set_level</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#board.hexagonal_grid.HexGrid.set_level" title="Lien vers cette définition"></a></dt>
+<dd><p>Sets the map level to load.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="../algo/game_manager.html" class="btn btn-neutral float-left" title="Game Manager" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="../hex.html" class="btn btn-neutral float-right" title="Hex render" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Droits d'auteur 2026, Tours Groupe 1.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

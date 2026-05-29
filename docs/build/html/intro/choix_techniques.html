@@ -20,8 +20,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Recherche" href="../search.html" />
-    <link rel="next" title="Architecture UML" href="../uml/architecture.html" />
-    <link rel="prev" title="Installation" href="installation.html" /> 
+    <link rel="next" title="Manuel utilisateur" href="user_manual.html" />
+    <link rel="prev" title="Installation du projet" href="installation.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -45,8 +45,16 @@
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Choix techniques</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation du projet</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Choix techniques</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#langage">Langage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bibliotheque-graphique">Bibliothèque graphique</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#protocole-reseau">Protocole réseau</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#architecture-du-code">Architecture du code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gestion-des-commits">Gestion des commits</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_manual.html">Manuel utilisateur</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Architecture (UML)</span></p>
 <ul>
@@ -125,42 +133,60 @@
              
   <section id="choix-techniques">
 <h1>Choix techniques<a class="headerlink" href="#choix-techniques" title="Lien vers cette rubrique"></a></h1>
-<p><strong>Voici nos choix pour développer ce projet :</strong></p>
+<section id="langage">
+<h2>Langage<a class="headerlink" href="#langage" title="Lien vers cette rubrique"></a></h2>
+<p>La stack choisi est <strong>Python</strong>, le langage que nous maîtrisons majoritairement bien, nous laissant développer plus
+efficacement sur la logique du gameplay plutôt que sur le langage.
+Nous laissant la possibilité d’utiliser de nombreuses bibliothèques.</p>
+</section>
+<section id="bibliotheque-graphique">
+<h2>Bibliothèque graphique<a class="headerlink" href="#bibliotheque-graphique" title="Lien vers cette rubrique"></a></h2>
+<p>L’interface graphique est propulsé par <strong>Pygame</strong> est une bibliothèque Python dédiée à la création de jeux vidéo 2D et d’applications
+multimédias. Elle est multiplateforme par nature : <strong>Windows, Linux et macOS</strong>
+sans modifier une ligne de code.</p>
+<p>Elle simplifie la gestion des graphismes, des images et du son. La prise en charge native des
+événements clavier enrichit la navigation dans les scènes et rend les déplacements plus fluides
+pour le joueur, en complément de la gestion à la souris. Sa documentation et la communauté derrière
+nous a permis de répondre rapidement à toutes nos questions techniques.</p>
+</section>
+<section id="protocole-reseau">
+<h2>Protocole réseau<a class="headerlink" href="#protocole-reseau" title="Lien vers cette rubrique"></a></h2>
+<p>Le <strong>TCP</strong> a été retenu pour le mode réseau car il garantit que toutes les données arrivent à destination,
+sans perte et dans le bon ordre. Essentiel pour synchroniser les actions des joueurs et les
+événements du jeu.</p>
+<p>TCP est également plus simple à implémenter qu’UDP, car il ne nécessite pas de gérer manuellement
+La fiabilité ni la perte des paquets. Pour cela, nous avons utilisé les <strong>sockets TCP de la bibliothèque
+Standard Python</strong>, sans aucune dépendance externe, gérant les threads et sockets.</p>
+</section>
+<section id="architecture-du-code">
+<h2>Architecture du code<a class="headerlink" href="#architecture-du-code" title="Lien vers cette rubrique"></a></h2>
+<p>Le projet est structuré en plusieurs domaines distincts : logique du jeu, plateaux, UI, réseau et
+documentation. Chaque écran est encapsulé dans une classe héritant de <code class="docutils literal notranslate"><span class="pre">BaseScene</span></code>, géré par un
+gestionnaire central de scènes.</p>
+<p>La logique du jeu (<code class="docutils literal notranslate"><span class="pre">gameLogic/</span></code>) est totalement découplée du rendu (<code class="docutils literal notranslate"><span class="pre">ui/</span></code>), tout comme la
+logique hexagonale l’est de son affichage. Les plateaux sont décrits dans des fichiers <code class="docutils literal notranslate"><span class="pre">.txt</span></code>,
+ce qui simplifie la création de nouveaux niveaux. L’audio est centralisé dans <code class="docutils literal notranslate"><span class="pre">audio_manager.py</span></code>
+pour un contrôle unifié du volume.</p>
+</section>
+<section id="gestion-des-commits">
+<h2>Gestion des commits<a class="headerlink" href="#gestion-des-commits" title="Lien vers cette rubrique"></a></h2>
+<p>Une convention de commits structurée, dérivée des <em>Conventional Commits</em>, est appliquée sur
+l’ensemble du projet. Chaque message suit le format <code class="docutils literal notranslate"><span class="pre">&lt;type&gt;(&lt;domaine&gt;):</span> <span class="pre">&lt;action</span> <span class="pre">claire&gt;</span></code>.</p>
 <ul class="simple">
-<li><dl class="simple">
-<dt>Python :</dt><dd><p>Nous avons choisi Python parce que c’est le langage que nous maîtrisons le mieux. Cela nous a permis de développer plus efficacement, de prototyper rapidement notre jeu et de nous concentrer sur la logique du gameplay plutôt que sur la complexité du langage. Python contient également un grand nombre de bibliothèques nous aidant grandement au développement de ce projet.</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>Pygame :</dt><dd><p>Pygame est une bibliothèque Python dédiée exclusivement à la création de jeux vidéo 2D et d’applications multimédias. C’est un ensemble de modules Python multiplateformes, ce qui veut dire que le jeu fonctionne sur Windows, Linux et macOS sans changer le code. De plus, elle permet d’implémenter des graphismes, images et sons bien plus facilement qu’avec d’autres bibliothèques du même language. Enfin, c’est un language très documenté, ce qui nous à permis d’avoir toutes les réponses à nos questions.</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>TCP :</dt><dd><p>Nous avons choisi TCP pour le mode réseau de notre jeu car c’est un protocole fiable qui garantit que toutes les données arrivent à destination, sans perte et dans le bon ordre. Cela est essentiel pour synchroniser correctement les actions des joueurs et les événements importants du jeu. TCP est aussi plus simple à implémenter que UDP, car il ne nécessite pas de gérer manuellement la fiabilité et le réordonnancement des paquets.</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>Gestion du code</dt><dd><p>Nous avons structuré le projet en plusieurs catégories distinctes : logique du jeu, plateaux, UI, réseau et documentation. Chaque écran est encapsulé dans une classe héritant de BaseScene, géré par un gestionnaire central de scènes. La logique du jeu (gameLogic/) est totalement découplée du rendu (ui/), tout comme la logique hexagonale l’est de son rendu. Les plateaux sont décrits dans des fichiers .txt, simplifiant la création de nouveaux niveaux. Le multijoueur utilise les sockets TCP de la bibliothèque standard, sans dépendance externe. Enfin, l’audio est centralisé dans un audio_manager.py pour un contrôle unifié du volume.</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>Gestion des commits(Git) :</dt><dd><p>Nous utilisons une convention de commits structurée, dérivée des Conventional Commits, renforcée par domaine. Chaque message suit le format <em>&lt;type&gt;(&lt;domaine&gt;)</em>: <em>&lt;action claire&gt;</em>, avec des types stricts <em>(feat, fix, refactor, docs, test, chore, style)</em> et des domaines obligatoires <em>(board, game, ui, network, ai, docs)</em>. Cette convention rend l’historique Git lisible, facilite la revue de code et permet d’identifier immédiatement la portée de chaque modification.</p>
-</dd>
-</dl>
-</li>
+<li><p><strong>Types</strong> — <code class="docutils literal notranslate"><span class="pre">feat</span></code>, <code class="docutils literal notranslate"><span class="pre">fix</span></code>, <code class="docutils literal notranslate"><span class="pre">refactor</span></code>, <code class="docutils literal notranslate"><span class="pre">docs</span></code>, <code class="docutils literal notranslate"><span class="pre">test</span></code>, <code class="docutils literal notranslate"><span class="pre">chore</span></code>, <code class="docutils literal notranslate"><span class="pre">style</span></code></p></li>
+<li><p><strong>Domaines</strong> — <code class="docutils literal notranslate"><span class="pre">board</span></code>, <code class="docutils literal notranslate"><span class="pre">game</span></code>, <code class="docutils literal notranslate"><span class="pre">ui</span></code>, <code class="docutils literal notranslate"><span class="pre">network</span></code>, <code class="docutils literal notranslate"><span class="pre">ai</span></code>, <code class="docutils literal notranslate"><span class="pre">docs</span></code></p></li>
 </ul>
+<p>Cette convention rend l’historique Git lisible et permet d’identifier d’un coup d’œil la portée
+de chaque modification.</p>
+</section>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
-        <a href="installation.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
-        <a href="../uml/architecture.html" class="btn btn-neutral float-right" title="Architecture UML" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="installation.html" class="btn btn-neutral float-left" title="Installation du projet" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="user_manual.html" class="btn btn-neutral float-right" title="Manuel utilisateur" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
