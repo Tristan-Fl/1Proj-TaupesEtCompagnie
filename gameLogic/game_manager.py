@@ -67,7 +67,7 @@ class GameManager:
         self.__n_boards = n_boards
         self.__version = version
 
-        self.__ai = BaseAI( level, self)
+        self.__ai = BaseAI(level, self) if self.__version == "ai" else None
         self.__ai_best_move = None
         self.__ai_best_pawn = None
 
@@ -342,6 +342,9 @@ class GameManager:
             SELECT_PAWN -> choose_best_pawn_and_tile_by_move() + select_pawn()
             MOVE -> move_pawn(); handles special boxes and end_turn()
         """
+        if self.__version != "ai" or self.__ai is None:
+            return
+
         if not self.get_current_player().get_is_ai():
             return
         self.__ai.init(self.__board, self.get_current_player(), self.__rules, self.__disk_value)

@@ -16,7 +16,7 @@ class Translation:
 
         Loads the user interface translations and the credits translations.
         """
-        self.__lang = "fr"
+        self.__lang = "en"
         self.__texts = self._texts = {
             "fr": {
                 # General

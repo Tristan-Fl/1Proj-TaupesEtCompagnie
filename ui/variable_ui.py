@@ -172,10 +172,6 @@ class UIConfig:
         self.current_theme = "DEFAULT"
         self.asset_files = self.get_asset_files(self.current_theme)
 
-        self.trad = Translation()
-
-        self.asset_files = self.get_asset_files("DEFAULT")
-
     def get_tile_color(self, tile):
         """
         Returns the display color of a tile.

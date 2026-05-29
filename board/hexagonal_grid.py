@@ -131,7 +131,7 @@ class HexGrid:
 
         # Randomly selects the positions of the holes among the available boxes
         available_pos = [p for p in positions_zero if p not in self.__used_holes]
-        holes_choose = random.sample(positions_zero, min(nb_holes, len(available_pos)))
+        holes_choose = random.sample(available_pos, min(nb_holes, len(available_pos)))
 
         self.__used_holes= holes_choose.copy()
 

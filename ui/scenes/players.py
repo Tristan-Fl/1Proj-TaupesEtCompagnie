@@ -50,7 +50,13 @@ class PlayersScene(BaseScene):
         Args:
             i (int): Choice index in __player_choices.
         """
-        self._director.game_config["players"] = self.__player_choices[i]
+        self._director.audio.play_sfx("click")
+
+        self._director.game_config["players"] = i + 2
+
+        if self._director.game_config.get("boards") is None:
+            self._director.game_config["boards"] = 4
+
         self._director.change_scene("orientation")
 
     def handle_event(self, event):

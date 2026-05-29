@@ -39,7 +39,7 @@ class CustomBoardsScene(BaseScene):
         self._director.audio.play_sfx("click")
         self._director.change_scene("mode")
 
-    def activate(self):
+    def activate(self, i):
         """
         Active the board choice at the given index
         via keyboard navigation.
@@ -47,6 +47,9 @@ class CustomBoardsScene(BaseScene):
         Args:
             i (int): Index of the selected button.
         """
+        n = self.__board_choices[i]
+        self._director.game_config["mode"] = "custom"
+        self._director.game_config["boards"] = n
         self._director.audio.play_sfx("click")
         self._director.change_scene("players")
 
