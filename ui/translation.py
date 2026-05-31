@@ -280,9 +280,6 @@ class Translation:
 
         The language is changed only if it exists
         in the available translations.
-
-        Args:
-            lang (str): Language code to set.
         """
         if lang in self.__texts:
             self.__lang = lang
@@ -290,9 +287,6 @@ class Translation:
     def get_language(self):
         """
         Returns the current selected language code.
-
-        Returns:
-            str: Current language code (e.g. ``"fr"``, ``"en"``).
         """
         return self.__lang
 
@@ -302,9 +296,6 @@ class Translation:
 
         Args:
             key (str): Translation key to retrieve.
-
-        Returns:
-            str: Translated text corresponding to the key.
         """
         if key in self.__texts[self.__lang]:
             return self.__texts[self.__lang][key]
@@ -313,12 +304,6 @@ class Translation:
     def get_credit_trans(self,key):
         """
         Returns a translated credits text.
-
-        Args:
-            key (str): Credits translation key to retrieve.
-
-        Returns:
-            str: Translated text corresponding to the key.
         """
         if key in self.__credits[self.__lang]:
             return self.__credits[self.__lang][key]
@@ -338,9 +323,6 @@ class Translation:
     def get_next_language_name(self):
         """
         Returns the display name of the next available language.
-
-        Returns:
-            str: Name of the next language.
         """
         langs = ["fr", "en"]
         current_index = langs.index(self.__lang)

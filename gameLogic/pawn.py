@@ -41,10 +41,6 @@ class Pawn:
 
         Remove the token from its old tile if it exists, update
         the tile, then save the piece on the new tile.
-
-        Args:
-            new_position: The destination tile, or None
-                to remove the piece from the board without replacing it.
         """
 
         # Releases the old tile if the pawn was already placed

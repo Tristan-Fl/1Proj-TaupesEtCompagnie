@@ -1343,9 +1343,5 @@ class GameScene(BaseScene):
 
         Delegates to GameManager to ensure the phase is always
         up-to-date without storing a stale local copy.
-
-        Returns:
-            str: Current game phase (e.g. "PLACEMENT", "WAIT_DISK",
-                 "SELECT_PAWN", "MOVE", "END_TURN", "GRID_OVER", "GAME_OVER").
         """
         return self.__gameManager.get_phase()

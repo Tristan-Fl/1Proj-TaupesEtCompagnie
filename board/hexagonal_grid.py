@@ -206,7 +206,7 @@ class HexGrid:
 
     def get_board(self):
         """
-        Retourne le plateau de tuiles.
+        Return the tile board.
         """
         return self.__board
 
@@ -224,7 +224,7 @@ class HexGrid:
 
     def get_all_tiles_flat(self):
         """
-        Retourne toutes les tuiles du plateau sous forme de liste à plat.
+        Returns all tiles on the board as a flat list.
         """
         tiles = []
         for row in self.__board:

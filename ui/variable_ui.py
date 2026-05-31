@@ -141,10 +141,10 @@ class UIConfig:
             'MOVE': (self.trad.get_ui_word('move_pawn'), self.brown_color_100),
         }
 
-        # Bouton color
+        # Button color
         self.error = (255, 80, 80)
 
-        # Boutons
+        # Buttons
         self.btn_w, self.btn_h = 320, 60
         self.btn_texts_color = self.white_color_100
         self.spacing = 18
@@ -178,12 +178,6 @@ class UIConfig:
 
         The color depends on the tile state:
         hole, special tile, occupied tile or normal tile.
-
-        Args:
-            tile: Tile object to analyze.
-
-        Returns:
-            tuple: RGB color of the tile.
         """
         if tile.get_hole():
             return self.COLORS['hole']
@@ -197,12 +191,6 @@ class UIConfig:
     def get_asset_files(theme: str) -> dict:
         """
         Returns all asset paths associated with a theme.
-
-        Args:
-            theme (str): Theme name.
-
-        Returns:
-            dict: Asset paths indexed by asset name.
         """
         THEME_FOLDERS = {
             "DEFAULT": "taupes",
@@ -252,12 +240,6 @@ class UIConfig:
     def get_theme_music(theme: str) -> str:
         """
         Returns the background music path associated with a theme.
-
-        Args:
-            theme (str): Theme name.
-
-        Returns:
-            str: Music file path.
         """
         music_files = {
             "DEFAULT": "ui/assets/audio/music/classic.mp3",
@@ -271,9 +253,6 @@ class UIConfig:
 
         Updates colors, asset paths,
         game interface colors and phase labels.
-
-        Args:
-            theme (str): Theme name to apply.
         """
         self.current_theme = theme
         self.asset_files = self.get_asset_files(theme)

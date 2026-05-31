@@ -190,7 +190,7 @@ class BaseAI:
         """
         q, r, s = tile.get_qrs()
 
-        # Les six directions axiales d'une grille hexagonale
+        # The six axial directions of a hexagonal grid
         directions = [
             (1, -1, 0),
             (1, 0, -1),

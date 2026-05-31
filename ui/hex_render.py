@@ -43,23 +43,23 @@ class HexRenderer:
 
     def hex_to_pixel(self, q, r, hex_size, offset_x, offset_y, rotations=None, board_index=0):
         """
-       Converts hexagonal axial coordinates to pixel coordinates.
+        Converts hexagonal axial coordinates to pixel coordinates.
 
-       If rotations are provided, the coordinates are rotated
-       before being converted to screen position.
+        If rotations are provided, the coordinates are rotated
+        before being converted to screen position.
 
-       Args:
-           q (int): Axial q coordinate.
-           r (int): Axial r coordinate.
-           hex_size (int): Size of the hexagon.
-           offset_x (float): Horizontal screen offset.
-           offset_y (float): Vertical screen offset.
-           rotations (list): Board rotation values.
-           board_index (int): Index of the board to rotate.
+        Args:
+            q (int): Axial q coordinate.
+            r (int): Axial r coordinate.
+            hex_size (int): Size of the hexagon.
+            offset_x (float): Horizontal screen offset.
+            offset_y (float): Vertical screen offset.
+            rotations (list): Board rotation values.
+            board_index (int): Index of the board to rotate.
 
-       Returns:
-           tuple: Pixel x and y coordinates.
-       """
+        Returns:
+            tuple: Pixel x and y coordinates.
+        """
         if rotations:
             steps = rotations[board_index]
             q, r = self.rotate_coords(q, r, steps)
@@ -94,14 +94,12 @@ class HexRenderer:
         raw_w = (max(p[0] for p in raw) - min(p[0] for p in raw)) + math.sqrt(3) * 2
         raw_h = (max(p[1] for p in raw) - min(p[1] for p in raw)) + 3
 
-        hex_size = max(int(min(grid_rect.w * fit / raw_w,
-                               grid_rect.h * fit / raw_h)), 1)
+        hex_size = max(int(min(grid_rect.w * fit / raw_w, grid_rect.h * fit / raw_h)), 1)
 
         pos_raw = []
         for t in tiles:
             q, r, _ = t.get_qrs()
-            pos_raw.append((hex_size * (math.sqrt(3) * q + math.sqrt(3) / 2 * r),
-                            hex_size * (3 / 2 * r)))
+            pos_raw.append((hex_size * (math.sqrt(3) * q + math.sqrt(3) / 2 * r), hex_size * (3 / 2 * r)))
 
         hw = (math.sqrt(3) / 2) * hex_size
         hh = hex_size

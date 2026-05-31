@@ -278,8 +278,7 @@ class SettingsScene(BaseScene):
         screen.blit(text, (x, label_y))
 
         if hovered:
-            pygame.draw.rect(screen, self._director.ui_config.white_color_100,
-                             pygame.Rect(offset_x + 10, y - 50, slider_w + 20, slider_h + 70), 2, border_radius=10)
+            pygame.draw.rect(screen, self._director.ui_config.white_color_100, pygame.Rect(offset_x + 10, y - 50, slider_w + 20, slider_h + 70), 2, border_radius=10)
 
         # Background track, proportional padding, and circular slider
         pygame.draw.rect(screen, cfg.game_waiting, slider_rect, border_radius=8)

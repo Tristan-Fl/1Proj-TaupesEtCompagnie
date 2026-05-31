@@ -45,14 +45,14 @@ class ActionRules:
 
     def can_enter_hole(self, target_tile, crossed_restricted):
         """
-        Vérifie si un pion est autorisé à entrer dans un trou.
+        Check if a piece is allowed to enter a hole.
 
-        En mode 2 joueurs, un pion ne peut pas entrer dans un trou
-        si son chemin a traversé une case restreinte.
+        In mode 2 players, a pion cannot enter a hole
+        if his path crossed a restricted box.
 
         Args:
-            target_tile (Tile): La tuile cible du mouvement.
-            crossed_restricted (bool): True si le chemin a croisé une case restreinte.
+            target_tile (Tile): The target tile of the move.
+            crossed_restricted (bool): True if the path has crossed a restricted case.
 
         Returns:
             bool: True if entry into the hole is allowed, False otherwise.
@@ -92,7 +92,7 @@ class ActionRules:
 
             valid = True
             next_tile = None
-            # Indique si une case restreinte a été traversée
+            # Indicates whether a restricted box has been crossed
             crossed_restricted = False
 
             for step in range(disk_value):
@@ -104,12 +104,12 @@ class ActionRules:
                 next_tile = self.get_tile(current_q, current_r, current_s)
 
                 if next_tile is None:
-                    # La trajectoire sort du plateau
+                    # The trajectory exits the plateau
                     valid = False
                     break
 
                 if next_tile.is_occupied():
-                    # Un pion bloque le chemin
+                    # A pawn blocks the path
                     valid = False
                     break
 

@@ -42,18 +42,12 @@ class AudioManager:
     def get_music_volume(self):
         """
         Returns the current music volume.
-
-        Returns:
-            float: Current music volume.
         """
         return self.__music_volume
 
     def get_sfx_volume(self):
         """
         Returns the current sound effects volume.
-
-        Returns:
-            float: Current sound effects volume.
         """
         return self.__sfx_volume
 

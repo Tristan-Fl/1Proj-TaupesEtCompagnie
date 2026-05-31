@@ -11,7 +11,7 @@ class LobbyClient:
     via a dedicated thread, and maintains the status of the lobby and the current game.
 
     Communication with the server uses JSON messages delimited by
-    line breaks (``'\\n'``).
+    line breaks ('\n').
 
     Attributes:
         __host (str): IP address or hostname of the server.
@@ -229,10 +229,10 @@ class LobbyClient:
 
     def disconnect(self):
         """
-        Ferme proprement la connexion au serveur.
+        Cleanly closes the connection to the server.
 
-        Arrête le thread d'écoute et ferme le socket. Ne lève pas d'exception
-        si la fermeture échoue.
+        Stop the listener thread and close the socket. Don’t raise exceptions
+        if the closure fails.
         """
         self.__running = False
         self.__connected = False
@@ -244,13 +244,13 @@ class LobbyClient:
 
     def send(self, data):
         """
-        Sérialise et envoie un message JSON au serveur.
+        Serializes and sends a JSON message to the server.
 
-        Chaque message est suivi d'un saut de ligne comme délimiteur.
-        Ignore l'envoi si le client n'est pas connecté, sauf pour le message ``join``.
+        Each message is followed by a line feed as the delimiter.
+        Ignores the send if the client is not logged in, except for the ``join``message.
 
         Args:
-            data (dict): Données à envoyer, sérialisées en JSON.
+            data (dict): Data to send, serialized in JSON.
         """
         if not self.__connected and data.get("type") != "join":
             return

@@ -98,7 +98,7 @@ class Player:
 
     def check_elimination(self):
         """
-        Élimine automatiquement le joueur s'il n'a plus aucun pion.
+        Automatically eliminates the player if he has no pawns left.
         """
         if len(self.__pawn_list) == 0:
             self.__dead = True

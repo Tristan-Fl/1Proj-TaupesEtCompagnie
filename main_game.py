@@ -98,7 +98,7 @@ class Director:
         self.__screen = pygame.display.set_mode((1200, 700))
         pygame.display.set_caption("Taupes et Compagnies")
 
-        # ---- instances partagées (une seule fois pour tout le programme)
+        # shared instances (only once for the whole program)
         self.trad = Translation()
         self.ui_config = UIConfig()
         self.utils = Utils(self)
@@ -126,36 +126,24 @@ class Director:
     def set_start(self, start):
         """
         Updates the current game start state.
-
-        Args:
-            start (bool): New game start state.
         """
         self.__game_start = start
 
     def get_start(self):
         """
         Returns the current game start state.
-
-        Returns:
-            bool: Current game start state.
         """
         return self.__game_start
 
     def get_player_name(self):
         """
         Returns the current player name.
-
-        Returns:
-            str : Current player name.
         """
         return self.__player_name
 
     def set_player_name(self, player_name):
         """
         Updates the current player name.
-
-        Args:
-            player_name (str): New player name.
         """
         self.__player_name = player_name
 

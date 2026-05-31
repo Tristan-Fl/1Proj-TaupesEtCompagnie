@@ -220,12 +220,12 @@ class LobbyServer:
 
         Supported Actions:
 
-        - ``place``: Places a pawn on the tile at coordinates (q, r, s).
-        - ``disk``: Reveals the disk to the given index.
-        - ``select_pawn``: Selects the token on the tile at (q, r, s) coordinates.
-        - ``move``: Moves the selected token to (q, r, s) and handles
+        - `place`: Places a pawn on the tile at coordinates (q, r, s).
+        - `disk`: Reveals the disk to the given index.
+        - `select_pawn`: Selects the token on the tile at (q, r, s) coordinates.
+        - `move`: Moves the selected token to (q, r, s) and handles
           the phase transitions (special case, end of lap, grid change).
-        - ``pass_turn``: Passes the current player's turn.
+        - `pass_turn`: Passes the current player's turn.
 
         Args:
             msg (dict): Deserialized action message containing at least one ``action`` field.

@@ -112,7 +112,7 @@ class GameManager:
             self.__players.append(player)
         self.__rules = ActionRules(self.__board, self.__n_players)
 
-    # -- Phases de jeu --
+    # -- Game phases --
 
     def place_pawn(self, tile):
         """
@@ -571,9 +571,6 @@ class GameManager:
     def set_phase(self, phase):
         """
         Forces the game phase to a given value.
-
-        Args:
-            phase (str): The new game phase.
         """
         self.__phase = phase
 
@@ -592,9 +589,6 @@ class GameManager:
     def set_disk_value(self, value):
         """
         Sets the current disk value manually.
-
-        Args:
-            value (int): Value to assign.
         """
         self.__disk_value = value
 
@@ -607,9 +601,6 @@ class GameManager:
     def set_selected_pawn(self, pawn):
         """
         Sets the selected token.
-
-        Args:
-            pawn (Pawn | None): The pawn to select.
         """
         self.__selected_pawn = pawn
 
@@ -622,9 +613,6 @@ class GameManager:
     def set_current_player_index(self, index):
         """
         Sets the index of the current player.
-
-        Args:
-            index (int): Index in the list of players.
         """
         self.__current_player_index = index
 
@@ -643,18 +631,12 @@ class GameManager:
     def set_selected_tile(self, tile):
         """
         Sets the selected tile.
-
-        Args:
-            tile (Tile | None): The tile to select.
         """
         self.__selected_tile = tile
 
     def get_list_possible_move(self):
         """
         Returns the list of accessible tiles for the selected token.
-
-        Returns:
-            list: List of tiles reachable with the current disk.
         """
         pawn = self.__selected_pawn
         return self.__rules.possible_moves(pawn.get_tile(), self.__disk_value)
@@ -674,9 +656,6 @@ class GameManager:
     def get_can_pass(self):
         """
         Indicates whether the current player is allowed to skip his turn.
-
-        Returns:
-            bool: True if the turn can be made, False otherwise.
         """
         player = self.get_current_player()
         if self.__phase == "WAIT_DISK":

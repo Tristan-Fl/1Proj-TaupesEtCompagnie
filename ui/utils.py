@@ -42,12 +42,6 @@ class Utils:
     def get_path(self, filename):
         """
         Returns the absolute path of a project asset.
-
-        Args:
-            filename (str): Relative asset path.
-
-        Returns:
-            str: Absolute asset path.
         """
         return os.path.join(self.__PROJECT_DIR, filename)
 
