@@ -1,0 +1,278 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loading &mdash; Documentation 1Proj Taupes Et Compagnie v1.0.0-rc.1</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b121d8b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Themes" href="themes.html" />
+    <link rel="prev" title="Credits" href="credits.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            1Proj Taupes Et Compagnie
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro/choix_techniques.html">Choix techniques</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro/installation.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architecture (UML)</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../uml/architecture.html">Architecture UML</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Modèle de données</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/tile.html">Tile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/pawn.html">Pawn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/disk.html">Disk</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/player.html">Player</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/game_manager.html">Game Manager</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Moteur de jeu</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hex.html">Hex render</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/base_ai.html">BaseAI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Réseau</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../network/server.html">Server Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../network/client.html">Client Network</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Interface graphique</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../variable_ui.html">Variable UI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">Utils</a></li>
+<li class="toctree-l1"><a class="reference internal" href="base_scene.html">Base Scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="welcome.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_menu.html">Main menu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mode.html">Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l1"><a class="reference internal" href="players.html">Players</a></li>
+<li class="toctree-l1"><a class="reference internal" href="orientation.html">Orientation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom.html">Custom</a></li>
+<li class="toctree-l1"><a class="reference internal" href="network.html">Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="settings_ia.html">Settings IA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="game_scene.html">GameScene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="game.html">Game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="victory.html">Victory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">Credits</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Loading</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ui.scenes.loading.LoadingScene"><code class="docutils literal notranslate"><span class="pre">LoadingScene</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.loading.LoadingScene.__timer"><code class="docutils literal notranslate"><span class="pre">LoadingScene.__timer</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.loading.LoadingScene.__phase"><code class="docutils literal notranslate"><span class="pre">LoadingScene.__phase</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.loading.LoadingScene.__black_alpha"><code class="docutils literal notranslate"><span class="pre">LoadingScene.__black_alpha</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.loading.LoadingScene.__dot_timer"><code class="docutils literal notranslate"><span class="pre">LoadingScene.__dot_timer</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.loading.LoadingScene.__dot_count"><code class="docutils literal notranslate"><span class="pre">LoadingScene.__dot_count</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.loading.LoadingScene.draw"><code class="docutils literal notranslate"><span class="pre">LoadingScene.draw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.loading.LoadingScene.handle_event"><code class="docutils literal notranslate"><span class="pre">LoadingScene.handle_event()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.loading.LoadingScene.update"><code class="docutils literal notranslate"><span class="pre">LoadingScene.update()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bonus</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="themes.html">Themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html">Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">Audio Manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation.html">Translation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">1Proj Taupes Et Compagnie</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Loading</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/ui/loding.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-ui.scenes.loading">
+<span id="loading"></span><h1>Loading<a class="headerlink" href="#module-ui.scenes.loading" title="Lien vers cette rubrique"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="ui.scenes.loading.LoadingScene">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ui.scenes.loading.</span></span><span class="sig-name descname"><span class="pre">LoadingScene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">director</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.loading.LoadingScene" title="Lien vers cette définition"></a></dt>
+<dd><p>Bases : <a class="reference internal" href="base_scene.html#ui.scenes.base_scene.BaseScene" title="ui.scenes.base_scene.BaseScene"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseScene</span></code></a></p>
+<p>Loading transition scene before launching the game.</p>
+<p>Displays a short animated transition with a background zoom,
+a black fade effect and a loading text animation before
+redirecting to the main game scene.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.loading.LoadingScene.__timer">
+<span class="sig-name descname"><span class="pre">__timer</span></span><a class="headerlink" href="#ui.scenes.loading.LoadingScene.__timer" title="Lien vers cette définition"></a></dt>
+<dd><p>Global timer used for scene transitions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.loading.LoadingScene.__phase">
+<span class="sig-name descname"><span class="pre">__phase</span></span><a class="headerlink" href="#ui.scenes.loading.LoadingScene.__phase" title="Lien vers cette définition"></a></dt>
+<dd><p>Current loading phase (« zoom », « black », « wait », « launch »).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.loading.LoadingScene.__black_alpha">
+<span class="sig-name descname"><span class="pre">__black_alpha</span></span><a class="headerlink" href="#ui.scenes.loading.LoadingScene.__black_alpha" title="Lien vers cette définition"></a></dt>
+<dd><p>Alpha value of the black fade overlay.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.loading.LoadingScene.__dot_timer">
+<span class="sig-name descname"><span class="pre">__dot_timer</span></span><a class="headerlink" href="#ui.scenes.loading.LoadingScene.__dot_timer" title="Lien vers cette définition"></a></dt>
+<dd><p>Timer controlling the loading dots animation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.loading.LoadingScene.__dot_count">
+<span class="sig-name descname"><span class="pre">__dot_count</span></span><a class="headerlink" href="#ui.scenes.loading.LoadingScene.__dot_count" title="Lien vers cette définition"></a></dt>
+<dd><p>Current number of animated loading dots.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.loading.LoadingScene.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.loading.LoadingScene.draw" title="Lien vers cette définition"></a></dt>
+<dd><p>Draw the loading transition scene.</p>
+<p>Displays the animated background and the loading text
+during the waiting phase.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>screen</strong> (<em>pygame.Surface</em>) – Main rendering surface.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.loading.LoadingScene.handle_event">
+<span class="sig-name descname"><span class="pre">handle_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.loading.LoadingScene.handle_event" title="Lien vers cette définition"></a></dt>
+<dd><p>No interaction is available during the loading scene.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> (<em>pygame.event</em>) – Pygame event to process.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.loading.LoadingScene.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.loading.LoadingScene.update" title="Lien vers cette définition"></a></dt>
+<dd><p>Updates the loading animation phases and transitions.</p>
+<dl class="simple">
+<dt>Phase sequence:</dt><dd><ul class="simple">
+<li><p>« zoom »: animated background zoom</p></li>
+<li><p>« black »: progressive black fade overlay</p></li>
+<li><p>« wait »: loading text animation</p></li>
+<li><p>« launch »: starts the game scene</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="credits.html" class="btn btn-neutral float-left" title="Credits" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="themes.html" class="btn btn-neutral float-right" title="Themes" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Droits d'auteur 2026, Tours Groupe 1.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

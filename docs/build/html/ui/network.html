@@ -1,0 +1,618 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network &mdash; Documentation 1Proj Taupes Et Compagnie v1.0.0-rc.1</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=3b121d8b"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Settings" href="settings.html" />
+    <link rel="prev" title="Custom" href="custom.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            1Proj Taupes Et Compagnie
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Documentation technique</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../all.html">Documentation technique</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro/installation.html">Installation du projet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro/choix_techniques.html">Choix techniques</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Manuel du jeu</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro/user_manual.html">Manuel utilisateur</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tech/regles.html">Règles du jeu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tech/lancer.html">Lancer le jeu</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Architecture (UML)</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../uml/arborescence.html">Arborescence du projet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../uml/architecture.html">Architecture UML</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Points d'entrée</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../main.html">Main Game</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Modèle de données</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../algo/tile.html">Tile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/pawn.html">Pawn</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/disk.html">Disk</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/player.html">Player</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/game_manager.html">Game Manager</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Moteur de jeu</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../board/hexagonal_grid.html">Hexagonal Grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tech/board_transition.html">Passage d’un plateau à l’autre</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tech/random_board.html">Création aléatoire des plateaux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hex.html">Hex render</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algo/base_ai.html">BaseAI</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Réseau</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../network/server.html">Server Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../network/client.html">Client Network</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Composants transverses</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../variable_ui.html">Variable UI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="base_scene.html">Base Scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">Utils</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Scènes &amp; Navigation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="welcome.html">Welcome</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main_menu.html">Main menu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mode.html">Mode</a></li>
+<li class="toctree-l1"><a class="reference internal" href="version.html">Version</a></li>
+<li class="toctree-l1"><a class="reference internal" href="players.html">Players</a></li>
+<li class="toctree-l1"><a class="reference internal" href="orientation.html">Orientation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom.html">Custom</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Network</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ui.scenes.network.NetworkScene"><code class="docutils literal notranslate"><span class="pre">NetworkScene</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__cfg"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__cfg</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__cfg_ui"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__cfg_ui</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__mode"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__mode</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__input_code"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__input_code</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__input_name"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__input_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__input_active"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__input_active</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__error_msg"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__error_msg</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__host_name"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__host_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__server"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__server</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__client"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__client</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__code"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__code</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__btn_labels"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__btn_labels</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__btn_rects"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__btn_rects</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__btn_offsets"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__btn_offsets</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__btn_colors"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__btn_colors</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__play_rect"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__play_rect</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__name_rect"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__name_rect</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__btn_host_rect"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__btn_host_rect</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__btn_code_rect"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__btn_code_rect</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__btn_join_rect"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__btn_join_rect</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__player_btn_rect"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__player_btn_rect</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__btn_error_timer"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__btn_error_timer</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__lobby_tab"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__lobby_tab</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__lobby_btn_offsets"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__lobby_btn_offsets</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__lobby_btn_colors"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__lobby_btn_colors</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__tab_rect"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__tab_rect</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__tab_btn_labels"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__tab_btn_labels</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__tab_btn_offsets"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__tab_btn_offsets</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__tab_btn_colors"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__tab_btn_colors</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.__pawn_images"><code class="docutils literal notranslate"><span class="pre">NetworkScene.__pawn_images</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.do_join"><code class="docutils literal notranslate"><span class="pre">NetworkScene.do_join()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.draw"><code class="docutils literal notranslate"><span class="pre">NetworkScene.draw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.handle_event"><code class="docutils literal notranslate"><span class="pre">NetworkScene.handle_event()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.start_host"><code class="docutils literal notranslate"><span class="pre">NetworkScene.start_host()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.start_join"><code class="docutils literal notranslate"><span class="pre">NetworkScene.start_join()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.scenes.network.NetworkScene.update"><code class="docutils literal notranslate"><span class="pre">NetworkScene.update()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="settings.html">Settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="settings_ia.html">Settings IA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="game_scene.html">GameScene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="game.html">Game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="victory.html">Victory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="loding.html">Loading</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Bonus</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="themes.html">Themes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html">Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../audio.html">Audio Manager</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../translation.html">Translation</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">1Proj Taupes Et Compagnie</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Network</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/ui/network.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-ui.scenes.network">
+<span id="network"></span><h1>Network<a class="headerlink" href="#module-ui.scenes.network" title="Lien vers cette rubrique"></a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ui.scenes.network.</span></span><span class="sig-name descname"><span class="pre">NetworkScene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">director</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.network.NetworkScene" title="Lien vers cette définition"></a></dt>
+<dd><p>Bases : <a class="reference internal" href="base_scene.html#ui.scenes.base_scene.BaseScene" title="ui.scenes.base_scene.BaseScene"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseScene</span></code></a></p>
+<p>Multiplayer network scene.</p>
+<p>Allows players to host or join a multiplayer lobby
+using a generated connection code.</p>
+<p>The lobby displays connected players, game settings
+and allows the host to launch the game.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__cfg">
+<span class="sig-name descname"><span class="pre">__cfg</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__cfg" title="Lien vers cette définition"></a></dt>
+<dd><p>Reference to the game configuration.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__cfg_ui">
+<span class="sig-name descname"><span class="pre">__cfg_ui</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__cfg_ui" title="Lien vers cette définition"></a></dt>
+<dd><p>Reference to the UI configuration.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__mode">
+<span class="sig-name descname"><span class="pre">__mode</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__mode" title="Lien vers cette définition"></a></dt>
+<dd><p>Current scene mode (« menu » or « lobby »).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__input_code">
+<span class="sig-name descname"><span class="pre">__input_code</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__input_code" title="Lien vers cette définition"></a></dt>
+<dd><p>Current entered lobby code.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__input_name">
+<span class="sig-name descname"><span class="pre">__input_name</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__input_name" title="Lien vers cette définition"></a></dt>
+<dd><p>Current entered player name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__input_active">
+<span class="sig-name descname"><span class="pre">__input_active</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__input_active" title="Lien vers cette définition"></a></dt>
+<dd><p>Currently active input field.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__error_msg">
+<span class="sig-name descname"><span class="pre">__error_msg</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__error_msg" title="Lien vers cette définition"></a></dt>
+<dd><p>Current displayed error message.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__host_name">
+<span class="sig-name descname"><span class="pre">__host_name</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__host_name" title="Lien vers cette définition"></a></dt>
+<dd><p>Name of the lobby host.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__server">
+<span class="sig-name descname"><span class="pre">__server</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__server" title="Lien vers cette définition"></a></dt>
+<dd><p>Current lobby server.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../network/server.html#network.server.LobbyServer" title="network.server.LobbyServer">LobbyServer</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__client">
+<span class="sig-name descname"><span class="pre">__client</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__client" title="Lien vers cette définition"></a></dt>
+<dd><p>Current lobby client.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="../network/client.html#network.client.LobbyClient" title="network.client.LobbyClient">LobbyClient</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__code">
+<span class="sig-name descname"><span class="pre">__code</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__code" title="Lien vers cette définition"></a></dt>
+<dd><p>Generated lobby code.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__btn_labels">
+<span class="sig-name descname"><span class="pre">__btn_labels</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__btn_labels" title="Lien vers cette définition"></a></dt>
+<dd><p>Labels for the menu buttons.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__btn_rects">
+<span class="sig-name descname"><span class="pre">__btn_rects</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__btn_rects" title="Lien vers cette définition"></a></dt>
+<dd><p>Button collision rectangles.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__btn_offsets">
+<span class="sig-name descname"><span class="pre">__btn_offsets</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__btn_offsets" title="Lien vers cette définition"></a></dt>
+<dd><p>Animation offsets for the buttons.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__btn_colors">
+<span class="sig-name descname"><span class="pre">__btn_colors</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__btn_colors" title="Lien vers cette définition"></a></dt>
+<dd><p>Current button text colors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__play_rect">
+<span class="sig-name descname"><span class="pre">__play_rect</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__play_rect" title="Lien vers cette définition"></a></dt>
+<dd><p>Play button collision rectangle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.Rect</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__name_rect">
+<span class="sig-name descname"><span class="pre">__name_rect</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__name_rect" title="Lien vers cette définition"></a></dt>
+<dd><p>Name input collision rectangle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.Rect</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__btn_host_rect">
+<span class="sig-name descname"><span class="pre">__btn_host_rect</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__btn_host_rect" title="Lien vers cette définition"></a></dt>
+<dd><p>Host button collision rectangle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.Rect</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__btn_code_rect">
+<span class="sig-name descname"><span class="pre">__btn_code_rect</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__btn_code_rect" title="Lien vers cette définition"></a></dt>
+<dd><p>Code input collision rectangle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.Rect</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__btn_join_rect">
+<span class="sig-name descname"><span class="pre">__btn_join_rect</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__btn_join_rect" title="Lien vers cette définition"></a></dt>
+<dd><p>Join button collision rectangle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.Rect</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__player_btn_rect">
+<span class="sig-name descname"><span class="pre">__player_btn_rect</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__player_btn_rect" title="Lien vers cette définition"></a></dt>
+<dd><p>Main lobby button collision rectangle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.Rect</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__btn_error_timer">
+<span class="sig-name descname"><span class="pre">__btn_error_timer</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__btn_error_timer" title="Lien vers cette définition"></a></dt>
+<dd><p>Timers for temporary error messages.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__lobby_tab">
+<span class="sig-name descname"><span class="pre">__lobby_tab</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__lobby_tab" title="Lien vers cette définition"></a></dt>
+<dd><p>Current lobby tab (« players » or « settings »).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__lobby_btn_offsets">
+<span class="sig-name descname"><span class="pre">__lobby_btn_offsets</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__lobby_btn_offsets" title="Lien vers cette définition"></a></dt>
+<dd><p>Animation offsets for lobby buttons.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__lobby_btn_colors">
+<span class="sig-name descname"><span class="pre">__lobby_btn_colors</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__lobby_btn_colors" title="Lien vers cette définition"></a></dt>
+<dd><p>Lobby button colors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__tab_rect">
+<span class="sig-name descname"><span class="pre">__tab_rect</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__tab_rect" title="Lien vers cette définition"></a></dt>
+<dd><p>Tab button collision rectangle.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pygame.Rect</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__tab_btn_labels">
+<span class="sig-name descname"><span class="pre">__tab_btn_labels</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__tab_btn_labels" title="Lien vers cette définition"></a></dt>
+<dd><p>Labels for the tab switch button.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__tab_btn_offsets">
+<span class="sig-name descname"><span class="pre">__tab_btn_offsets</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__tab_btn_offsets" title="Lien vers cette définition"></a></dt>
+<dd><p>Animation offsets for the tab button.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__tab_btn_colors">
+<span class="sig-name descname"><span class="pre">__tab_btn_colors</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__tab_btn_colors" title="Lien vers cette définition"></a></dt>
+<dd><p>Tab button colors.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.__pawn_images">
+<span class="sig-name descname"><span class="pre">__pawn_images</span></span><a class="headerlink" href="#ui.scenes.network.NetworkScene.__pawn_images" title="Lien vers cette définition"></a></dt>
+<dd><p>Pawn preview images indexed by player color.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.do_join">
+<span class="sig-name descname"><span class="pre">do_join</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.network.NetworkScene.do_join" title="Lien vers cette définition"></a></dt>
+<dd><p>Attempts to join an existing multiplayer lobby.</p>
+<p>Reconstructs the target IP address from the entered lobby code,
+then connects to the remote server.</p>
+<p>Displays an error message if the connection fails.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.network.NetworkScene.draw" title="Lien vers cette définition"></a></dt>
+<dd><p>Draw the entire network scene.</p>
+<p>Display the background, title, menu buttons,
+lobby information, temporary error messages
+and the back button depending on the current mode.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>screen</strong> (<em>pygame.Surface</em>) – Main rendering surface.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.handle_event">
+<span class="sig-name descname"><span class="pre">handle_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.network.NetworkScene.handle_event" title="Lien vers cette définition"></a></dt>
+<dd><p>Handles mouse and keyboard interactions on the scene.</p>
+<p>Allows entering a player name and a lobby code,
+hosting or joining a lobby, starting the game,
+switching lobby tabs and leaving the lobby.</p>
+<p>Keyboard interactions also handle text typing
+and code entry validation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Paramètres<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> (<em>pygame.event</em>) – Pygame event to process.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.start_host">
+<span class="sig-name descname"><span class="pre">start_host</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.network.NetworkScene.start_host" title="Lien vers cette définition"></a></dt>
+<dd><p>Creates and starts a local multiplayer lobby server.</p>
+<p>Generates a random port, starts the server and automatically
+connects the local player as host.</p>
+<p>A unique connection code is generated from the local IP and port.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.start_join">
+<span class="sig-name descname"><span class="pre">start_join</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.network.NetworkScene.start_join" title="Lien vers cette définition"></a></dt>
+<dd><p>Starts the lobby connection process in a separate thread.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ui.scenes.network.NetworkScene.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ui.scenes.network.NetworkScene.update" title="Lien vers cette définition"></a></dt>
+<dd><p>Updates the network scene state.</p>
+<p>Handles temporary error messages, host creation,
+connection state changes and synchronized game launching.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="custom.html" class="btn btn-neutral float-left" title="Custom" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="settings.html" class="btn btn-neutral float-right" title="Settings" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Droits d'auteur 2026, Tours Groupe 1.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

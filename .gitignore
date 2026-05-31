@@ -1,0 +1,15 @@
+# ENV
+.venv/
+
+# PY
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE
+.idea/
+
+# DOC
+docs/_build/
+docs/build/
