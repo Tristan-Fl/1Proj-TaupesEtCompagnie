@@ -39,23 +39,25 @@ python main_game.py
 Disponibles dans [\1Proj-TaupesEtCompagnie\releases](../../releases) sans avoir besoin d'installer Python :
 
 - Windows : `taupes.exe`
-- macOS : `taupes.app.zip`
-- Linux : `taupes` (binaire ELF)
+- macOS : `Non compilé`
+- Linux : `Non compilé`
 
 ---
 
 ## Documentation technique
 
-La documentation technique est consultable directement ici : [\1Proj-TaupesEtCompagnie\docs\build\html\index.html](docs/build/html/index.html)
+La documentation technique est consultable :
 
-Pour la regénérer depuis les sources :
+[\1Proj-TaupesEtCompagnie\docs\build\html\index.html](docs/build/html/index.html)
 
-Sur windows
+Il peut avoir besoin de régénérer la documentation avant de l'ouvrir en utilisant les commandes suivantes :
+
+Windows
 ```bash
 cd docs && .\make.bat html
 ```
 
-Sur mac
+MacOS
 ```bash
 cd docs && make html
 ```
@@ -64,4 +66,10 @@ cd docs && make html
 
 ## Manuel du jeu
 
-Le manuel utilisateur est disponible ici : [\1Proj-TaupesEtCompagnie\docs\User_manual.pdf](docs/User_manual.pdf)
+Le manuel utilisateur est disponible sous trois formes.
+
+PDF : [\1Proj-TaupesEtCompagnie\docs\User_manual.pdf](docs/User_manual.pdf)
+
+Sur la documentation : [\1Proj-TaupesEtCompagnie\docs\build\html\intro\user_manual.html](\docs\build\html\intro\user_manual.html)
+
+Dans le jeu : [scène guide](\ui\scenes\guide.py)
