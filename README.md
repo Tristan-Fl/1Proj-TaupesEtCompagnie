@@ -2,7 +2,7 @@
 
 Adaptation numérique du jeu de plateau Taupes et Compagnie (© Virginia Charves & Bertram Kaes / Ravensburger)
 
-**Python** 3.11.x & **Pygame** 2.5.2
+**Python** 3.11 & **Pygame** 2.5.2
 
 ---
 
