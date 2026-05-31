@@ -50,6 +50,12 @@ La documentation technique est consultable directement ici : [\1Proj-TaupesEtCom
 
 Pour la regénérer depuis les sources :
 
+Sur windows
+```bash
+cd docs && .\make.bat html
+```
+
+Sur mac
 ```bash
 cd docs && make html
 ```
