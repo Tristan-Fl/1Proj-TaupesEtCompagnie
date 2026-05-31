@@ -55,7 +55,6 @@ Projet de jeu de plateau hexagonal en Python/Pygame, SUPINFO Tours Groupe 1.
    tech/board_transition
    tech/random_board
    hex
-   algo/base_ai
 
 .. toctree::
    :maxdepth: 1
@@ -96,6 +95,7 @@ Projet de jeu de plateau hexagonal en Python/Pygame, SUPINFO Tours Groupe 1.
    :maxdepth: 1
    :caption: Bonus
 
+   algo/base_ai
    ui/themes
    ui/guide
    audio

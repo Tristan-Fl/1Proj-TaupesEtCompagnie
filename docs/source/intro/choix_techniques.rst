@@ -25,7 +25,7 @@ Bibliothèque graphique
 
 L'interface graphique est propulsé par **Pygame** est une bibliothèque Python dédiée à la création de jeux vidéo 2D et d'applications
 multimédias. Elle est multiplateforme par nature : **Windows, Linux et macOS**
-sans modifier une ligne de code.
+sans modifier une ligne de code et à condition de pouvoir compiler avec.
 
 Elle simplifie la gestion des graphismes, des images et du son. La prise en charge native des
 événements clavier enrichit la navigation dans les scènes et rend les déplacements plus fluides

@@ -43,14 +43,26 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Documentation technique</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../all.html">Documentation technique</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../intro/installation.html">Installation du projet</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../intro/choix_techniques.html">Choix techniques</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../intro/installation.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Manuel du jeu</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../intro/user_manual.html">Manuel utilisateur</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tech/regles.html">Règles du jeu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tech/lancer.html">Lancer le jeu</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Architecture (UML)</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../uml/arborescence.html">Arborescence du projet</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../uml/architecture.html">Architecture UML</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Points d'entrée</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../main.html">Main Game</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Modèle de données</span></p>
 <ul class="current">
@@ -85,6 +97,9 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Moteur de jeu</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../board/hexagonal_grid.html">Hexagonal Grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tech/board_transition.html">Passage d’un plateau à l’autre</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tech/random_board.html">Création aléatoire des plateaux</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../hex.html">Hex render</a></li>
 <li class="toctree-l1"><a class="reference internal" href="base_ai.html">BaseAI</a></li>
 </ul>
@@ -93,11 +108,14 @@
 <li class="toctree-l1"><a class="reference internal" href="../network/server.html">Server Network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../network/client.html">Client Network</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Interface graphique</span></p>
+<p class="caption" role="heading"><span class="caption-text">Composants transverses</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../variable_ui.html">Variable UI</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../utils.html">Utils</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ui/base_scene.html">Base Scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">Utils</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Scènes &amp; Navigation</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="../ui/welcome.html">Welcome</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ui/main_menu.html">Main menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../ui/mode.html">Mode</a></li>
@@ -208,7 +226,7 @@ its state (active or eliminated) and type (human or AI).</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="gameLogic.player.Player.check_elimination">
 <span class="sig-name descname"><span class="pre">check_elimination</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gameLogic.player.Player.check_elimination" title="Lien vers cette définition"></a></dt>
-<dd><p>Élimine automatiquement le joueur s’il n’a plus aucun pion.</p>
+<dd><p>Automatically eliminates the player if he has no pawns left.</p>
 </dd></dl>
 
 <dl class="py method">

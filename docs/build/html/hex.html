@@ -21,7 +21,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Recherche" href="search.html" />
     <link rel="next" title="BaseAI" href="algo/base_ai.html" />
-    <link rel="prev" title="Game Manager" href="algo/game_manager.html" /> 
+    <link rel="prev" title="Création aléatoire des plateaux" href="tech/random_board.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -43,14 +43,26 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Documentation technique</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="all.html">Documentation technique</a></li>
+<li class="toctree-l1"><a class="reference internal" href="intro/installation.html">Installation du projet</a></li>
 <li class="toctree-l1"><a class="reference internal" href="intro/choix_techniques.html">Choix techniques</a></li>
-<li class="toctree-l1"><a class="reference internal" href="intro/installation.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Manuel du jeu</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="intro/user_manual.html">Manuel utilisateur</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tech/regles.html">Règles du jeu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tech/lancer.html">Lancer le jeu</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Architecture (UML)</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="uml/arborescence.html">Arborescence du projet</a></li>
 <li class="toctree-l1"><a class="reference internal" href="uml/architecture.html">Architecture UML</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Points d'entrée</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="main.html">Main Game</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Modèle de données</span></p>
 <ul>
@@ -62,6 +74,9 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Moteur de jeu</span></p>
 <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="board/hexagonal_grid.html">Hexagonal Grid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tech/board_transition.html">Passage d’un plateau à l’autre</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tech/random_board.html">Création aléatoire des plateaux</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Hex render</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#ui.hex_render.HexRenderer"><code class="docutils literal notranslate"><span class="pre">HexRenderer</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#ui.hex_render.HexRenderer.__director"><code class="docutils literal notranslate"><span class="pre">HexRenderer.__director</span></code></a></li>
@@ -80,11 +95,14 @@
 <li class="toctree-l1"><a class="reference internal" href="network/server.html">Server Network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="network/client.html">Client Network</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Interface graphique</span></p>
+<p class="caption" role="heading"><span class="caption-text">Composants transverses</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="variable_ui.html">Variable UI</a></li>
-<li class="toctree-l1"><a class="reference internal" href="utils.html">Utils</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ui/base_scene.html">Base Scene</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utils.html">Utils</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Scènes &amp; Navigation</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="ui/welcome.html">Welcome</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ui/main_menu.html">Main menu</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ui/mode.html">Mode</a></li>
@@ -249,7 +267,7 @@ before being converted to screen position.</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
-        <a href="algo/game_manager.html" class="btn btn-neutral float-left" title="Game Manager" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="tech/random_board.html" class="btn btn-neutral float-left" title="Création aléatoire des plateaux" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
         <a href="algo/base_ai.html" class="btn btn-neutral float-right" title="BaseAI" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

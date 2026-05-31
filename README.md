@@ -48,18 +48,26 @@ Disponibles dans [\1Proj-TaupesEtCompagnie\releases](../../releases) sans avoir 
 
 La documentation technique est consultable :
 
-[\1Proj-TaupesEtCompagnie\docs\build\html\index.html](docs/build/html/index.html)
+http://localhost:63342/1Proj-TaupesEtCompagnie/docs/build/html/index.html
+
+Depuis le fichier : [\1Proj-TaupesEtCompagnie\docs\build\html\index.html](docs/build/html/index.html)
 
 Il peut avoir besoin de régénérer la documentation avant de l'ouvrir en utilisant les commandes suivantes :
 
 Windows
 ```bash
-cd docs && .\make.bat html
+cd docs
+```
+```bash
+.\make.bat html
 ```
 
 MacOS
 ```bash
-cd docs && make html
+cd docs
+```
+```bash
+make html
 ```
 
 ---
@@ -73,3 +81,12 @@ PDF : [\1Proj-TaupesEtCompagnie\docs\User_manual.pdf](docs/User_manual.pdf)
 Sur la documentation : [\1Proj-TaupesEtCompagnie\docs\build\html\intro\user_manual.html](\docs\build\html\intro\user_manual.html)
 
 Dans le jeu : [scène guide](\ui\scenes\guide.py)
+
+--- 
+## Bonus
+
+- Possibilité de jouer contre une IA avec différents niveaux (Essay, Medium, Hard)
+- Choix entre deux thèmes de jeu, différents plateaux, différentes images de menu, pion...
+- Guide disponible pour les utilisateurs, leur expliquant les règles du jeu.
+- Gestion de musiques différentes selon les thèmes, mais aussi des effets sonores.
+- Traduction du jeu en deux langues FR/EN
