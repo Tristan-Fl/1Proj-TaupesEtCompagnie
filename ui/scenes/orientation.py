@@ -36,6 +36,9 @@ class OrientationScene(BaseScene):
         """
         super().__init__(director)
 
+        theme = self._director.game_config.get("theme", "DEFAULT")
+        self._ui_config.apply_theme(theme)
+
         cfg_ui_config = self._director.ui_config
         cfg = director.game_config
 
@@ -71,21 +74,35 @@ class OrientationScene(BaseScene):
             or None if the image file is not found.
         """
         images = []
-        for i in range(1, self.__n_boards + 1):
-            if self.__n_boards > 4:
-                if i > 4:
-                    # Randomly reuses an image among the first 3
-                    y = random.randrange(1,4)
-                    path = self._director.ui_config.asset_files[f'B{y}']
-                else :
-                    path = self._director.ui_config.asset_files[f'B{i}']
 
-            else :
-                path = self._director.ui_config.asset_files[f'B{i}']
+        themes_by_board = {
+            1: "DEFAULT",
+            2: "AGENTS",
+            3: "DEFAULT",
+            4: "AGENTS",
+        }
+
+        current_theme = self._ui_config.current_theme
+
+        for i in range(1, self.__n_boards + 1):
+            theme = themes_by_board.get(i, "DEFAULT")
+
+            theme_assets = self._ui_config.get_asset_files(theme)
+
+            if i > 4:
+                board_key = f"B{random.randrange(1, 4)}"
+            else:
+                board_key = f"B{i}"
+
+            path = self._utils.get_path(theme_assets[board_key])
+
             if os.path.isfile(path):
                 images.append(pygame.image.load(path).convert_alpha())
             else:
                 images.append(None)
+
+        self._ui_config.apply_theme(current_theme)
+
         return images
 
     def activate(self, i):

@@ -27,6 +27,10 @@ class LoadingScene(BaseScene):
             director: The director managing the navigation between scenes.
         """
         super().__init__(director)
+
+        theme = self._director.game_config.get("theme", "DEFAULT")
+        self._ui_config.apply_theme(theme)
+
         self.__timer = 0
         self.__phase = "zoom"
         self.__black_alpha = 0

@@ -71,6 +71,10 @@ class NetworkScene(BaseScene):
             director: The director managing the navigation between scenes.
         """
         super().__init__(director)
+
+        theme = self._director.game_config.get("theme", "DEFAULT")
+        self._ui_config.apply_theme(theme)
+
         self.__cfg = self._director.game_config
         self.__cfg_ui = self._ui_config
 

@@ -31,6 +31,9 @@ class GuideScene(BaseScene):
         """
         super().__init__(director)
 
+        theme = self._director.game_config.get("theme", "DEFAULT")
+        self._ui_config.apply_theme(theme)
+
         self.__btn_labels = [self._director.trad.get_ui_word("before"), "1 / 3", self._director.trad.get_ui_word("after")]
         self.__btn_offsets = [0.0] * len(self.__btn_labels)
         self.__btn_rects = []

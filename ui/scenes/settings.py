@@ -40,6 +40,9 @@ class SettingsScene(BaseScene):
         """
         super().__init__(director)
 
+        theme = self._director.game_config.get("theme", "DEFAULT")
+        self._ui_config.apply_theme(theme)
+
         cfg_ui_config = self._director.ui_config
 
         self.__btn_labels = [self._director.trad.get_ui_word('fullscreen')]

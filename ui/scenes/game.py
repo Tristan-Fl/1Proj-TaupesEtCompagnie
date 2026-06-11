@@ -82,7 +82,7 @@ class GameScene(BaseScene):
         cfg = director.game_config
         self.__n_players = cfg.get("players")
         self.__game_mode = cfg.get("mode")
-        self.__n_boards = cfg.get("boards") or 4
+        self.__n_boards = cfg.get("boards") or 2
         self.__rotations = cfg.get("rotations", [0, 0, 0, 0])
         self.__version = cfg.get("version")
         self.__level_ai = cfg.get("ai")
@@ -422,14 +422,39 @@ class GameScene(BaseScene):
                     for disk in player.get_disk_list():
                         disk.reveal()
 
-
         if gm.get_phase() == "GRID_OVER":
-            # Tries to move on to the next set
             if gm.change_grid():
                 self.__all_tiles = gm.get_all_tiles_flat()
-                self.__last_grid_rect = None # Force the recalcul of the layout at the next draw
+
+                if gm.get_current_level() == 2:
+                    self._ui_config.apply_theme("AGENTS")
+                    self._director.game_config["theme"] = "AGENTS"
+
+                self.reload_theme_assets()
+
                 if gm.get_phase() != "GAME_OVER":
-                    gm.set_phase("WAIT_DISK") # The player must pick a disk on the new board.
+                    gm.set_phase("WAIT_DISK")
+
+    def reload_theme_assets(self):
+        bg_path = self._utils.get_path(self._ui_config.asset_files['BG_game'])
+        self.__background = pygame.image.load(bg_path).convert() if os.path.isfile(bg_path) else None
+
+        bg_player_path = self._utils.get_path(self._ui_config.asset_files['BG_player'])
+        self.__bg_player = pygame.image.load(bg_player_path).convert_alpha() if os.path.isfile(bg_player_path) else None
+
+        bg_widgets_path = self._utils.get_path(self._ui_config.asset_files['BG_widgets'])
+        self.__bg_widgets = pygame.image.load(bg_widgets_path).convert_alpha() if os.path.isfile(
+            bg_widgets_path) else None
+
+        self.__IMAGES_ORIG.clear()
+        self.__IMAGES.clear()
+        self.load_assets(self.__hex_size)
+
+        self.__bg_hex_image = None
+        self.__last_grid_rect = None
+
+        self.__bg_cache = {}
+
 
     def apply_game_state(self, state):
         """
@@ -1008,7 +1033,13 @@ class GameScene(BaseScene):
         screen.blit(panel_surf, (panel_x, panel_y))
 
         # Board
-        screen.blit(self.__lbl, self.__lbl.get_rect(center=(cx, y_start + 8)))
+        lbl = self._ui_config.font_board.render(
+            self._director.trad.get_ui_word('board'),
+            True,
+            self._ui_config.game_progress_on
+        )
+
+        screen.blit(lbl, lbl.get_rect(center=(cx, y_start + 8)))
 
         for i in range(max_l):
             board_num = i + 1

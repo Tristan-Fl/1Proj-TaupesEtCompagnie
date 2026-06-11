@@ -26,6 +26,9 @@ class PlayersScene(BaseScene):
         """
         super().__init__(director)
 
+        theme = self._director.game_config.get("theme", "DEFAULT")
+        self._ui_config.apply_theme(theme)
+
         self.__player_choices = [2, 3, 4]
         self.__btn_labels = [f"{n} {self._director.trad.get_ui_word('players')}" for n in self.__player_choices]
         self.__btn_rects = []

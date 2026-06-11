@@ -36,6 +36,9 @@ class VictoryScene(BaseScene):
        """
         super().__init__(director)
 
+        self._ui_config.apply_theme("AGENTS")
+        self._utils.reload_assets()
+
         cfg = self._ui_config
 
         # Loading the game background

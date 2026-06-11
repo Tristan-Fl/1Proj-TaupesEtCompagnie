@@ -24,6 +24,9 @@ class ThemeScene(BaseScene):
         """
         super().__init__(director)
 
+        theme = self._director.game_config.get("theme", "DEFAULT")
+        self._ui_config.apply_theme(theme)
+
         self.__theme_names = ["DEFAULT", "AGENTS", ]
         self.__btn_offsets = [0.0] * len(self.__theme_names)
         self.__btn_rects = []

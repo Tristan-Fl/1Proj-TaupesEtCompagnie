@@ -104,7 +104,6 @@ class Director:
         self.utils = Utils(self)
         self.audio = AudioManager(self)
 
-
         self.__clock = pygame.time.Clock()
         self.__scene = None
         self.__current_scene_name = ""

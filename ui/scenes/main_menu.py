@@ -25,6 +25,9 @@ class MainMenuScene(BaseScene):
         """
         super().__init__(director)
 
+        theme = self._director.game_config.get("theme", "DEFAULT")
+        self._ui_config.apply_theme(theme)
+
         self.__btn_texts = [self._director.trad.get_ui_word("play"), self._director.trad.get_ui_word("themes"),
                             self._director.trad.get_ui_word("settings"), self._director.trad.get_ui_word("credits"), "GUIDE"]
         self.__btn_rects = []

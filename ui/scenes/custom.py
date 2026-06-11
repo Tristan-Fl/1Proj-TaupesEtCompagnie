@@ -27,6 +27,9 @@ class CustomBoardsScene(BaseScene):
         """
         super().__init__(director)
 
+        theme = self._director.game_config.get("theme", "DEFAULT")
+        self._ui_config.apply_theme(theme)
+
         self.__board_choices = [3, 4, 5, 6]
         self.__btn_labels = [f"{n} {self._director.trad.get_ui_word('boards')}" for n in self.__board_choices]
         self.__btn_rects = []

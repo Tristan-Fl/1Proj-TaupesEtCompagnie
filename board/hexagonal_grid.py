@@ -18,9 +18,7 @@ class HexGrid:
     MAPS = {
         "classic": {
             1: "board/map/map1.txt",
-            2: "board/map/map2.txt",
-            3: "board/map/map3.txt",
-            4: "board/map/map4.txt",
+            2: "board/map/map2.txt"
         },
         "custom": {
             1: "board/map/map_custom.txt",

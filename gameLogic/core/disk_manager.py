@@ -92,9 +92,24 @@ class DiskManager:
             player: The player whose disks are reset.
         """
         disks = player.get_disk_list()
+
         for disk in disks:
             disk.hide()
-        random.shuffle(disks)
+
+        if player.get_id() == 0:
+            ordre_voulu = [4, 2, 3, 1, 3, 2]
+        else:
+            ordre_voulu = [1, 3, 2, 4, 2, 3]
+
+        new_order = []
+
+        for value in ordre_voulu:
+            for disk in disks:
+                if disk.get_value() == value and disk not in new_order:
+                    new_order.append(disk)
+                    break
+
+        disks[:] = new_order
 
     @staticmethod
     def pick_random_hidden_disk(player, index):

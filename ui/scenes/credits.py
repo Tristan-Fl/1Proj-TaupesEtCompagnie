@@ -25,6 +25,10 @@ class CreditsScene(BaseScene):
             director: The director managing the navigation between scenes.
         """
         super().__init__(director)
+
+        theme = self._director.game_config.get("theme", "DEFAULT")
+        self._ui_config.apply_theme(theme)
+
         self.__scroll_y   = 0
         self.__content  = self.build_content()
         self.__max_scroll = 0

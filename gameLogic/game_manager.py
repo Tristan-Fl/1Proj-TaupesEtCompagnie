@@ -446,7 +446,7 @@ class GameManager:
             bool: True if all players have reached their pawn quota.
         """
         if self.__game_mode == "classic":
-            pawn_limits = {2: 10, 3: 7, 4: 6}
+            pawn_limits = {2: 6, 3: 7, 4: 6}
             required = pawn_limits[self.__n_players]
         else:
             pawn_limits = {

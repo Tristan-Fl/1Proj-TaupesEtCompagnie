@@ -1,3 +1,5 @@
+import os
+
 import pygame
 
 from ui.translation import Translation
@@ -229,7 +231,7 @@ class UIConfig:
             'quit': f'ui/assets/arrow-right-from-bracket-solid.png',
             'set': f'ui/assets/gear-solid.png',
             'B1': f'{base}/boards/B1.png',
-            'B2': f'{base}/boards/B2.png',
+            'B2': f'{base}/boards/B1.png',
             'B3': f'{base}/boards/B3.png',
             'B4': f'{base}/boards/B4.png',
             'custom': f'{base}/boards/custom.png'
@@ -265,7 +267,7 @@ class UIConfig:
             self.game_edge_done = self.green_light_color_100
             self.game_edge_next = self.black_grey_color_100
             self.game_btn_pass_turn_bg = self.green_color_100
-            self.line_board_color = [self.green_light_color_100, self.blue_light_color_100, self.creme_color_100,self.yellow_color_100]
+            self.line_board_color = [self.green_light_color_100, self.green_light_color_100, self.creme_color_100,self.yellow_color_100]
             self.PHASE_LABELS['PLACEMENT'] = ("PLACEMENT", (100, 200, 255))
             self.PHASE_LABELS['WAIT_DISK'] = ("WAIT DISK", (255, 200, 80))
             self.PHASE_LABELS['SELECT_PAWN'] = ("SELECT PAWN", (180, 120, 255))
